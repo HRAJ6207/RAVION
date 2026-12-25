@@ -1,0 +1,93 @@
+{
+  "id": "/",
+  "name": "RAVION — Central AI Platform Intelligence Shell",
+  "short_name": "RAVION",
+  "description": "RAVION intelligence shell, RIVO & RIVA companion interface, and governed workspace.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#030712",
+  "background_color": "#030712",
+  "categories": ["productivity", "utilities", "developer tools"],
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ask RIVO",
+      "short_name": "Ask RIVO",
+      "description": "Open RAVION chat with RIVO / RIVA",
+      "url": "/?shortcut=chat",
+      "icons": [
+        {
+          "src": "/pwa-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Daily Briefing",
+      "short_name": "Briefing",
+      "description": "Open your Proactive Daily Briefing Hub",
+      "url": "/?shortcut=briefing",
+      "icons": [
+        {
+          "src": "/pwa-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Workspace Notes",
+      "short_name": "Notes",
+      "description": "View and search your Workspace Notes",
+      "url": "/?shortcut=notes",
+      "icons": [
+        {
+          "src": "/pwa-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Media Vault",
+      "short_name": "Media Vault",
+      "description": "Browse your saved Media Vault creations",
+      "url": "/?shortcut=media",
+      "icons": [
+        {
+          "src": "/pwa-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

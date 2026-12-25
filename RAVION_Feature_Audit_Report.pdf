@@ -1,0 +1,895 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R] /Count 5 >>
+endobj
+5 0 obj
+<< /Length 6257 >>
+stream
+q 0.60 w 0.043 0.067 0.125 rg 0.00 0.00 612.00 792.00 re f Q
+q 0.60 w 0.024 0.714 0.831 rg 0.00 782.00 612.00 10.00 re f Q
+q 0.60 w 0.024 0.714 0.831 rg 42.00 672.00 48.00 3.50 re f Q
+q 0.60 w 0.078 0.118 0.204 rg 42.00 46.00 528.00 0.70 re f Q
+BT /F2 10.00 Tf 0.024 0.714 0.831 rg 1 0 0 1 42.00 696.00 Tm (RAVION PLATFORM  |  ravion.ai.studio) Tj ET
+BT /F2 31.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 42.00 622.00 Tm (Post-Fix Codebase &) Tj ET
+BT /F2 31.00 Tf 0.024 0.714 0.831 rg 1 0 0 1 42.00 584.00 Tm (Feature Audit Report) Tj ET
+BT /F1 11.50 Tf 0.750 0.820 0.900 rg 1 0 0 1 42.00 554.00 Tm (Read-Only Repository Verification Snapshot  -  Strict White-Label Baseline) Tj ET
+q 0.80 w 0.078 0.118 0.204 rg 0.140 0.240 0.380 RG 42.00 460.00 528.00 68.00 re B Q
+BT /F2 6.80 Tf 0.024 0.714 0.831 rg 1 0 0 1 54.00 504.00 Tm (CREATOR & FOUNDER) Tj ET
+BT /F2 10.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.00 485.00 Tm (HR.Himanshu) Tj ET
+BT /F2 6.80 Tf 0.024 0.714 0.831 rg 1 0 0 1 186.00 504.00 Tm (AUDIT DATE \(UTC\)) Tj ET
+BT /F2 10.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 186.00 485.00 Tm (2026-12-20) Tj ET
+BT /F2 6.80 Tf 0.024 0.714 0.831 rg 1 0 0 1 318.00 504.00 Tm (BRAND PERSONAS) Tj ET
+BT /F2 10.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 318.00 485.00 Tm (RIVO / RIVA) Tj ET
+BT /F2 6.80 Tf 0.024 0.714 0.831 rg 1 0 0 1 450.00 504.00 Tm (VERIFICATION) Tj ET
+BT /F2 8.80 Tf 1.000 1.000 1.000 rg 1 0 0 1 450.00 485.00 Tm (tsc 0 err | 41/41 | 317/317) Tj ET
+q 0.70 w 0.067 0.102 0.180 rg 0.140 0.250 0.400 RG 42.00 350.00 126.00 74.00 re B Q
+q 0.60 w 0.024 0.714 0.831 rg 42.00 421.00 126.00 3.00 re f Q
+BT /F2 20.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 53.00 395.00 Tm (58 + 1) Tj ET
+BT /F2 7.60 Tf 0.024 0.714 0.831 rg 1 0 0 1 53.00 377.00 Tm (API Routes + SPA Fallback) Tj ET
+BT /F1 6.80 Tf 0.680 0.760 0.850 rg 1 0 0 1 53.00 363.00 Tm (server.ts Express + 1 Live WS) Tj ET
+q 0.70 w 0.067 0.102 0.180 rg 0.140 0.250 0.400 RG 176.00 350.00 126.00 74.00 re B Q
+q 0.60 w 0.486 0.227 0.929 rg 176.00 421.00 126.00 3.00 re f Q
+BT /F2 20.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 187.00 395.00 Tm (16) Tj ET
+BT /F2 7.60 Tf 0.024 0.714 0.831 rg 1 0 0 1 187.00 377.00 Tm (SQLite Tables \(incl. FTS5\)) Tj ET
+BT /F1 6.80 Tf 0.680 0.760 0.850 rg 1 0 0 1 187.00 363.00 Tm (15 standard + 1 virtual BM25) Tj ET
+q 0.70 w 0.067 0.102 0.180 rg 0.140 0.250 0.400 RG 310.00 350.00 126.00 74.00 re B Q
+q 0.60 w 0.024 0.714 0.831 rg 310.00 421.00 126.00 3.00 re f Q
+BT /F2 20.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 321.00 395.00 Tm (10) Tj ET
+BT /F2 7.60 Tf 0.024 0.714 0.831 rg 1 0 0 1 321.00 377.00 Tm (Firestore Rule Paths) Tj ET
+BT /F1 6.80 Tf 0.680 0.760 0.850 rg 1 0 0 1 321.00 363.00 Tm (Global default-deny enforced) Tj ET
+q 0.70 w 0.067 0.102 0.180 rg 0.140 0.250 0.400 RG 444.00 350.00 126.00 74.00 re B Q
+q 0.60 w 0.486 0.227 0.929 rg 444.00 421.00 126.00 3.00 re f Q
+BT /F2 20.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 455.00 395.00 Tm (29) Tj ET
+BT /F2 7.60 Tf 0.024 0.714 0.831 rg 1 0 0 1 455.00 377.00 Tm (UI Components \(.tsx\)) Tj ET
+BT /F1 6.80 Tf 0.680 0.760 0.850 rg 1 0 0 1 455.00 363.00 Tm (28 active + 1 test-only legacy) Tj ET
+q 0.70 w 0.067 0.102 0.180 rg 0.140 0.250 0.400 RG 42.00 266.00 126.00 74.00 re B Q
+q 0.60 w 0.024 0.714 0.831 rg 42.00 337.00 126.00 3.00 re f Q
+BT /F2 20.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 53.00 311.00 Tm (8 / 8) Tj ET
+BT /F2 7.60 Tf 0.024 0.714 0.831 rg 1 0 0 1 53.00 293.00 Tm (Memory Visualizer Tiers) Tj ET
+BT /F1 6.80 Tf 0.680 0.760 0.850 rg 1 0 0 1 53.00 279.00 Tm (Live SQLite + Sync + Derived) Tj ET
+q 0.70 w 0.067 0.102 0.180 rg 0.140 0.250 0.400 RG 176.00 266.00 126.00 74.00 re B Q
+q 0.60 w 0.486 0.227 0.929 rg 176.00 337.00 126.00 3.00 re f Q
+BT /F2 20.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 187.00 311.00 Tm (8) Tj ET
+BT /F2 7.60 Tf 0.024 0.714 0.831 rg 1 0 0 1 187.00 293.00 Tm (Multimodal Capabilities) Tj ET
+BT /F1 6.80 Tf 0.680 0.760 0.850 rg 1 0 0 1 187.00 279.00 Tm (Contracts w/ quota & fallback) Tj ET
+q 0.70 w 0.067 0.102 0.180 rg 0.140 0.250 0.400 RG 310.00 266.00 126.00 74.00 re B Q
+q 0.60 w 0.024 0.714 0.831 rg 310.00 337.00 126.00 3.00 re f Q
+BT /F2 20.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 321.00 311.00 Tm (4) Tj ET
+BT /F2 7.60 Tf 0.024 0.714 0.831 rg 1 0 0 1 321.00 293.00 Tm (Governed Agents) Tj ET
+BT /F1 6.80 Tf 0.680 0.760 0.850 rg 1 0 0 1 321.00 279.00 Tm (Dev-gated, real-tool dispatch) Tj ET
+q 0.70 w 0.067 0.102 0.180 rg 0.140 0.250 0.400 RG 444.00 266.00 126.00 74.00 re B Q
+q 0.60 w 0.486 0.227 0.929 rg 444.00 337.00 126.00 3.00 re f Q
+BT /F2 20.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 455.00 311.00 Tm (2) Tj ET
+BT /F2 7.60 Tf 0.024 0.714 0.831 rg 1 0 0 1 455.00 293.00 Tm (MCP Built-In Tools) Tj ET
+BT /F1 6.80 Tf 0.680 0.760 0.850 rg 1 0 0 1 455.00 279.00 Tm (Read-only, path-confined) Tj ET
+q 0.80 w 0.078 0.118 0.204 rg 0.140 0.240 0.380 RG 42.00 82.00 528.00 118.00 re B Q
+BT /F2 8.50 Tf 0.024 0.714 0.831 rg 1 0 0 1 56.00 178.00 Tm (EXECUTIVE AUDIT SUMMARY) Tj ET
+BT /F1 8.30 Tf 0.860 0.900 0.950 rg 1 0 0 1 56.00 160.00 Tm (All previously flagged user-facing gaps from the baseline audit are now shipped and verified in the live codebase:) Tj ET
+BT /F1 8.30 Tf 0.860 0.900 0.950 rg 1 0 0 1 56.00 147.20 Tm (Workspace Notes Firestore CRUD + Open in Chat, Developer Controls gating \(Agents, MCP, System Diagnostics\), real-tool) Tj ET
+BT /F1 8.30 Tf 0.860 0.900 0.950 rg 1 0 0 1 56.00 134.40 Tm (Governed Agent Studio with LIVE/FALLBACK/SIMULATED badges, 8/8 hydrated Memory Visualizer tiers, Settings) Tj ET
+BT /F1 8.30 Tf 0.860 0.900 0.950 rg 1 0 0 1 56.00 121.60 Tm (Diagnostics \(/api/readiness\), Ecosystem Workspaces quick-launches, Hologram Preview live controls, and deprecated) Tj ET
+BT /F1 8.30 Tf 0.860 0.900 0.950 rg 1 0 0 1 56.00 108.80 Tm (legacy SQLite auth route headers. One minor stale metadata entry remains in capabilityReadiness.ts \(memory.extended_tiers\).) Tj ET
+BT /F1 8.30 Tf 0.860 0.900 0.950 rg 1 0 0 1 56.00 96.00 Tm (External provider keys \(GEMINI_API_KEY, CLOUDFLARE_*, VITE_GOOGLE_MAPS_API_KEY\) and payment checkout are separated cleanly.) Tj ET
+BT /F1 7.30 Tf 0.550 0.630 0.730 rg 1 0 0 1 42.00 26.00 Tm (Strictly derived from live repository files in src/, server.ts, firestore.rules, and .env.example) Tj ET
+BT /F1 7.30 Tf 0.550 0.630 0.730 rg 1 0 0 1 533.94 26.00 Tm (Page 1 of 5) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 17311 >>
+stream
+q 0.60 w 0.024 0.714 0.831 rg 0.00 788.00 612.00 4.00 re f Q
+BT /F2 8.00 Tf 0.031 0.569 0.698 rg 1 0 0 1 42.00 764.00 Tm (RAVION \(ravion.ai.studio\)) Tj ET
+BT /F1 7.50 Tf 0.392 0.455 0.545 rg 1 0 0 1 308.10 764.00 Tm (Post-Fix Codebase & Feature Audit Report  |  Creator & Founder: HR.Himanshu) Tj ET
+q 0.60 w 0.886 0.910 0.941 RG 42.00 757.00 m 570.00 757.00 l S Q
+q 0.60 w 0.024 0.714 0.831 rg 42.00 724.00 3.50 18.00 re f Q
+BT /F2 12.50 Tf 0.059 0.090 0.165 rg 1 0 0 1 52.00 728.00 Tm (01  Post-Fix Verification Summary \(Shipped Items\)) Tj ET
+BT /F1 8.20 Tf 0.392 0.455 0.545 rg 1 0 0 1 52.00 721.00 Tm (Confirmed directly against current files in src/ and server.ts. No stale baseline items remain listed as missing.) Tj ET
+q 0.70 w 0.886 0.910 0.941 RG 42.00 713.50 m 570.00 713.50 l S Q
+q 0.60 w 0.078 0.118 0.204 rg 42.00 688.00 528.00 17.50 re f Q
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 46.00 693.70 Tm (Feature / Audit Item) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 164.00 693.70 Tm (Verified Repository Evidence) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 316.00 693.70 Tm (Behavior & Gating) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 502.00 693.70 Tm (Status) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 657.75 528.00 30.25 re B Q
+BT /F1 6.30 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 679.30 Tm (Workspace Notes Firestore CRUD +) Tj ET
+BT /F1 6.30 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 671.15 Tm (Open in Chat) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 164.00 679.30 Tm (src/components/NotesWorkspaceModal.tsx +) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 164.00 671.15 Tm (firestore.rules \(/users/{uid}/notes/{noteId}\)) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 679.30 Tm (Full create/edit/archive/delete, search/filter, copy to) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 671.15 Tm (clipboard, and Open in Chat handoff synced via) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 663.00 Tm (FirebaseContext.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 502.00 667.38 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 505.80 670.58 Tm (LIVE) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 627.50 528.00 30.25 re B Q
+BT /F1 6.30 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 649.05 Tm (Developer Controls Gating) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 164.00 649.05 Tm (src/shared/developerMode.ts,) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 164.00 640.90 Tm (AutomationWorkflowPanel.tsx,) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 164.00 632.75 Tm (SettingsControlPanel.tsx) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 649.05 Tm (Toggle hides Governed Agent Studio, MCP Tool Inspector, and) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 640.90 Tm (Settings Diagnostics by default for everyday consumers.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 502.00 637.12 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 505.80 640.33 Tm (LIVE) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 597.25 528.00 30.25 re B Q
+BT /F1 6.30 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 618.80 Tm (Real-Tool Governed Agent Studio) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 164.00 618.80 Tm (AgentWorkspaceModal.tsx,) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 164.00 610.65 Tm (workspaceCapabilities.ts,) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 164.00 602.50 Tm (firestoreNotesBridge.ts) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 618.80 Tm (4 agents dispatch real search, Workspace Notes, SQLite) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 610.65 Tm (sessions, and media contracts with HITL approvals & SSE) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 602.50 Tm (traces.) Tj ET
+q 0.60 w 0.859 0.918 0.996 rg 502.00 606.88 46.60 11.00 re f Q
+BT /F2 6.00 Tf 0.114 0.306 0.847 rg 1 0 0 1 505.80 610.08 Tm (LIVE / GATED) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 575.15 528.00 22.10 re B Q
+BT /F1 6.30 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 588.55 Tm (Honest Step Mode Badges) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 164.00 588.55 Tm (src/components/AgentWorkspaceModal.tsx \(lines) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 164.00 580.40 Tm (60-70, 315, 847, 882\)) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 588.55 Tm (Per-step LIVE, FALLBACK, and SIMULATED badges; completed) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 580.40 Tm (outputs offer Open in Chat and Save to Workspace Notes.) Tj ET
+q 0.60 w 0.859 0.918 0.996 rg 502.00 580.70 46.60 11.00 re f Q
+BT /F2 6.00 Tf 0.114 0.306 0.847 rg 1 0 0 1 505.80 583.90 Tm (LIVE / GATED) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 544.90 528.00 30.25 re B Q
+BT /F1 6.30 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 566.45 Tm (Memory Visualizer 8/8 Tiers) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 164.00 566.45 Tm (src/components/MemoryVisualizerModal.tsx) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 566.45 Tm (All 8 tiers hydrated: WORKING, CONVERSATION \(FTS5\),) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 558.30 Tm (EPISODIC, SEMANTIC, PROJECT, USER, KNOWLEDGE_GRAPH,) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 550.15 Tm (LONG_TERM_ARCHIVE.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 502.00 554.52 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 505.80 557.73 Tm (LIVE) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 514.65 528.00 30.25 re B Q
+BT /F1 6.30 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 536.20 Tm (Settings Diagnostics Tab) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 164.00 536.20 Tm (SettingsControlPanel.tsx +) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 164.00 528.05 Tm (intelligenceClient.getReadiness\(\)) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 536.20 Tm (Exposes /api/readiness alongside /api/health and) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 528.05 Tm (/api/providers behind Developer Controls; white-label) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 519.90 Tm (sanitized.) Tj ET
+q 0.60 w 0.859 0.918 0.996 rg 502.00 524.27 46.60 11.00 re f Q
+BT /F2 6.00 Tf 0.114 0.306 0.847 rg 1 0 0 1 505.80 527.48 Tm (LIVE / GATED) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 484.40 528.00 30.25 re B Q
+BT /F1 6.30 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 505.95 Tm (Ecosystem Workspaces &) Tj ET
+BT /F1 6.30 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 497.80 Tm (Quick-Launch) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 164.00 505.95 Tm (src/components/WorkspaceSelectorModal.tsx +) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 164.00 497.80 Tm (src/App.tsx) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 505.95 Tm (Quick-launch strip navigates Home, Chat, Automations, Notes,) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 497.80 Tm (Media Vault, HUD. Future products marked PLANNED /) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 489.65 Tm (CONCEPT SPEC.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 502.00 494.02 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 505.80 497.22 Tm (LIVE) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 454.15 528.00 30.25 re B Q
+BT /F1 6.30 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 475.70 Tm (Hologram Preview Controls) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 164.00 475.70 Tm (src/components/HologramPreviewModal.tsx +) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 164.00 467.55 Tm (src/App.tsx) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 475.70 Tm (Retains CONCEPT PROTOTYPE [DEMO / NOT CONFIGURED]) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 467.55 Tm (badge; adds live RIVO/RIVA readout, Switch persona, Open Live) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 459.40 Tm (Chat, Return to HUD.) Tj ET
+q 0.60 w 0.859 0.918 0.996 rg 502.00 463.77 34.48 11.00 re f Q
+BT /F2 6.00 Tf 0.114 0.306 0.847 rg 1 0 0 1 505.80 466.97 Tm (CONCEPT) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 423.90 528.00 30.25 re B Q
+BT /F1 6.30 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 445.45 Tm (Legacy SQLite Auth Deprecation) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 164.00 445.45 Tm (server.ts \(markLegacyAuthRoute lines 449-481\)) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 445.45 Tm (POST /api/auth/setup, /login, /register emit Deprecation:) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 437.30 Tm (true, X-Ravion-Auth-Mode: legacy-api-only, Replacement) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 429.15 Tm (header.) Tj ET
+q 0.60 w 0.925 0.937 0.953 rg 502.00 433.52 46.00 11.00 re f Q
+BT /F2 6.00 Tf 0.278 0.333 0.412 rg 1 0 0 1 505.80 436.72 Tm (DEPRECATED) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 401.80 528.00 22.10 re B Q
+BT /F1 6.30 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 415.20 Tm (Orphaned Component Hygiene) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 164.00 415.20 Tm (CapabilityCenterModal.tsx \(InlineHistoryPanel.tsx) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 164.00 407.05 Tm (removed\)) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 415.20 Tm (Zero production imports inside src/. Retained solely for unit) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 407.05 Tm (test suites \(multimodal-studio, ravion-completeness-audit\).) Tj ET
+q 0.60 w 0.925 0.937 0.953 rg 502.00 407.35 41.56 11.00 re f Q
+BT /F2 6.00 Tf 0.278 0.333 0.412 rg 1 0 0 1 505.80 410.55 Tm (TEST-ONLY) Tj ET
+q 0.60 w 0.024 0.714 0.831 rg 42.00 374.80 3.50 18.00 re f Q
+BT /F2 12.50 Tf 0.059 0.090 0.165 rg 1 0 0 1 52.00 378.80 Tm (02  Navigation, Shell & UI Component Inventory \(29 .tsx\)) Tj ET
+BT /F1 8.20 Tf 0.392 0.455 0.545 rg 1 0 0 1 52.00 371.80 Tm (28 active/mounted components plus 1 test-only legacy file. EmailVerificationScreen is exported inside AuthScreen.tsx.) Tj ET
+q 0.70 w 0.886 0.910 0.941 RG 42.00 364.30 m 570.00 364.30 l S Q
+q 0.60 w 0.078 0.118 0.204 rg 42.00 338.80 528.00 17.50 re f Q
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 46.00 344.50 Tm (Domain) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 142.00 344.50 Tm (Component File\(s\)) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 320.00 344.50 Tm (Role & Notes) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 504.00 344.50 Tm (Status) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 316.90 528.00 21.90 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 330.20 Tm (Public & Auth \(4 views\)) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 330.20 Tm (BootSequence.tsx, LandingPage.tsx, AuthScreen.tsx) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 322.15 Tm (\(includes EmailVerificationScreen\), OnboardingModal.tsx) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 320.00 330.20 Tm (Firebase Auth sign-in/up, atomic handle claiming, mandatory) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 320.00 322.15 Tm (email_verified === true, companion onboarding.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 504.00 322.35 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 507.80 325.55 Tm (LIVE) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 286.95 528.00 29.95 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 308.30 Tm (Core Shell & Nav) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 308.30 Tm (App.tsx, Dashboard.tsx, TopNavigation.tsx,) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 300.25 Tm (LeftNavigationRail.tsx, RavionLogo.tsx,) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 292.20 Tm (PWAInstallButton.tsx, ErrorBoundary.tsx) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 320.00 308.30 Tm (4 primary tabs \(home, chat, automation, settings\), responsive) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 320.00 300.25 Tm (drawer, PWA install trigger, URL/localStorage sync.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 504.00 296.43 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 507.80 299.62 Tm (LIVE) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 265.05 528.00 21.90 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 278.35 Tm (Home & Ambient Cards) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 278.35 Tm (DashboardClockCards.tsx, LiveLocationMapCard.tsx,) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 270.30 Tm (VionAvatar.tsx) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 320.00 278.35 Tm (Time greeting, weather widget, live avatar stage, Maps card) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 320.00 270.30 Tm (\(uses optional VITE_GOOGLE_MAPS_API_KEY\).) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 504.00 270.50 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 507.80 273.70 Tm (LIVE) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 235.10 528.00 29.95 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 256.45 Tm (Chat & Markdown) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 256.45 Tm (ChatWorkspace.tsx, AssistantMarkdown.tsx) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 320.00 256.45 Tm (SSE streaming chat, webcam/audio/file attachments, Media) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 320.00 248.40 Tm (Vault insert, FTS5 history drawer, normalized nested code) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 320.00 240.35 Tm (blocks.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 504.00 244.58 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 507.80 247.78 Tm (LIVE) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 213.20 528.00 21.90 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 226.50 Tm (Productivity & Vault) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 226.50 Tm (NotesWorkspaceModal.tsx, MediaWorkspaceModal.tsx,) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 218.45 Tm (MemoryVisualizerModal.tsx, AutomationWorkflowPanel.tsx) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 320.00 226.50 Tm (Notes CRUD, Media Vault \(SQLite binary + Firestore) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 320.00 218.45 Tm (metadata\), 8-tier Memory Fabric, scheduled automations.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 504.00 218.65 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 507.80 221.85 Tm (LIVE) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 191.30 528.00 21.90 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 204.60 Tm (Dev-Gated Tools) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 204.60 Tm (AgentWorkspaceModal.tsx, McpInspectorPanel.tsx,) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 196.55 Tm (LocalRuntimeModal.tsx) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 320.00 204.60 Tm (Governed Agent Studio, MCP Tool Inspector, and local private) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 320.00 196.55 Tm (inference host setup.) Tj ET
+q 0.60 w 0.859 0.918 0.996 rg 504.00 196.75 46.60 11.00 re f Q
+BT /F2 6.00 Tf 0.114 0.306 0.847 rg 1 0 0 1 507.80 199.95 Tm (LIVE / GATED) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 153.30 528.00 38.00 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 182.70 Tm (Settings & Utility Modals) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 182.70 Tm (SettingsControlPanel.tsx, AppearancePanel.tsx,) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 174.65 Tm (WorkspaceSelectorModal.tsx, HologramPreviewModal.tsx,) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 166.60 Tm (NotificationsModal.tsx, LegalModals.tsx,) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 158.55 Tm (ProUpgradeModal.tsx) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 320.00 182.70 Tm (Theme/accent/persona, Diagnostics \(/api/readiness\),) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 320.00 174.65 Tm (Ecosystem quick-launch, Hologram concept preview, Pro) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 320.00 166.60 Tm (waitlist.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 504.00 166.80 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 507.80 170.00 Tm (LIVE) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 123.35 528.00 29.95 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 144.70 Tm (Legacy Test-Only) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 144.70 Tm (CapabilityCenterModal.tsx) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 320.00 144.70 Tm (Unmounted in src/; referenced solely by) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 320.00 136.65 Tm (tests/multimodal-studio.test.ts &) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 320.00 128.60 Tm (ravion-completeness-audit.test.ts.) Tj ET
+q 0.60 w 0.925 0.937 0.953 rg 504.00 132.83 41.56 11.00 re f Q
+BT /F2 6.00 Tf 0.278 0.333 0.412 rg 1 0 0 1 507.80 136.03 Tm (TEST-ONLY) Tj ET
+q 0.50 w 0.886 0.910 0.941 RG 42.00 31 m 570.00 31 l S Q
+BT /F1 7.2 Tf 0.392 0.455 0.545 rg 1 0 0 1 42.00 19 Tm (RAVION Post-Fix Audit Report  |  Read-only repository snapshot  |  ravion.ai.studio) Tj ET
+BT /F2 7.2 Tf 0.200 0.255 0.333 rg 1 0 0 1 534.43 19 Tm (Page 2 of 5) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 19046 >>
+stream
+q 0.60 w 0.024 0.714 0.831 rg 0.00 788.00 612.00 4.00 re f Q
+BT /F2 8.00 Tf 0.031 0.569 0.698 rg 1 0 0 1 42.00 764.00 Tm (RAVION \(ravion.ai.studio\)) Tj ET
+BT /F1 7.50 Tf 0.392 0.455 0.545 rg 1 0 0 1 308.10 764.00 Tm (Post-Fix Codebase & Feature Audit Report  |  Creator & Founder: HR.Himanshu) Tj ET
+q 0.60 w 0.886 0.910 0.941 RG 42.00 757.00 m 570.00 757.00 l S Q
+q 0.60 w 0.024 0.714 0.831 rg 42.00 724.00 3.50 18.00 re f Q
+BT /F2 12.50 Tf 0.059 0.090 0.165 rg 1 0 0 1 52.00 728.00 Tm (03  Backend Express API & WebSocket Inventory \(server.ts\)) Tj ET
+BT /F1 8.20 Tf 0.392 0.455 0.545 rg 1 0 0 1 52.00 721.00 Tm (Total: 58 Express API endpoints + 1 SPA catch-all route \(app.get\('*'\)\) + 1 bidirectional Live Voice WebSocket proxy.) Tj ET
+q 0.70 w 0.886 0.910 0.941 RG 42.00 713.50 m 570.00 713.50 l S Q
+q 0.60 w 0.078 0.118 0.204 rg 42.00 688.00 528.00 17.50 re f Q
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 46.00 693.70 Tm (Group) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 142.00 693.70 Tm (Count) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 172.00 693.70 Tm (Endpoints \(Method & Path\)) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 358.00 693.70 Tm (Auth & Storage Notes) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 504.00 693.70 Tm (Status) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 658.65 528.00 29.35 re B Q
+BT /F1 6.00 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 679.60 Tm (Auth \(Firebase & Session\)) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 679.60 Tm (6) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 679.60 Tm (GET /api/auth/disclosure, GET /api/auth/setup-status, POST) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 671.75 Tm (/api/auth/firebase-session, POST /api/auth/logout, GET) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 663.90 Tm (/api/auth/session, PUT /api/auth/preferences) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 679.60 Tm (Firebase ID token + email_verified, HttpOnly cookie) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 671.75 Tm (exchange, companion preferences synced.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 504.00 667.82 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 507.80 671.02 Tm (LIVE) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 629.30 528.00 29.35 re B Q
+BT /F1 6.00 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 650.25 Tm (Auth \(Legacy SQLite\)) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 650.25 Tm (3) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 650.25 Tm (POST /api/auth/setup, POST /api/auth/login, POST) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 642.40 Tm (/api/auth/register) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 650.25 Tm (Isolated/API-only for tests & compat. Emits) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 642.40 Tm (Deprecation: true + X-Ravion-Auth-Mode:) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 634.55 Tm (legacy-api-only.) Tj ET
+q 0.60 w 0.925 0.937 0.953 rg 504.00 638.47 46.00 11.00 re f Q
+BT /F2 6.00 Tf 0.278 0.333 0.412 rg 1 0 0 1 507.80 641.67 Tm (DEPRECATED) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 599.95 528.00 29.35 re B Q
+BT /F1 6.00 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 620.90 Tm (Platform & Diagnostics) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 620.90 Tm (5) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 620.90 Tm (GET /api/health, GET /api/readiness, GET /api/hardware/profile,) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 613.05 Tm (GET /api/environment/weather, POST /api/storage/backup) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 620.90 Tm (/api/readiness feeds Settings Diagnostics;) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 613.05 Tm (/api/storage/backup is Admin-only atomic SQLite) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 605.20 Tm (export.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 504.00 609.12 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 507.80 612.32 Tm (LIVE) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 570.60 528.00 29.35 re B Q
+BT /F1 6.00 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 591.55 Tm (Local Engine Runtime) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 591.55 Tm (4) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 591.55 Tm (GET /api/local-runtime/status, GET /api/local-runtime/catalog,) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 583.70 Tm (POST /api/local-runtime/configure, POST) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 575.85 Tm (/api/local-runtime/test-connection) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 591.55 Tm (Optional private local host configuration persisted) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 583.70 Tm (in runtime_settings table.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 504.00 579.77 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 507.80 582.97 Tm (LIVE) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 541.25 528.00 29.35 re B Q
+BT /F1 6.00 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 562.20 Tm (Providers & Capabilities) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 562.20 Tm (4) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 562.20 Tm (GET /api/providers, GET /api/capabilities, GET) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 554.35 Tm (/api/capabilities/free-quota, POST /api/capabilities/invoke) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 562.20 Tm (8 registered contracts with governance checks,) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 554.35 Tm (free-tier daily quota tracking, and fallback) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 546.50 Tm (routing.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 504.00 550.42 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 507.80 553.62 Tm (LIVE) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 511.90 528.00 29.35 re B Q
+BT /F1 6.00 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 532.85 Tm (Async Media Jobs) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 532.85 Tm (4) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 532.85 Tm (GET /api/jobs, GET /api/jobs/:jobId, POST) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 525.00 Tm (/api/jobs/:jobId/cancel, POST) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 517.15 Tm (/api/jobs/:jobId/complete-client-render) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 532.85 Tm (Tracks async video/animation/music jobs in) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 525.00 Tm (SQLite async_jobs; accepts browser WebM render) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 517.15 Tm (fallback.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 504.00 521.07 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 507.80 524.27 Tm (LIVE) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 482.55 528.00 29.35 re B Q
+BT /F1 6.00 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 503.50 Tm (Media Vault CRUD) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 503.50 Tm (4) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 503.50 Tm (GET /api/media, POST /api/media, GET /api/media/:assetId,) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 495.65 Tm (DELETE /api/media/:assetId) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 503.50 Tm (Per-user isolated SQLite media_assets) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 495.65 Tm (\(binary/data\) paired with metadata-only) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 487.80 Tm (Firestore sync.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 504.00 491.72 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 507.80 494.92 Tm (LIVE) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 453.20 528.00 29.35 re B Q
+BT /F1 6.00 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 474.15 Tm (Memory & FTS5 Search) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 474.15 Tm (5) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 474.15 Tm (GET /api/memory/session, POST /api/memory/session/turn,) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 466.30 Tm (DELETE /api/memory/session, GET /api/memory/sessions, GET) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 458.45 Tm (/api/memory/search) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 474.15 Tm (SQLite conversation_sessions,) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 466.30 Tm (conversation_turns, and FTS5 BM25 virtual index.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 504.00 462.37 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 507.80 465.57 Tm (LIVE) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 423.85 528.00 29.35 re B Q
+BT /F1 6.00 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 444.80 Tm (Streaming Intelligence) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 444.80 Tm (1) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 444.80 Tm (POST /api/intelligence/stream) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 444.80 Tm (SSE with immediate flushHeaders, keep-alive) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 436.95 Tm (heartbeats, failover, redaction, user displayName) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 429.10 Tm (context.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 504.00 433.02 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 507.80 436.22 Tm (LIVE) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 386.65 528.00 37.20 re B Q
+BT /F1 6.00 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 415.45 Tm (Governed Agent Studio) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 415.45 Tm (9) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 415.45 Tm (GET /api/agents, POST /api/agents/runs, GET /api/agents/runs,) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 407.60 Tm (GET /api/agents/runs/:runId, GET) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 399.75 Tm (/api/agents/runs/:runId/stream, POST .../plan, POST .../execute,) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 391.90 Tm (POST .../approvals/:approvalId/decide, POST .../cancel) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 415.45 Tm (Auth-guarded \(Firebase ID token + email_verified\);) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 407.60 Tm (real-tool dispatch, HITL approvals, SSE trace) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 399.75 Tm (stream, SQLite agent_runs.) Tj ET
+q 0.60 w 0.859 0.918 0.996 rg 504.00 399.75 46.60 11.00 re f Q
+BT /F2 6.00 Tf 0.114 0.306 0.847 rg 1 0 0 1 507.80 402.95 Tm (LIVE / GATED) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 357.30 528.00 29.35 re B Q
+BT /F1 6.00 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 378.25 Tm (Workspace & MCP) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 378.25 Tm (5) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 378.25 Tm (GET /api/workspace/metadata, GET /api/workspace/files, GET) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 370.40 Tm (/api/mcp/tools, POST /api/mcp/tools/invoke, GET) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 362.55 Tm (/api/mcp/audit) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 378.25 Tm (Read-only workspace_list_directory \(path.sep) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 370.40 Tm (confined\) & system_clock; SQLite mcp_audit_logs.) Tj ET
+q 0.60 w 0.859 0.918 0.996 rg 504.00 366.47 46.60 11.00 re f Q
+BT /F2 6.00 Tf 0.114 0.306 0.847 rg 1 0 0 1 507.80 369.67 Tm (LIVE / GATED) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 327.95 528.00 29.35 re B Q
+BT /F1 6.00 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 348.90 Tm (Billing & Waitlist) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 348.90 Tm (3) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 348.90 Tm (GET /api/billing/status, POST /api/billing/activate, POST) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 341.05 Tm (/api/billing/waitlist) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 348.90 Tm (Waitlist writes to SQLite pro_waitlist. /activate) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 341.05 Tm (returns 403 PRO_ACTIVATION_GATED without) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 333.20 Tm (allowlist.) Tj ET
+q 0.60 w 0.996 0.953 0.780 rg 504.00 337.12 34.84 11.00 re f Q
+BT /F2 6.00 Tf 0.573 0.251 0.055 rg 1 0 0 1 507.80 340.32 Tm (WAITLIST) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 298.60 528.00 29.35 re B Q
+BT /F1 6.00 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 319.55 Tm (Prompt Automations) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 319.55 Tm (5) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 319.55 Tm (GET /api/automations, POST /api/automations, PATCH) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 311.70 Tm (/api/automations/:id, DELETE /api/automations/:id, POST) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 303.85 Tm (/api/automations/:id/run) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 319.55 Tm (SQLite prompt_automations + Firestore fallback) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 311.70 Tm (lookup + server scheduleTicker.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 504.00 307.77 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 507.80 310.97 Tm (LIVE) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 269.25 528.00 29.35 re B Q
+BT /F1 6.00 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 290.20 Tm (Live Voice WS Proxy) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 290.20 Tm (1 WS) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 290.20 Tm (attachVoiceLiveWebSocket\(httpServer\) \(geminiLiveProxy.ts\)) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 290.20 Tm (Bidirectional audio streaming proxy with) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 282.35 Tm (automatic fallback when cloud voice key) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 274.50 Tm (unavailable.) Tj ET
+q 0.60 w 0.996 0.953 0.780 rg 504.00 278.42 41.56 11.00 re f Q
+BT /F2 6.00 Tf 0.573 0.251 0.055 rg 1 0 0 1 507.80 281.62 Tm (ENV-GATED) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 247.75 528.00 21.50 re B Q
+BT /F1 6.00 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 260.85 Tm (SPA Catch-All) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 142.00 260.85 Tm (1) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 172.00 260.85 Tm (GET *) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 260.85 Tm (Serves built Vite SPA index.html for client-side) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 358.00 253.00 Tm (routing.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 504.00 253.00 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 507.80 256.20 Tm (LIVE) Tj ET
+q 0.60 w 0.024 0.714 0.831 rg 42.00 220.75 3.50 18.00 re f Q
+BT /F2 12.50 Tf 0.059 0.090 0.165 rg 1 0 0 1 52.00 224.75 Tm (04  Capabilities, Governed Agents & MCP Tool Registry) Tj ET
+BT /F1 8.20 Tf 0.392 0.455 0.545 rg 1 0 0 1 52.00 217.75 Tm (Strict white-label brand sanitization enforced across user-facing UI via src/shared/ravionBrandSanitizer.ts.) Tj ET
+q 0.70 w 0.886 0.910 0.941 RG 42.00 210.25 m 570.00 210.25 l S Q
+q 0.60 w 0.078 0.118 0.204 rg 42.00 184.75 528.00 17.50 re f Q
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 46.00 190.45 Tm (Subsystem) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 140.00 190.45 Tm (Exact Registered IDs \(Source of Truth\)) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 324.00 190.45 Tm (Execution & Fallback Behavior) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 504.00 190.45 Tm (Status) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 154.80 528.00 29.95 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 176.15 Tm (8 Multimodal Capabilities) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 140.00 176.15 Tm (media.image.generate, media.image.edit, media.video.generate,) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 140.00 168.10 Tm (media.image.animate, media.music.generate,) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 140.00 160.05 Tm (voice.conversation, audio.transcribe, network.search) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 324.00 176.15 Tm (Dispatches real cloud/high-speed adapters when env keys) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 324.00 168.10 Tm (exist; degrades cleanly to RAVION Studio / ffmpeg-static /) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 324.00 160.05 Tm (client WebM / simulated demo fallback.) Tj ET
+q 0.60 w 0.996 0.953 0.780 rg 504.00 164.27 41.56 11.00 re f Q
+BT /F2 6.00 Tf 0.573 0.251 0.055 rg 1 0 0 1 507.80 167.47 Tm (ENV-GATED) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 116.80 528.00 38.00 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 146.20 Tm (4 Governed Agents) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 140.00 146.20 Tm (agent_workspace_analyst, agent_research_synthesizer,) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 140.00 138.15 Tm (agent_creative_director, agent_governed_orchestrator) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 324.00 146.20 Tm (Real grounded search, Workspace Notes CRUD bridge, SQLite) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 324.00 138.15 Tm (session read, media contract call. HITL approvals pause) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 324.00 130.10 Tm (execution; step badges report LIVE / FALLBACK /) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 324.00 122.05 Tm (SIMULATED.) Tj ET
+q 0.60 w 0.859 0.918 0.996 rg 504.00 130.30 46.60 11.00 re f Q
+BT /F2 6.00 Tf 0.114 0.306 0.847 rg 1 0 0 1 507.80 133.50 Tm (LIVE / GATED) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 86.85 528.00 29.95 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 108.20 Tm (2 Built-In MCP Tools) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 140.00 108.20 Tm (workspace_list_directory, system_clock) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 324.00 108.20 Tm (Strictly read-only. workspace_list_directory enforces) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 324.00 100.15 Tm (path.sep root confinement. Every invocation logged to) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 324.00 92.10 Tm (mcp_audit_logs.) Tj ET
+q 0.60 w 0.859 0.918 0.996 rg 504.00 96.32 46.60 11.00 re f Q
+BT /F2 6.00 Tf 0.114 0.306 0.847 rg 1 0 0 1 507.80 99.52 Tm (LIVE / GATED) Tj ET
+q 0.50 w 0.886 0.910 0.941 RG 42.00 31 m 570.00 31 l S Q
+BT /F1 7.2 Tf 0.392 0.455 0.545 rg 1 0 0 1 42.00 19 Tm (RAVION Post-Fix Audit Report  |  Read-only repository snapshot  |  ravion.ai.studio) Tj ET
+BT /F2 7.2 Tf 0.200 0.255 0.333 rg 1 0 0 1 534.43 19 Tm (Page 3 of 5) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 18009 >>
+stream
+q 0.60 w 0.024 0.714 0.831 rg 0.00 788.00 612.00 4.00 re f Q
+BT /F2 8.00 Tf 0.031 0.569 0.698 rg 1 0 0 1 42.00 764.00 Tm (RAVION \(ravion.ai.studio\)) Tj ET
+BT /F1 7.50 Tf 0.392 0.455 0.545 rg 1 0 0 1 308.10 764.00 Tm (Post-Fix Codebase & Feature Audit Report  |  Creator & Founder: HR.Himanshu) Tj ET
+q 0.60 w 0.886 0.910 0.941 RG 42.00 757.00 m 570.00 757.00 l S Q
+q 0.60 w 0.024 0.714 0.831 rg 42.00 724.00 3.50 18.00 re f Q
+BT /F2 12.50 Tf 0.059 0.090 0.165 rg 1 0 0 1 52.00 728.00 Tm (05  SQLite Durable Schema Inventory \(16 Tables\)) Tj ET
+BT /F1 8.20 Tf 0.392 0.455 0.545 rg 1 0 0 1 52.00 721.00 Tm (Verified directly from src/packages/storage/sqliteEngine.ts: 15 relational tables + 1 FTS5 full-text virtual index.) Tj ET
+q 0.70 w 0.886 0.910 0.941 RG 42.00 713.50 m 570.00 713.50 l S Q
+q 0.60 w 0.078 0.118 0.204 rg 42.00 688.00 528.00 17.50 re f Q
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 46.00 693.70 Tm (#) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 70.00 693.70 Tm (Table Name) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 216.00 693.70 Tm (Type) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 288.00 693.70 Tm (Primary Purpose & Isolation) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 506.00 693.70 Tm (Status) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 674.00 528.00 14.00 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 679.40 Tm (1) Tj ET
+BT /F3 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 70.00 679.40 Tm (users) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 216.00 679.40 Tm (TABLE) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 288.00 679.40 Tm (Legacy local API user directory \(isolated from primary Firebase Auth\).) Tj ET
+q 0.60 w 0.925 0.937 0.953 rg 506.00 675.50 46.00 11.00 re f Q
+BT /F2 6.00 Tf 0.278 0.333 0.412 rg 1 0 0 1 509.80 678.70 Tm (DEPRECATED) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 660.00 528.00 14.00 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 665.40 Tm (2) Tj ET
+BT /F3 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 70.00 665.40 Tm (sessions) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 216.00 665.40 Tm (TABLE) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 288.00 665.40 Tm (Legacy server auth session tokens.) Tj ET
+q 0.60 w 0.925 0.937 0.953 rg 506.00 661.50 46.00 11.00 re f Q
+BT /F2 6.00 Tf 0.278 0.333 0.412 rg 1 0 0 1 509.80 664.70 Tm (DEPRECATED) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 646.00 528.00 14.00 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 651.40 Tm (3) Tj ET
+BT /F3 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 70.00 651.40 Tm (conversation_sessions) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 216.00 651.40 Tm (TABLE) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 288.00 651.40 Tm (User/tenant/workspace-scoped chat session headers.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 506.00 647.50 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 509.80 650.70 Tm (LIVE) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 632.00 528.00 14.00 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 637.40 Tm (4) Tj ET
+BT /F3 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 70.00 637.40 Tm (conversation_turns) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 216.00 637.40 Tm (TABLE) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 288.00 637.40 Tm (Persisted prompt/response turns with timestamps and model metadata.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 506.00 633.50 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 509.80 636.70 Tm (LIVE) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 618.00 528.00 14.00 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 623.40 Tm (5) Tj ET
+BT /F3 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 70.00 623.40 Tm (conversation_turns_fts) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 216.00 623.40 Tm (FTS5 VIRTUAL) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 288.00 623.40 Tm (BM25 full-text search index backing /api/memory/search.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 506.00 619.50 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 509.80 622.70 Tm (LIVE) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 604.00 528.00 14.00 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 609.40 Tm (6) Tj ET
+BT /F3 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 70.00 609.40 Tm (media_assets) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 216.00 609.40 Tm (TABLE) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 288.00 609.40 Tm (Binary/data URI storage for generated & uploaded Media Vault items.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 506.00 605.50 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 509.80 608.70 Tm (LIVE) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 590.00 528.00 14.00 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 595.40 Tm (7) Tj ET
+BT /F3 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 70.00 595.40 Tm (agent_runs) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 216.00 595.40 Tm (TABLE) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 288.00 595.40 Tm (Governed Agent Studio execution state, plans, traces & reflections.) Tj ET
+q 0.60 w 0.859 0.918 0.996 rg 506.00 591.50 46.60 11.00 re f Q
+BT /F2 6.00 Tf 0.114 0.306 0.847 rg 1 0 0 1 509.80 594.70 Tm (LIVE / GATED) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 576.00 528.00 14.00 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 581.40 Tm (8) Tj ET
+BT /F3 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 70.00 581.40 Tm (runtime_settings) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 216.00 581.40 Tm (TABLE) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 288.00 581.40 Tm (Configured optional local engine host & model settings.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 506.00 577.50 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 509.80 580.70 Tm (LIVE) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 562.00 528.00 14.00 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 567.40 Tm (9) Tj ET
+BT /F3 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 70.00 567.40 Tm (async_jobs) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 216.00 567.40 Tm (TABLE) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 288.00 567.40 Tm (Lifecycle tracking for long-running video, animate & music jobs.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 506.00 563.50 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 509.80 566.70 Tm (LIVE) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 548.00 528.00 14.00 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 553.40 Tm (10) Tj ET
+BT /F3 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 70.00 553.40 Tm (capability_audit_logs) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 216.00 553.40 Tm (TABLE) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 288.00 553.40 Tm (Governance audit log for multimodal capability invocations.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 506.00 549.50 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 509.80 552.70 Tm (LIVE) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 534.00 528.00 14.00 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 539.40 Tm (11) Tj ET
+BT /F3 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 70.00 539.40 Tm (mcp_audit_logs) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 216.00 539.40 Tm (TABLE) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 288.00 539.40 Tm (Audit log for MCP tool inspections and invocations.) Tj ET
+q 0.60 w 0.859 0.918 0.996 rg 506.00 535.50 46.60 11.00 re f Q
+BT /F2 6.00 Tf 0.114 0.306 0.847 rg 1 0 0 1 509.80 538.70 Tm (LIVE / GATED) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 520.00 528.00 14.00 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 525.40 Tm (12) Tj ET
+BT /F3 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 70.00 525.40 Tm (pro_waitlist) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 216.00 525.40 Tm (TABLE) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 288.00 525.40 Tm (Waitlist registrations submitted via POST /api/billing/waitlist.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 506.00 521.50 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 509.80 524.70 Tm (LIVE) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 506.00 528.00 14.00 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 511.40 Tm (13) Tj ET
+BT /F3 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 70.00 511.40 Tm (pro_licenses) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 216.00 511.40 Tm (TABLE) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 288.00 511.40 Tm (Server-allowlist preview Pro licenses \(no live payment gateway\).) Tj ET
+q 0.60 w 0.996 0.953 0.780 rg 506.00 507.50 34.84 11.00 re f Q
+BT /F2 6.00 Tf 0.573 0.251 0.055 rg 1 0 0 1 509.80 510.70 Tm (WAITLIST) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 492.00 528.00 14.00 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 497.40 Tm (14) Tj ET
+BT /F3 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 70.00 497.40 Tm (prompt_automations) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 216.00 497.40 Tm (TABLE) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 288.00 497.40 Tm (Scheduled/manual saved prompt workflows & run counts.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 506.00 493.50 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 509.80 496.70 Tm (LIVE) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 478.00 528.00 14.00 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 483.40 Tm (15) Tj ET
+BT /F3 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 70.00 483.40 Tm (free_media_usage) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 216.00 483.40 Tm (TABLE) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 288.00 483.40 Tm (Per-user daily free-tier multimodal quota accounting.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 506.00 479.50 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 509.80 482.70 Tm (LIVE) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 464.00 528.00 14.00 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 469.40 Tm (16) Tj ET
+BT /F3 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 70.00 469.40 Tm (schema_migrations) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 216.00 469.40 Tm (TABLE) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 288.00 469.40 Tm (Tracks SQLite schema version migrations.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 506.00 465.50 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 509.80 468.70 Tm (LIVE) Tj ET
+q 0.60 w 0.024 0.714 0.831 rg 42.00 437.00 3.50 18.00 re f Q
+BT /F2 12.50 Tf 0.059 0.090 0.165 rg 1 0 0 1 52.00 441.00 Tm (06  Firestore Security Rules & Synced Paths \(10 Match Blocks\)) Tj ET
+BT /F1 8.20 Tf 0.392 0.455 0.545 rg 1 0 0 1 52.00 434.00 Tm (Verified from firestore.rules \(824 lines\). Global default-deny match /{document=**} enforced first; email_verified required for all user) Tj ET
+BT /F1 8.20 Tf 0.392 0.455 0.545 rg 1 0 0 1 52.00 423.50 Tm (data.) Tj ET
+q 0.70 w 0.886 0.910 0.941 RG 42.00 416.00 m 570.00 416.00 l S Q
+q 0.60 w 0.078 0.118 0.204 rg 42.00 390.50 528.00 17.50 re f Q
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 46.00 396.20 Tm (Firestore Path) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 198.00 396.20 Tm (Access Policy & Validation) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 364.00 396.20 Tm (Data Stored) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 512.00 396.20 Tm (Status) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 369.00 528.00 21.50 re B Q
+BT /F3 6.00 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 382.10 Tm (/usernames/{usernameNormalized}) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 198.00 382.10 Tm (get: exact valid ID; list: false; create: signed-in atomic) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 198.00 374.25 Tm (claim; update: false.) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 364.00 382.10 Tm (Unique handle -> {uid, email, createdAt} lookup.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 512.00 374.25 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 515.80 377.45 Tm (LIVE) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 347.50 528.00 21.50 re B Q
+BT /F3 6.00 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 360.60 Tm (/users/{userId}) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 198.00 360.60 Tm (Verified owner or admin; strict schema allowlist;) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 198.00 352.75 Tm (username immutable.) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 364.00 360.60 Tm (Display name, RIVO/RIVA persona, theme,) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 364.00 352.75 Tm (onboarding.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 512.00 352.75 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 515.80 355.95 Tm (LIVE) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 326.00 528.00 21.50 re B Q
+BT /F3 6.00 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 339.10 Tm (/users/{userId}/private/{docId}) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 198.00 339.10 Tm (docId == 'info'; list: false; owner or admin; parent profile) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 198.00 331.25 Tm (required.) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 364.00 339.10 Tm (Isolated PII: email, optional photoUrl.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 512.00 331.25 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 515.80 334.45 Tm (LIVE) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 304.50 528.00 21.50 re B Q
+BT /F3 6.00 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 317.60 Tm (/users/{userId}/savedPlaces/{placeDocId}) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 198.00 317.60 Tm (Verified owner or admin; lat/lng bounds checked.) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 364.00 317.60 Tm (Pinned map locations feeding Memory PROJECT/KG) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 364.00 309.75 Tm (tiers.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 512.00 309.75 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 515.80 312.95 Tm (LIVE) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 283.00 528.00 21.50 re B Q
+BT /F3 6.00 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 296.10 Tm (/users/{userId}/notes/{noteId}) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 198.00 296.10 Tm (Verified owner or admin; active edits & one-way archive) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 198.00 288.25 Tm (lock.) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 364.00 296.10 Tm (Workspace Notes CRUD + tags \(max 8 tags, 2000) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 364.00 288.25 Tm (chars\).) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 512.00 288.25 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 515.80 291.45 Tm (LIVE) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 269.00 528.00 14.00 re B Q
+BT /F3 6.00 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 274.60 Tm (/users/{userId}/conversations/{sessionId}) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 198.00 274.60 Tm (Verified owner or admin; monotonic/validated summary.) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 364.00 274.60 Tm (Thread metadata, persona, turnCount, preview.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 512.00 270.50 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 515.80 273.70 Tm (LIVE) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 255.00 528.00 14.00 re B Q
+BT /F3 6.00 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 260.60 Tm (.../conversations/{sessionId}/turns/{turnId}) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 198.00 260.60 Tm (Append-only \(update: false\); owner or admin.) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 364.00 260.60 Tm (Synced conversation turns \(up to 12,000 chars\).) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 512.00 256.50 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 515.80 259.70 Tm (LIVE) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 241.00 528.00 14.00 re B Q
+BT /F3 6.00 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 246.60 Tm (/users/{userId}/automations/{automationId}) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 198.00 246.60 Tm (Verified owner or admin; runCount monotonic >= existing.) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 364.00 246.60 Tm (Automation workflow definitions & run previews.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 512.00 242.50 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 515.80 245.70 Tm (LIVE) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 219.50 528.00 21.50 re B Q
+BT /F3 6.00 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 232.60 Tm (/users/{userId}/mediaAssets/{assetId}) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 198.00 232.60 Tm (Verified owner or admin; HTTPS-only externalUrl; NO raw) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 198.00 224.75 Tm (base64.) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 364.00 232.60 Tm (Media Vault metadata synced without binary blobs.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 512.00 224.75 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 515.80 227.95 Tm (LIVE) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 205.50 528.00 14.00 re B Q
+BT /F3 6.00 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 211.10 Tm (/admins/{adminUid}) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 198.00 211.10 Tm (get: self or admin; list/create/update/delete: false.) Tj ET
+BT /F1 6.00 Tf 0.200 0.255 0.333 rg 1 0 0 1 364.00 211.10 Tm (Out-of-band RBAC administrator lookup table.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 512.00 207.00 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 515.80 210.20 Tm (LIVE) Tj ET
+q 0.50 w 0.886 0.910 0.941 RG 42.00 31 m 570.00 31 l S Q
+BT /F1 7.2 Tf 0.392 0.455 0.545 rg 1 0 0 1 42.00 19 Tm (RAVION Post-Fix Audit Report  |  Read-only repository snapshot  |  ravion.ai.studio) Tj ET
+BT /F2 7.2 Tf 0.200 0.255 0.333 rg 1 0 0 1 534.43 19 Tm (Page 4 of 5) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 14453 >>
+stream
+q 0.60 w 0.024 0.714 0.831 rg 0.00 788.00 612.00 4.00 re f Q
+BT /F2 8.00 Tf 0.031 0.569 0.698 rg 1 0 0 1 42.00 764.00 Tm (RAVION \(ravion.ai.studio\)) Tj ET
+BT /F1 7.50 Tf 0.392 0.455 0.545 rg 1 0 0 1 308.10 764.00 Tm (Post-Fix Codebase & Feature Audit Report  |  Creator & Founder: HR.Himanshu) Tj ET
+q 0.60 w 0.886 0.910 0.941 RG 42.00 757.00 m 570.00 757.00 l S Q
+q 0.60 w 0.024 0.714 0.831 rg 42.00 724.00 3.50 18.00 re f Q
+BT /F2 12.50 Tf 0.059 0.090 0.165 rg 1 0 0 1 52.00 728.00 Tm (07  True Code/Product Gaps vs. External Keys & Payments) Tj ET
+BT /F1 8.20 Tf 0.392 0.455 0.545 rg 1 0 0 1 52.00 721.00 Tm (Clear separation so deployment prerequisites and roadmap items are never conflated with missing codebase bugs.) Tj ET
+q 0.70 w 0.886 0.910 0.941 RG 42.00 713.50 m 570.00 713.50 l S Q
+BT /F1 9.00 Tf 0.059 0.090 0.165 rg 1 0 0 1 42.00 705.50 Tm (A. Remaining True Code / Product Gaps \(Verified in Repo\)) Tj ET
+q 0.60 w 0.078 0.118 0.204 rg 42.00 672.50 528.00 17.50 re f Q
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 46.00 678.20 Tm (Item) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 164.00 678.20 Tm (Exact File / Location) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 316.00 678.20 Tm (Description of Gap) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 506.00 678.20 Tm (Severity) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 626.45 528.00 46.05 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 663.90 Tm (Stale Readiness Metadata for Memory) Tj ET
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 655.85 Tm (Tiers 3-8) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 164.00 663.90 Tm (src/packages/core-runtime/capabilityReadiness.ts) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 164.00 655.85 Tm (\(lines 208-218\)) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 663.90 Tm (Entry 'memory.extended_tiers' still reports SIMULATED /) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 655.85 Tm (IN_MEMORY_ONLY even though MemoryVisualizerModal.tsx now) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 647.80 Tm (hydrates all 8 tiers from live SQLite, automations, notes, places,) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 639.75 Tm (and Media Vault metadata \(with derived indexes for SEMANTIC &) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 631.70 Tm (KNOWLEDGE_GRAPH\).) Tj ET
+q 0.60 w 1.000 0.894 0.902 rg 506.00 643.98 38.68 11.00 re f Q
+BT /F2 6.00 Tf 0.624 0.071 0.224 rg 1 0 0 1 509.80 647.18 Tm (MINOR GAP) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 596.50 528.00 29.95 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 617.85 Tm (No External Vector DB / Graph) Tj ET
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 609.80 Tm (Extraction Engine) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 164.00 617.85 Tm (src/components/MemoryVisualizerModal.tsx) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 617.85 Tm (Honest product scope: SEMANTIC and KNOWLEDGE_GRAPH tiers) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 609.80 Tm (use deterministic local keyword/relation derivation rather than) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 601.75 Tm (vector embeddings or LLM entity extraction.) Tj ET
+q 0.60 w 0.859 0.918 0.996 rg 506.00 605.98 34.48 11.00 re f Q
+BT /F2 6.00 Tf 0.114 0.306 0.847 rg 1 0 0 1 509.80 609.18 Tm (PLANNED) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 566.55 528.00 29.95 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 587.90 Tm (Future Ecosystem Product Surfaces) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 164.00 587.90 Tm (src/components/WorkspaceSelectorModal.tsx) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 587.90 Tm (Developer, Business, Cloud, Vision, Robotics, and API & SDK cards) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 579.85 Tm (are intentionally scoped as PLANNED / CONCEPT SPEC roadmap) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 571.80 Tm (horizons.) Tj ET
+q 0.60 w 0.859 0.918 0.996 rg 506.00 576.02 34.48 11.00 re f Q
+BT /F2 6.00 Tf 0.114 0.306 0.847 rg 1 0 0 1 509.80 579.23 Tm (CONCEPT) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 536.60 528.00 29.95 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 557.95 Tm (Physical Holographic Hardware Driver) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 164.00 557.95 Tm (src/components/HologramPreviewModal.tsx) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 557.95 Tm (45-degree Pepper's Ghost / 3D fan projection is explicitly labeled) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 549.90 Tm (CONCEPT PROTOTYPE [DEMO / NOT CONFIGURED] with live) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 316.00 541.85 Tm (persona state readout.) Tj ET
+q 0.60 w 0.859 0.918 0.996 rg 506.00 546.07 34.48 11.00 re f Q
+BT /F2 6.00 Tf 0.114 0.306 0.847 rg 1 0 0 1 509.80 549.27 Tm (CONCEPT) Tj ET
+BT /F1 9.00 Tf 0.059 0.090 0.165 rg 1 0 0 1 42.00 531.60 Tm (B. External Environment Keys \(Optional  -  Graceful Fallbacks Wired\)) Tj ET
+q 0.60 w 0.078 0.118 0.204 rg 42.00 498.60 528.00 17.50 re f Q
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 46.00 504.30 Tm (Env Variable \(.env.example\)) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 164.00 504.30 Tm (Scope) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 220.00 504.30 Tm (Capabilities Unlocked) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 360.00 504.30 Tm (Behavior When Unset) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 506.00 504.30 Tm (Category) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 468.65 528.00 29.95 re B Q
+BT /F3 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 490.00 Tm (GEMINI_API_KEY) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 164.00 490.00 Tm (Server-side) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 220.00 490.00 Tm (Cloud chat streaming, multimodal) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 220.00 481.95 Tm (image/video/music/transcribe, grounded) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 220.00 473.90 Tm (search, Live Voice WS.) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 360.00 490.00 Tm (Falls back to Local Engine \(if configured\),) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 360.00 481.95 Tm (RAVION Studio, ffmpeg-static/WebM, or clearly) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 360.00 473.90 Tm (labeled demo fallback.) Tj ET
+q 0.60 w 0.996 0.953 0.780 rg 506.00 478.12 41.56 11.00 re f Q
+BT /F2 6.00 Tf 0.573 0.251 0.055 rg 1 0 0 1 509.80 481.32 Tm (ENV-GATED) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 446.75 528.00 21.90 re B Q
+BT /F3 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 460.05 Tm (CLOUDFLARE_ACCOUNT_ID) Tj ET
+BT /F3 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 452.00 Tm (CLOUDFLARE_API_TOKEN) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 164.00 460.05 Tm (Server-side) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 220.00 460.05 Tm (High-speed fallback engine for) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 220.00 452.00 Tm (media.image.generate & media.image.edit.) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 360.00 460.05 Tm (Skipped cleanly; routes directly to primary cloud) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 360.00 452.00 Tm (adapter or demo fallback.) Tj ET
+q 0.60 w 0.996 0.953 0.780 rg 506.00 452.20 41.56 11.00 re f Q
+BT /F2 6.00 Tf 0.573 0.251 0.055 rg 1 0 0 1 509.80 455.40 Tm (ENV-GATED) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 424.85 528.00 21.90 re B Q
+BT /F3 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 438.15 Tm (VITE_GOOGLE_MAPS_API_KEY) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 164.00 438.15 Tm (Client-side) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 220.00 438.15 Tm (Interactive Dashboard LiveLocationMapCard) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 220.00 430.10 Tm (map tiles and Places autocomplete.) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 360.00 438.15 Tm (Gracefully renders saved places/location text) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 360.00 430.10 Tm (fallback without crashing.) Tj ET
+q 0.60 w 0.996 0.953 0.780 rg 506.00 430.30 41.56 11.00 re f Q
+BT /F2 6.00 Tf 0.573 0.251 0.055 rg 1 0 0 1 509.80 433.50 Tm (ENV-GATED) Tj ET
+BT /F1 9.00 Tf 0.059 0.090 0.165 rg 1 0 0 1 42.00 419.85 Tm (C. Payment Processor Integration \(Commercial Launch Prerequisite\)) Tj ET
+q 0.60 w 0.078 0.118 0.204 rg 42.00 386.85 528.00 17.50 re f Q
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 46.00 392.55 Tm (Billing Component) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 162.00 392.55 Tm (Current Repository State) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 338.00 392.55 Tm (Production Prerequisite) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 506.00 392.55 Tm (Category) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 356.90 528.00 29.95 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 378.25 Tm (POST /api/billing/activate) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 162.00 378.25 Tm (Returns 403 PRO_ACTIVATION_GATED unless a server-side) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 162.00 370.20 Tm (preview license allowlist is configured \(timingSafeEqual) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 162.00 362.15 Tm (SHA-256 verification\).) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 338.00 378.25 Tm (Integrate real payment processor checkout & webhook) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 338.00 370.20 Tm (verification \(e.g., Stripe or Razorpay\) before opening) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 338.00 362.15 Tm (paid self-serve activation.) Tj ET
+q 0.60 w 0.996 0.953 0.780 rg 506.00 366.38 34.84 11.00 re f Q
+BT /F2 6.00 Tf 0.573 0.251 0.055 rg 1 0 0 1 509.80 369.57 Tm (WAITLIST) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 335.00 528.00 21.90 re B Q
+BT /F1 6.20 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 348.30 Tm (POST /api/billing/waitlist) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 162.00 348.30 Tm (Fully live: validates email, currency \(INR/USD\), stores) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 162.00 340.25 Tm (deduplicated entries in SQLite pro_waitlist.) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 338.00 348.30 Tm (Ready for early-access launch; optionally export or sync) Tj ET
+BT /F1 6.20 Tf 0.200 0.255 0.333 rg 1 0 0 1 338.00 340.25 Tm (to CRM.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 506.00 340.45 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 509.80 343.65 Tm (LIVE) Tj ET
+q 0.60 w 0.024 0.714 0.831 rg 42.00 308.00 3.50 18.00 re f Q
+BT /F2 12.50 Tf 0.059 0.090 0.165 rg 1 0 0 1 52.00 312.00 Tm (08  Automated Verification & Regression Check) Tj ET
+BT /F1 8.20 Tf 0.392 0.455 0.545 rg 1 0 0 1 52.00 305.00 Tm (Read-only checks executed directly against the current repository snapshot \(zero source edits performed during audit\).) Tj ET
+q 0.70 w 0.886 0.910 0.941 RG 42.00 297.50 m 570.00 297.50 l S Q
+q 0.60 w 0.078 0.118 0.204 rg 42.00 272.00 528.00 17.50 re f Q
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 46.00 277.70 Tm (Check / Command) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 154.00 277.70 Tm (Result) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 218.00 277.70 Tm (Exact Output / Notes) Tj ET
+BT /F2 7.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 508.00 277.70 Tm (Status) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 258.00 528.00 14.00 re B Q
+BT /F3 6.30 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 263.30 Tm (npx tsc --noEmit) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 154.00 263.30 Tm (Exit code 0) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 218.00 263.30 Tm (Zero TypeScript errors across src/, server.ts, and tests/.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 508.00 259.50 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 511.80 262.70 Tm (LIVE) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 244.00 528.00 14.00 re B Q
+BT /F3 6.30 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 249.30 Tm (npx vitest run) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 154.00 249.30 Tm (Exit code 0) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 218.00 249.30 Tm (41 passed test files \(41\) | 317 passed tests \(317\) | ~72s duration.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 508.00 245.50 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 511.80 248.70 Tm (LIVE) Tj ET
+q 0.40 w 1.000 1.000 1.000 rg 0.886 0.910 0.941 RG 42.00 230.00 528.00 14.00 re B Q
+BT /F3 6.30 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 235.30 Tm (White-Label Audit) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 154.00 235.30 Tm (Confirmed) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 218.00 235.30 Tm (ravionBrandSanitizer.ts sanitizes UI labels/diagnostics; HR.Himanshu credited as founder.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 508.00 231.50 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 511.80 234.70 Tm (LIVE) Tj ET
+q 0.40 w 0.945 0.961 0.976 rg 0.886 0.910 0.941 RG 42.00 207.90 528.00 22.10 re B Q
+BT /F3 6.30 Tf 0.059 0.090 0.165 rg 1 0 0 1 46.00 221.30 Tm (Security Baseline) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 154.00 221.30 Tm (Confirmed) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 218.00 221.30 Tm (Default-deny Firestore rules, email_verified enforced on /api/agents/*, path.sep confinement on) Tj ET
+BT /F1 6.30 Tf 0.200 0.255 0.333 rg 1 0 0 1 218.00 213.15 Tm (MCP workspace listing, Deprecation headers on legacy auth.) Tj ET
+q 0.60 w 0.863 0.988 0.906 rg 508.00 213.45 20.80 11.00 re f Q
+BT /F2 6.00 Tf 0.086 0.396 0.204 rg 1 0 0 1 511.80 216.65 Tm (LIVE) Tj ET
+q 0.70 w 0.910 0.976 0.992 rg 0.024 0.714 0.831 RG 42.00 160.90 528.00 36.00 re B Q
+BT /F2 7.30 Tf 0.031 0.569 0.698 rg 1 0 0 1 54.00 182.90 Tm (RECOMMENDED NEXT TECHNICAL STEP) Tj ET
+BT /F1 7.80 Tf 0.059 0.090 0.165 rg 1 0 0 1 54.00 170.90 Tm (Update 'memory.extended_tiers' in src/packages/core-runtime/capabilityReadiness.ts to accurately reflect live-hydrated + locally derived tiers.) Tj ET
+q 0.50 w 0.886 0.910 0.941 RG 42.00 31 m 570.00 31 l S Q
+BT /F1 7.2 Tf 0.392 0.455 0.545 rg 1 0 0 1 42.00 19 Tm (RAVION Post-Fix Audit Report  |  Read-only repository snapshot  |  ravion.ai.studio) Tj ET
+BT /F2 7.2 Tf 0.200 0.255 0.333 rg 1 0 0 1 534.43 19 Tm (Page 5 of 5) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Title (RAVION  -  Post-Fix Codebase & Feature Audit Report) /Author (HR.Himanshu \(ravion.ai.studio\)) /Subject (Post-Fix Codebase & Feature Audit Report) /Creator (RAVION Audit Exporter) >>
+endobj
+16 0 obj
+<< /Type /Catalog /Pages 4 0 R >>
+endobj
+xref
+0 17
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000000309 00000 n 
+0000000393 00000 n 
+0000006701 00000 n 
+0000006847 00000 n 
+0000024210 00000 n 
+0000024356 00000 n 
+0000043454 00000 n 
+0000043601 00000 n 
+0000061663 00000 n 
+0000061811 00000 n 
+0000076317 00000 n 
+0000076465 00000 n 
+0000076676 00000 n 
+trailer
+<< /Size 17 /Root 16 0 R /Info 15 0 R >>
+startxref
+76726
+%%EOF

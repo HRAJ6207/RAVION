@@ -1,0 +1,640 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public-safe companion preferences, settings, active persona (RIVO/RIVA), and onboarding state for a verified RAVION user. PII such as email is isolated in the private subcollection and roles are never client-writable.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "username": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_\\-]+$",
+          "description": "Optional lowercase unique RAVION handle claimed in /usernames/{usernameNormalized}."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name shown in RAVION greeting."
+        },
+        "persona": {
+          "type": "string",
+          "enum": ["male", "female"],
+          "description": "Active companion persona (male = RIVO, female = RIVA)."
+        },
+        "companionName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Companion display name (RIVO, RIVA, or custom)."
+        },
+        "archetype": {
+          "type": "string",
+          "enum": [
+            "analytical_sentinel",
+            "creative_synthesizer",
+            "tactful_copilot",
+            "autonomous_guardian"
+          ],
+          "description": "Optional companion archetype preference."
+        },
+        "preferredProvider": {
+          "type": "string",
+          "enum": ["ollama", "gemini", "mock_simulated"],
+          "description": "Preferred inference provider routing choice."
+        },
+        "communicationStyle": {
+          "type": "string",
+          "enum": ["concise", "balanced", "comprehensive"],
+          "description": "Preferred response verbosity style."
+        },
+        "reducedMotion": {
+          "type": "boolean",
+          "description": "Whether reduced motion UI mode is enabled."
+        },
+        "soundEffects": {
+          "type": "boolean",
+          "description": "Whether subtle companion sound effects are enabled."
+        },
+        "audioFeedback": {
+          "type": "boolean",
+          "description": "Whether spoken audio feedback is enabled."
+        },
+        "hasCompletedOnboarding": {
+          "type": "boolean",
+          "description": "Whether the user has completed initial RIVO/RIVA onboarding."
+        },
+        "locationLabel": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Optional user-selected display label for live location."
+        },
+        "themeAccent": {
+          "type": "string",
+          "enum": ["cyan_tactical", "violet_noir", "emerald_pulse"],
+          "description": "Persisted workspace accent theme preference."
+        },
+        "uiDensity": {
+          "type": "string",
+          "enum": ["standard", "compact"],
+          "description": "Persisted workspace layout density preference."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "persona",
+        "companionName",
+        "preferredProvider",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UsernameLookup": {
+      "title": "UsernameLookup",
+      "description": "Unique lowercase username handle index claimed atomically inside a Firestore transaction during sign-up so two concurrent users can never claim the same handle.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID that owns this unique handle."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "Account email associated with this handle for username-based sign-in."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when handle was claimed (immutable)."
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Strictly isolated Personally Identifiable Information (PII) for a verified RAVION user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "Verified account email address."
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional profile avatar URL."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when record was created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when record was last updated."
+        }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "SavedPlace": {
+      "title": "SavedPlace",
+      "description": "User-saved Google Maps location pin synced across devices via Firestore.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "placeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "description": "Google Maps Place ID or coordinate pin identifier."
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "User-facing place name or custom label."
+        },
+        "lat": {
+          "type": "number",
+          "description": "Latitude coordinate (-90 to 90)."
+        },
+        "lng": {
+          "type": "number",
+          "description": "Longitude coordinate (-180 to 180)."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional user note for the saved location."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when pin was saved (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when pin was updated."
+        }
+      },
+      "required": ["uid", "placeId", "label", "lat", "lng", "createdAt", "updatedAt"]
+    },
+    "SyncedNote": {
+      "title": "SyncedNote",
+      "description": "Cloud-synced RAVION workspace memory note owned by a user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Short note title."
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "Note body text."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "archived"],
+          "description": "Lifecycle status of the note (archived is terminal for non-admins)."
+        },
+        "tags": {
+          "type": "array",
+          "description": "Up to 8 short string tags."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when note was created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when note was last updated."
+        }
+      },
+      "required": ["uid", "title", "content", "status", "tags", "createdAt", "updatedAt"]
+    },
+    "ConversationThread": {
+      "title": "ConversationThread",
+      "description": "Durable cloud-synced RAVION conversation thread metadata scoped strictly to a verified user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Conversation thread identifier matching the document ID."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Short thread title derived from first prompt or user label."
+        },
+        "persona": {
+          "type": "string",
+          "enum": ["male", "female"],
+          "description": "Companion persona associated with this thread."
+        },
+        "companionName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Companion display name (RIVO or RIVA)."
+        },
+        "turnCount": {
+          "type": "number",
+          "description": "Number of persisted turns in this thread (0 to 50000)."
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional preview snippet of the latest turn."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when thread was created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when thread was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "sessionId",
+        "title",
+        "persona",
+        "companionName",
+        "turnCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ConversationTurnRecord": {
+      "title": "ConversationTurnRecord",
+      "description": "Immutable append-only conversation turn stored under a user's conversation thread.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent conversation session ID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant", "system"],
+          "description": "Speaker role for the conversation turn."
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000,
+          "description": "Turn message text content."
+        },
+        "providerId": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Optional provider ID that generated the turn."
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Optional model identifier that generated the turn."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when turn was recorded (immutable)."
+        }
+      },
+      "required": ["uid", "sessionId", "role", "content", "createdAt"]
+    },
+    "AutomationWorkflow": {
+      "title": "AutomationWorkflow",
+      "description": "Cloud-synced saved prompt automation workflow scoped strictly to a verified user so schedules survive container restarts.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "automationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Automation workflow identifier matching the document ID."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Human-readable workflow title."
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000,
+          "description": "Prompt instruction executed when the workflow runs."
+        },
+        "schedule": {
+          "type": "string",
+          "enum": ["manual", "hourly", "daily", "weekly"],
+          "description": "Execution cadence for the workflow."
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether scheduled execution is active."
+        },
+        "runCount": {
+          "type": "number",
+          "description": "Total completed executions (0 to 1000000)."
+        },
+        "lastRunAtMs": {
+          "type": "number",
+          "description": "Optional epoch milliseconds timestamp of the last execution."
+        },
+        "lastResultPreview": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Optional preview snippet from the most recent run."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when workflow was created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when workflow was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "automationId",
+        "name",
+        "prompt",
+        "schedule",
+        "enabled",
+        "runCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MediaAssetMetadata": {
+      "title": "MediaAssetMetadata",
+      "description": "Compact cloud-synced Media Vault metadata record (excludes raw base64 blobs to respect Firestore 1MB limits) scoped strictly to a verified user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "assetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Media asset identifier matching the document ID."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["IMAGE", "VIDEO", "AUDIO", "MUSIC", "TRANSCRIPT"],
+          "description": "Media asset category."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Display title for the media asset."
+        },
+        "providerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Provider identifier that generated the asset."
+        },
+        "modelOrService": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Model or service attribution string."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["DRAFT", "PROCESSING", "READY", "FAILED", "ARCHIVED"],
+          "description": "Asset lifecycle status."
+        },
+        "mimeType": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Optional MIME type of the generated asset."
+        },
+        "aspectRatio": {
+          "type": "string",
+          "maxLength": 24,
+          "description": "Optional aspect ratio label (e.g., 1:1, 16:9, 9:16)."
+        },
+        "width": {
+          "type": "number",
+          "description": "Optional pixel width (1 to 16384)."
+        },
+        "height": {
+          "type": "number",
+          "description": "Optional pixel height (1 to 16384)."
+        },
+        "durationSeconds": {
+          "type": "number",
+          "description": "Optional media duration in seconds (0 to 86400)."
+        },
+        "externalUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Optional external HTTP(S) media URL (never inline data: base64 blobs)."
+        },
+        "promptSummary": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Optional short prompt summary associated with the asset."
+        },
+        "fallbackLabel": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Optional fallback tier badge label."
+        },
+        "hasLocalInlinePayload": {
+          "type": "boolean",
+          "description": "Whether the binary media payload was originally stored inline in local SQLite."
+        },
+        "createdAtMs": {
+          "type": "number",
+          "description": "Optional epoch milliseconds timestamp of asset creation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when metadata record was created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when metadata record was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "assetId",
+        "type",
+        "title",
+        "providerId",
+        "modelOrService",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Server-provisioned administrator registry record (client writes permanently blocked).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the administrator."
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when admin role was provisioned out-of-band."
+        }
+      },
+      "required": ["uid", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/usernames/{usernameNormalized}": {
+      "schema": { "$ref": "#/entities/UsernameLookup" },
+      "description": "Unique lowercase handle registry claimed via transaction during sign-up for username-based login."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-scoped RAVION companion profile, settings, and active persona (non-PII, verified users only)."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Strictly isolated PII subcollection (email, photoUrl) readable/writable only by verified owner or admin."
+    },
+    "/users/{userId}/savedPlaces/{placeDocId}": {
+      "schema": { "$ref": "#/entities/SavedPlace" },
+      "description": "User-saved Google Maps pins synchronized across devices."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/SyncedNote" },
+      "description": "Cloud-synced RAVION memory notes with terminal archive state locking."
+    },
+    "/users/{userId}/conversations/{sessionId}": {
+      "schema": { "$ref": "#/entities/ConversationThread" },
+      "description": "Cloud-synced per-user conversation thread metadata surviving republishes and Cloud Run autoscaling."
+    },
+    "/users/{userId}/conversations/{sessionId}/turns/{turnId}": {
+      "schema": { "$ref": "#/entities/ConversationTurnRecord" },
+      "description": "Append-only conversation turns scoped strictly to the verified owner."
+    },
+    "/users/{userId}/automations/{automationId}": {
+      "schema": { "$ref": "#/entities/AutomationWorkflow" },
+      "description": "Cloud-synced saved prompt automation workflows surviving Cloud Run container restarts."
+    },
+    "/users/{userId}/mediaAssets/{assetId}": {
+      "schema": { "$ref": "#/entities/MediaAssetMetadata" },
+      "description": "Cloud-synced Media Vault asset metadata records (excluding raw base64 blobs) surviving container restarts."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Read-only RBAC admin lookup table (client writes forbidden)."
+    }
+  }
+}

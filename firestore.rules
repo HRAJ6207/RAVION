@@ -1,0 +1,823 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Global Default-Deny Safety Net (MUST be first rule)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // =========================================================================
+    // Phase 3: Reusable Hardened Global Primitives
+    // =========================================================================
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidUsernameId(handle) {
+      return handle is string && handle.size() >= 3 && handle.size() <= 32 && handle.matches('^[a-z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'hraj554400@gmail.com'
+      );
+    }
+
+    // Master Gate: Parent user profile must exist for subcollection reads and writes
+    function userProfileExists(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId));
+    }
+
+    // Atomicity Guarantee (Pillar 7): Supports both sequential and atomic batch writes with parent profile
+    function userProfileExistsAfter(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId)) ||
+        existsAfter(/databases/$(database)/documents/users/$(userId));
+    }
+
+    function conversationExists(userId, sessionId) {
+      return exists(/databases/$(database)/documents/users/$(userId)/conversations/$(sessionId));
+    }
+
+    function conversationExistsAfter(userId, sessionId) {
+      return conversationExists(userId, sessionId) ||
+        existsAfter(/databases/$(database)/documents/users/$(userId)/conversations/$(sessionId));
+    }
+
+    // =========================================================================
+    // Validation Blueprints (Synchronized verbatim with firebase-blueprint.json)
+    // =========================================================================
+
+    function isValidUsernameLookup(data, handle) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'createdAt']) &&
+        isValidUsernameId(handle) &&
+        isValidId(data.uid) &&
+        data.email is string &&
+        data.email.size() >= 3 &&
+        data.email.size() <= 254 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'displayName',
+          'persona',
+          'companionName',
+          'preferredProvider',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid',
+          'username',
+          'displayName',
+          'persona',
+          'companionName',
+          'archetype',
+          'preferredProvider',
+          'communicationStyle',
+          'reducedMotion',
+          'soundEffects',
+          'audioFeedback',
+          'hasCompletedOnboarding',
+          'locationLabel',
+          'themeAccent',
+          'uiDensity',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.uid) &&
+        data.uid == userId &&
+        (!('username' in data) || isValidUsernameId(data.username)) &&
+        data.displayName is string &&
+        data.displayName.size() >= 1 &&
+        data.displayName.size() <= 80 &&
+        data.persona is string &&
+        data.persona in ['male', 'female'] &&
+        data.companionName is string &&
+        data.companionName.size() >= 1 &&
+        data.companionName.size() <= 40 &&
+        (!('archetype' in data) || (
+          data.archetype is string &&
+          data.archetype in [
+            'analytical_sentinel',
+            'creative_synthesizer',
+            'tactful_copilot',
+            'autonomous_guardian'
+          ]
+        )) &&
+        data.preferredProvider is string &&
+        data.preferredProvider in ['ollama', 'gemini', 'mock_simulated'] &&
+        (!('communicationStyle' in data) || (
+          data.communicationStyle is string &&
+          data.communicationStyle in ['concise', 'balanced', 'comprehensive']
+        )) &&
+        (!('reducedMotion' in data) || data.reducedMotion is bool) &&
+        (!('soundEffects' in data) || data.soundEffects is bool) &&
+        (!('audioFeedback' in data) || data.audioFeedback is bool) &&
+        (!('hasCompletedOnboarding' in data) || data.hasCompletedOnboarding is bool) &&
+        (!('locationLabel' in data) || (data.locationLabel is string && data.locationLabel.size() <= 120)) &&
+        (!('themeAccent' in data) || (
+          data.themeAccent is string &&
+          data.themeAccent in ['cyan_tactical', 'violet_noir', 'emerald_pulse']
+        )) &&
+        (!('uiDensity' in data) || (
+          data.uiDensity is string &&
+          data.uiDensity in ['standard', 'compact']
+        )) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPrivateInfo(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'photoUrl', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.uid == userId &&
+        data.email is string &&
+        data.email.size() >= 3 &&
+        data.email.size() <= 254 &&
+        (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 500)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSavedPlace(data, userId) {
+      return data.keys().hasAll(['uid', 'placeId', 'label', 'lat', 'lng', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'placeId', 'label', 'lat', 'lng', 'notes', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.uid == userId &&
+        data.placeId is string &&
+        data.placeId.size() >= 1 &&
+        data.placeId.size() <= 256 &&
+        data.label is string &&
+        data.label.size() >= 1 &&
+        data.label.size() <= 120 &&
+        data.lat is number &&
+        data.lat >= -90 &&
+        data.lat <= 90 &&
+        data.lng is number &&
+        data.lng >= -180 &&
+        data.lng <= 180 &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 300)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidNoteTags(tags) {
+      return tags is list &&
+        tags.size() <= 8 &&
+        (tags.size() <= 0 || (tags[0] is string && tags[0].size() >= 1 && tags[0].size() <= 32)) &&
+        (tags.size() <= 1 || (tags[1] is string && tags[1].size() >= 1 && tags[1].size() <= 32)) &&
+        (tags.size() <= 2 || (tags[2] is string && tags[2].size() >= 1 && tags[2].size() <= 32)) &&
+        (tags.size() <= 3 || (tags[3] is string && tags[3].size() >= 1 && tags[3].size() <= 32)) &&
+        (tags.size() <= 4 || (tags[4] is string && tags[4].size() >= 1 && tags[4].size() <= 32)) &&
+        (tags.size() <= 5 || (tags[5] is string && tags[5].size() >= 1 && tags[5].size() <= 32)) &&
+        (tags.size() <= 6 || (tags[6] is string && tags[6].size() >= 1 && tags[6].size() <= 32)) &&
+        (tags.size() <= 7 || (tags[7] is string && tags[7].size() >= 1 && tags[7].size() <= 32));
+    }
+
+    function isValidSyncedNote(data, userId) {
+      return data.keys().hasAll(['uid', 'title', 'content', 'status', 'tags', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'title', 'content', 'status', 'tags', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.uid == userId &&
+        data.title is string &&
+        data.title.size() >= 1 &&
+        data.title.size() <= 120 &&
+        data.content is string &&
+        data.content.size() >= 1 &&
+        data.content.size() <= 2000 &&
+        data.status is string &&
+        data.status in ['active', 'archived'] &&
+        isValidNoteTags(data.tags) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidConversationThread(data, userId, sessionId) {
+      return data.keys().hasAll([
+          'uid',
+          'sessionId',
+          'title',
+          'persona',
+          'companionName',
+          'turnCount',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid',
+          'sessionId',
+          'title',
+          'persona',
+          'companionName',
+          'turnCount',
+          'lastMessagePreview',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.uid) &&
+        data.uid == userId &&
+        isValidId(data.sessionId) &&
+        data.sessionId == sessionId &&
+        data.title is string &&
+        data.title.size() >= 1 &&
+        data.title.size() <= 120 &&
+        data.persona is string &&
+        data.persona in ['male', 'female'] &&
+        data.companionName is string &&
+        data.companionName.size() >= 1 &&
+        data.companionName.size() <= 40 &&
+        data.turnCount is number &&
+        data.turnCount >= 0 &&
+        data.turnCount <= 50000 &&
+        (!('lastMessagePreview' in data) || (data.lastMessagePreview is string && data.lastMessagePreview.size() <= 300)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidConversationTurn(data, userId, sessionId) {
+      return data.keys().hasAll(['uid', 'sessionId', 'role', 'content', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'sessionId', 'role', 'content', 'providerId', 'model', 'createdAt']) &&
+        isValidId(data.uid) &&
+        data.uid == userId &&
+        isValidId(data.sessionId) &&
+        data.sessionId == sessionId &&
+        data.role is string &&
+        data.role in ['user', 'assistant', 'system'] &&
+        data.content is string &&
+        data.content.size() >= 1 &&
+        data.content.size() <= 12000 &&
+        (!('providerId' in data) || (data.providerId is string && data.providerId.size() <= 40)) &&
+        (!('model' in data) || (data.model is string && data.model.size() <= 80)) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidAutomationWorkflow(data, userId, automationId) {
+      return data.keys().hasAll([
+          'uid',
+          'automationId',
+          'name',
+          'prompt',
+          'schedule',
+          'enabled',
+          'runCount',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid',
+          'automationId',
+          'name',
+          'prompt',
+          'schedule',
+          'enabled',
+          'runCount',
+          'lastRunAtMs',
+          'lastResultPreview',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.uid) &&
+        data.uid == userId &&
+        isValidId(data.automationId) &&
+        data.automationId == automationId &&
+        data.name is string &&
+        data.name.size() >= 1 &&
+        data.name.size() <= 120 &&
+        data.prompt is string &&
+        data.prompt.size() >= 1 &&
+        data.prompt.size() <= 4000 &&
+        data.schedule is string &&
+        data.schedule in ['manual', 'hourly', 'daily', 'weekly'] &&
+        data.enabled is bool &&
+        data.runCount is number &&
+        data.runCount >= 0 &&
+        data.runCount <= 1000000 &&
+        (!('lastRunAtMs' in data) || (data.lastRunAtMs is number && data.lastRunAtMs >= 0 && data.lastRunAtMs <= 9999999999999)) &&
+        (!('lastResultPreview' in data) || (data.lastResultPreview is string && data.lastResultPreview.size() <= 600)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidMediaAssetMetadata(data, userId, assetId) {
+      return data.keys().hasAll([
+          'uid',
+          'assetId',
+          'type',
+          'title',
+          'providerId',
+          'modelOrService',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid',
+          'assetId',
+          'type',
+          'title',
+          'providerId',
+          'modelOrService',
+          'status',
+          'mimeType',
+          'aspectRatio',
+          'width',
+          'height',
+          'durationSeconds',
+          'externalUrl',
+          'promptSummary',
+          'fallbackLabel',
+          'hasLocalInlinePayload',
+          'createdAtMs',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.uid) &&
+        data.uid == userId &&
+        isValidId(data.assetId) &&
+        data.assetId == assetId &&
+        data.type is string &&
+        data.type in ['IMAGE', 'VIDEO', 'AUDIO', 'MUSIC', 'TRANSCRIPT'] &&
+        data.title is string &&
+        data.title.size() >= 1 &&
+        data.title.size() <= 160 &&
+        data.providerId is string &&
+        data.providerId.size() >= 1 &&
+        data.providerId.size() <= 60 &&
+        data.modelOrService is string &&
+        data.modelOrService.size() >= 1 &&
+        data.modelOrService.size() <= 120 &&
+        data.status is string &&
+        data.status in ['DRAFT', 'PROCESSING', 'READY', 'FAILED', 'ARCHIVED'] &&
+        (!('mimeType' in data) || (data.mimeType is string && data.mimeType.size() <= 80)) &&
+        (!('aspectRatio' in data) || (data.aspectRatio is string && data.aspectRatio.size() <= 24)) &&
+        (!('width' in data) || (data.width is number && data.width >= 1 && data.width <= 16384)) &&
+        (!('height' in data) || (data.height is number && data.height >= 1 && data.height <= 16384)) &&
+        (!('durationSeconds' in data) || (data.durationSeconds is number && data.durationSeconds >= 0 && data.durationSeconds <= 86400)) &&
+        (!('externalUrl' in data) || (
+          data.externalUrl is string &&
+          data.externalUrl.size() <= 1000 &&
+          data.externalUrl.matches('^https?://.*')
+        )) &&
+        (!('promptSummary' in data) || (data.promptSummary is string && data.promptSummary.size() <= 400)) &&
+        (!('fallbackLabel' in data) || (data.fallbackLabel is string && data.fallbackLabel.size() <= 80)) &&
+        (!('hasLocalInlinePayload' in data) || data.hasLocalInlinePayload is bool) &&
+        (!('createdAtMs' in data) || (data.createdAtMs is number && data.createdAtMs >= 0 && data.createdAtMs <= 9999999999999)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // =========================================================================
+    // Collection 0: /usernames/{usernameNormalized} (Unique Handle Registry)
+    // =========================================================================
+    match /usernames/{usernameNormalized} {
+      // Single-document exact lookup for username-based sign-in; list is permanently blocked.
+      allow get: if isValidUsernameId(usernameNormalized);
+      allow list: if false;
+
+      // Claimed atomically inside a Firestore transaction during sign-up before email verification.
+      allow create: if isSignedIn() &&
+        isValidUsernameId(usernameNormalized) &&
+        isValidUsernameLookup(incoming(), usernameNormalized) &&
+        incoming().uid == request.auth.uid &&
+        request.auth.token.email is string &&
+        incoming().email.lower() == request.auth.token.email.lower() &&
+        incoming().createdAt == request.time &&
+        !exists(/databases/$(database)/documents/usernames/$(usernameNormalized));
+
+      // Handles are immutable once claimed to prevent handle hijacking.
+      allow update: if false;
+
+      allow delete: if isSignedIn() &&
+        isValidUsernameId(usernameNormalized) &&
+        (existing().uid == request.auth.uid || isAdmin());
+    }
+
+    // =========================================================================
+    // Collection 1: /users/{userId} (Verified Per-User Profile & Settings)
+    // =========================================================================
+    match /users/{userId} {
+      allow get: if isVerifiedUser() && isValidId(userId) && (isVerifiedOwner(userId) || isAdmin());
+      allow list: if isVerifiedUser() && isValidId(userId) && (resource.data.uid == request.auth.uid || isAdmin());
+
+      allow create: if isVerifiedOwner(userId) &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().uid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          // Action: Update Companion Preferences, Appearance, Settings, Persona & Display Profile (role never client-writable; claimed username immutable)
+          (
+            isVerifiedOwner(userId) &&
+            (
+              !('username' in existing())
+                ? (!('username' in incoming()) || (
+                    exists(/databases/$(database)/documents/usernames/$(incoming().username)) &&
+                    get(/databases/$(database)/documents/usernames/$(incoming().username)).data.uid == request.auth.uid
+                  ))
+                : incoming().username == existing().username
+            ) &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'username',
+              'displayName',
+              'persona',
+              'companionName',
+              'archetype',
+              'preferredProvider',
+              'communicationStyle',
+              'reducedMotion',
+              'soundEffects',
+              'audioFeedback',
+              'hasCompletedOnboarding',
+              'locationLabel',
+              'themeAccent',
+              'uiDensity',
+              'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isVerifiedUser() && isValidId(userId) && (isVerifiedOwner(userId) || isAdmin());
+
+      // =======================================================================
+      // Subcollection 1a: /users/{userId}/private/{docId} (Isolated PII)
+      // =======================================================================
+      match /private/{docId} {
+        allow get: if isVerifiedUser() && isValidId(userId) && isValidId(docId) && (
+          (isVerifiedOwner(userId) && userProfileExists(userId)) ||
+          isAdmin()
+        );
+        allow list: if false;
+
+        allow create: if isVerifiedOwner(userId) &&
+          isValidId(userId) &&
+          docId == 'info' &&
+          isValidPrivateInfo(incoming(), userId) &&
+          incoming().uid == request.auth.uid &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          userProfileExistsAfter(userId);
+
+        allow update: if isVerifiedUser() &&
+          isValidId(userId) &&
+          docId == 'info' &&
+          isValidPrivateInfo(incoming(), userId) &&
+          incoming().uid == existing().uid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          userProfileExists(userId) && (
+            isAdmin() ||
+            // Action: Sync Verified Email / Avatar URL
+            (
+              isVerifiedOwner(userId) &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['email', 'photoUrl', 'updatedAt'])
+            )
+          );
+
+        allow delete: if isVerifiedUser() && isValidId(userId) && isValidId(docId) && (isVerifiedOwner(userId) || isAdmin());
+      }
+
+      // =======================================================================
+      // Subcollection 1b: /users/{userId}/savedPlaces/{placeDocId}
+      // =======================================================================
+      match /savedPlaces/{placeDocId} {
+        allow get: if isVerifiedUser() && isValidId(userId) && isValidId(placeDocId) && (
+          isVerifiedOwner(userId) ||
+          isAdmin()
+        );
+        allow list: if isVerifiedUser() && isValidId(userId) && (
+          (isVerifiedOwner(userId) && resource.data.uid == request.auth.uid) ||
+          isAdmin()
+        );
+
+        allow create: if isVerifiedOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(placeDocId) &&
+          isValidSavedPlace(incoming(), userId) &&
+          incoming().uid == request.auth.uid &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          userProfileExistsAfter(userId);
+
+        allow update: if isVerifiedUser() &&
+          isValidId(userId) &&
+          isValidId(placeDocId) &&
+          isValidSavedPlace(incoming(), userId) &&
+          incoming().uid == existing().uid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          userProfileExists(userId) && (
+            isAdmin() ||
+            // Action: Update Pin Label or Notes
+            (
+              isVerifiedOwner(userId) &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['label', 'notes', 'updatedAt'])
+            )
+          );
+
+        allow delete: if isVerifiedUser() && isValidId(userId) && isValidId(placeDocId) && (
+          (isVerifiedOwner(userId) && userProfileExists(userId)) ||
+          isAdmin()
+        );
+      }
+
+      // =======================================================================
+      // Subcollection 1c: /users/{userId}/notes/{noteId}
+      // =======================================================================
+      match /notes/{noteId} {
+        allow get: if isVerifiedUser() && isValidId(userId) && isValidId(noteId) && (
+          isVerifiedOwner(userId) ||
+          isAdmin()
+        );
+        allow list: if isVerifiedUser() && isValidId(userId) && (
+          (isVerifiedOwner(userId) && resource.data.uid == request.auth.uid) ||
+          isAdmin()
+        );
+
+        allow create: if isVerifiedOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(noteId) &&
+          isValidSyncedNote(incoming(), userId) &&
+          incoming().uid == request.auth.uid &&
+          incoming().status == 'active' &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          userProfileExistsAfter(userId);
+
+        allow update: if isVerifiedUser() &&
+          isValidId(userId) &&
+          isValidId(noteId) &&
+          isValidSyncedNote(incoming(), userId) &&
+          incoming().uid == existing().uid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          userProfileExists(userId) && (
+            isAdmin() ||
+            // Action 1: Edit Active Note Content / Tags (Terminal State Locked once archived)
+            (
+              isVerifiedOwner(userId) &&
+              existing().status == 'active' &&
+              incoming().status == 'active' &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['title', 'content', 'tags', 'updatedAt'])
+            ) ||
+            // Action 2: Archive Note (One-Way Transition to Terminal State)
+            (
+              isVerifiedOwner(userId) &&
+              existing().status == 'active' &&
+              incoming().status == 'archived' &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+            )
+          );
+
+        allow delete: if isVerifiedUser() && isValidId(userId) && isValidId(noteId) && (
+          (isVerifiedOwner(userId) && userProfileExists(userId)) ||
+          isAdmin()
+        );
+      }
+
+      // =======================================================================
+      // Subcollection 1d: /users/{userId}/conversations/{sessionId}
+      // =======================================================================
+      match /conversations/{sessionId} {
+        allow get: if isVerifiedUser() && isValidId(userId) && isValidId(sessionId) && (
+          isVerifiedOwner(userId) ||
+          isAdmin()
+        );
+        allow list: if isVerifiedUser() && isValidId(userId) && (
+          (isVerifiedOwner(userId) && resource.data.uid == request.auth.uid) ||
+          isAdmin()
+        );
+
+        allow create: if isVerifiedOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(sessionId) &&
+          isValidConversationThread(incoming(), userId, sessionId) &&
+          incoming().uid == request.auth.uid &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          userProfileExistsAfter(userId);
+
+        allow update: if isVerifiedUser() &&
+          isValidId(userId) &&
+          isValidId(sessionId) &&
+          isValidConversationThread(incoming(), userId, sessionId) &&
+          incoming().uid == existing().uid &&
+          incoming().sessionId == existing().sessionId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          userProfileExists(userId) && (
+            isAdmin() ||
+            // Action: Update Thread Summary, Persona, Companion Name & Turn Count
+            (
+              isVerifiedOwner(userId) &&
+              incoming().diff(existing()).affectedKeys().hasOnly([
+                'title',
+                'persona',
+                'companionName',
+                'turnCount',
+                'lastMessagePreview',
+                'updatedAt'
+              ])
+            )
+          );
+
+        allow delete: if isVerifiedUser() && isValidId(userId) && isValidId(sessionId) && (
+          (isVerifiedOwner(userId) && userProfileExists(userId)) ||
+          isAdmin()
+        );
+
+        // =====================================================================
+        // Subcollection 1d-i: /users/{userId}/conversations/{sessionId}/turns/{turnId}
+        // =====================================================================
+        match /turns/{turnId} {
+          allow get: if isVerifiedUser() && isValidId(userId) && isValidId(sessionId) && isValidId(turnId) && (
+            isVerifiedOwner(userId) ||
+            isAdmin()
+          );
+          allow list: if isVerifiedUser() && isValidId(userId) && isValidId(sessionId) && (
+            (isVerifiedOwner(userId) && resource.data.uid == request.auth.uid) ||
+            isAdmin()
+          );
+
+          allow create: if isVerifiedOwner(userId) &&
+            isValidId(userId) &&
+            isValidId(sessionId) &&
+            isValidId(turnId) &&
+            isValidConversationTurn(incoming(), userId, sessionId) &&
+            incoming().uid == request.auth.uid &&
+            incoming().createdAt == request.time &&
+            userProfileExistsAfter(userId) &&
+            conversationExistsAfter(userId, sessionId);
+
+          // Conversation turns are append-only to maintain audit integrity.
+          allow update: if false;
+
+          allow delete: if isVerifiedUser() && isValidId(userId) && isValidId(sessionId) && isValidId(turnId) && (
+            (isVerifiedOwner(userId) && userProfileExists(userId)) ||
+            isAdmin()
+          );
+        }
+      }
+
+      // =======================================================================
+      // Subcollection 1e: /users/{userId}/automations/{automationId}
+      // =======================================================================
+      match /automations/{automationId} {
+        allow get: if isVerifiedUser() && isValidId(userId) && isValidId(automationId) && (
+          isVerifiedOwner(userId) ||
+          isAdmin()
+        );
+        allow list: if isVerifiedUser() && isValidId(userId) && (
+          (isVerifiedOwner(userId) && resource.data.uid == request.auth.uid) ||
+          isAdmin()
+        );
+
+        allow create: if isVerifiedOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(automationId) &&
+          isValidAutomationWorkflow(incoming(), userId, automationId) &&
+          incoming().uid == request.auth.uid &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          userProfileExistsAfter(userId);
+
+        allow update: if isVerifiedUser() &&
+          isValidId(userId) &&
+          isValidId(automationId) &&
+          isValidAutomationWorkflow(incoming(), userId, automationId) &&
+          incoming().uid == existing().uid &&
+          incoming().automationId == existing().automationId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          userProfileExists(userId) && (
+            isAdmin() ||
+            // Action: Update Automation Config, Active State, or Monotonic Run History
+            (
+              isVerifiedOwner(userId) &&
+              incoming().runCount >= existing().runCount &&
+              incoming().diff(existing()).affectedKeys().hasOnly([
+                'name',
+                'prompt',
+                'schedule',
+                'enabled',
+                'runCount',
+                'lastRunAtMs',
+                'lastResultPreview',
+                'updatedAt'
+              ])
+            )
+          );
+
+        allow delete: if isVerifiedUser() && isValidId(userId) && isValidId(automationId) && (
+          (isVerifiedOwner(userId) && userProfileExists(userId)) ||
+          isAdmin()
+        );
+      }
+
+      // =======================================================================
+      // Subcollection 1f: /users/{userId}/mediaAssets/{assetId}
+      // =======================================================================
+      match /mediaAssets/{assetId} {
+        allow get: if isVerifiedUser() && isValidId(userId) && isValidId(assetId) && (
+          isVerifiedOwner(userId) ||
+          isAdmin()
+        );
+        allow list: if isVerifiedUser() && isValidId(userId) && (
+          (isVerifiedOwner(userId) && resource.data.uid == request.auth.uid) ||
+          isAdmin()
+        );
+
+        allow create: if isVerifiedOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(assetId) &&
+          isValidMediaAssetMetadata(incoming(), userId, assetId) &&
+          incoming().uid == request.auth.uid &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          userProfileExistsAfter(userId);
+
+        allow update: if isVerifiedUser() &&
+          isValidId(userId) &&
+          isValidId(assetId) &&
+          isValidMediaAssetMetadata(incoming(), userId, assetId) &&
+          incoming().uid == existing().uid &&
+          incoming().assetId == existing().assetId &&
+          incoming().type == existing().type &&
+          incoming().providerId == existing().providerId &&
+          incoming().modelOrService == existing().modelOrService &&
+          (!('createdAtMs' in existing()) || incoming().createdAtMs == existing().createdAtMs) &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          userProfileExists(userId) && (
+            isAdmin() ||
+            // Action: Update Media Asset Metadata (no raw base64 blobs)
+            (
+              isVerifiedOwner(userId) &&
+              incoming().diff(existing()).affectedKeys().hasOnly([
+                'title',
+                'status',
+                'mimeType',
+                'aspectRatio',
+                'width',
+                'height',
+                'durationSeconds',
+                'externalUrl',
+                'promptSummary',
+                'fallbackLabel',
+                'hasLocalInlinePayload',
+                'updatedAt'
+              ])
+            )
+          );
+
+        allow delete: if isVerifiedUser() && isValidId(userId) && isValidId(assetId) && (
+          (isVerifiedOwner(userId) && userProfileExists(userId)) ||
+          isAdmin()
+        );
+      }
+    }
+
+    // =========================================================================
+    // Collection 2: /admins/{adminUid} (Out-of-Band RBAC Lookup Table)
+    // =========================================================================
+    match /admins/{adminUid} {
+      allow get: if isVerifiedUser() && isValidId(adminUid) && (request.auth.uid == adminUid || isAdmin());
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+  }
+}

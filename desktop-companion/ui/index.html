@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAVION Desktop Companion</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo-dot"></div>
+          <div>
+            <h1>RAVION Desktop Companion</h1>
+            <p class="subtitle">Local-First Sidecar &middot; RIVO / RIVA &middot; Founder: HR.Himanshu</p>
+          </div>
+        </div>
+        <div class="badges">
+          <span id="modeBadge" class="badge badge-sandbox">BROWSER_SANDBOX</span>
+          <span id="recordBadge" class="badge badge-rec hidden">
+            <span class="rec-dot"></span>RECORDING ACTIVE
+          </span>
+        </div>
+      </header>
+
+      <div id="statusBanner" class="banner hidden"></div>
+
+      <section class="grid">
+        <article class="card">
+          <h2>1. Loopback Pairing</h2>
+          <p class="hint">Pairs strictly over 127.0.0.1 / [::1] using a one-time code from RAVION Developer Controls.</p>
+          <label>Loopback Endpoint
+            <input id="endpointInput" type="text" value="http://127.0.0.1:3000" />
+          </label>
+          <label>One-Time Pairing Code
+            <input id="codeInput" type="text" placeholder="XXXX-XXXX" maxlength="9" />
+          </label>
+          <label>Device Name
+            <input id="deviceInput" type="text" value="RAVION Desktop Companion" />
+          </label>
+          <div class="row">
+            <button id="pairBtn" class="btn btn-primary">Pair Over Loopback</button>
+            <button id="disconnectBtn" class="btn btn-ghost" disabled>Disconnect</button>
+          </div>
+          <p id="bindingMeta" class="meta">Not paired. Calls remain unauthenticated until paired.</p>
+        </article>
+
+        <article class="card">
+          <h2>2. Opt-In Capture &amp; Active Window</h2>
+          <p class="hint">Recording is strictly opt-in and tears down immediately on Disconnect or Kill Switch.</p>
+          <label>Active App Name
+            <input id="appNameInput" type="text" value="Workspace Editor" />
+          </label>
+          <label>Active Window Title
+            <input id="windowTitleInput" type="text" value="RAVION Local Session" />
+          </label>
+          <div class="row">
+            <button id="startCapBtn" class="btn btn-primary">Start Opt-In Capture</button>
+            <button id="stopCapBtn" class="btn btn-danger" disabled>Stop Capture</button>
+          </div>
+          <p id="captureMeta" class="meta">Standby &mdash; no screen capture active.</p>
+        </article>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>3. Governed Action Executor &amp; Kill Switch</h2>
+          <div class="row">
+            <button id="killBtn" class="btn btn-danger">Stop &mdash; Kill Switch (Esc&times;2)</button>
+            <button id="resetKillBtn" class="btn btn-ghost hidden">Reset Kill Switch</button>
+          </div>
+        </div>
+        <p class="hint">Send, Delete, Purchase, Shell, and File Write actions always pause for human confirmation.</p>
+        <div class="action-bar">
+          <select id="actionType">
+            <option value="read_screen">Read Screen [LOW]</option>
+            <option value="focus_window">Focus Window [LOW]</option>
+            <option value="click">Click Control [MEDIUM]</option>
+            <option value="type_text">Type Text [MEDIUM]</option>
+            <option value="send_message">Send Message [HIGH &middot; HITL]</option>
+            <option value="file_write">File Write [HIGH &middot; HITL]</option>
+            <option value="delete_item">Delete Item [CRITICAL &middot; HITL]</option>
+            <option value="purchase">Purchase [CRITICAL &middot; HITL]</option>
+            <option value="shell_exec">Shell Exec [CRITICAL &middot; HITL]</option>
+          </select>
+          <input id="targetSummary" type="text" value="Inspect active window metadata" placeholder="Target action summary..." />
+          <button id="dispatchBtn" class="btn btn-primary" disabled>Dispatch</button>
+        </div>
+
+        <div class="audit-header">
+          <span>SQLite Audit History (<span id="auditCount">0</span>)</span>
+          <button id="refreshAuditBtn" class="btn btn-ghost btn-sm" disabled>Refresh</button>
+        </div>
+        <div id="auditList" class="audit-list">
+          <p class="meta">Pair over loopback to sync SQLite audit history.</p>
+        </div>
+      </section>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

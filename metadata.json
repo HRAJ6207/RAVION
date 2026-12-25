@@ -1,0 +1,6 @@
+{
+  "name": "RAVION",
+  "description": "RAVION — Central AI Platform Intelligence Shell & RIVO / RIVA Companion Interface",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
