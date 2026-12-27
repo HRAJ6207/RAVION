@@ -72,9 +72,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 overflow-hidden"
       >
-        <div className="absolute -top-32 left-1/4 w-[38rem] h-[38rem] rounded-full bg-cyan-500/10 blur-[140px]" />
-        <div className="absolute top-1/3 -right-24 w-[36rem] h-[36rem] rounded-full bg-violet-600/12 blur-[150px]" />
-        <div className="absolute bottom-0 left-0 w-[30rem] h-[30rem] rounded-full bg-sky-500/8 blur-[130px]" />
+        <div className="revion-ambient-backdrop absolute -top-32 left-1/4 w-[38rem] h-[38rem] rounded-full bg-cyan-500/10 blur-[140px]" />
+        <div className="revion-ambient-backdrop-alt absolute top-1/3 -right-24 w-[36rem] h-[36rem] rounded-full bg-violet-600/12 blur-[150px]" />
+        <div className="revion-ambient-backdrop absolute bottom-0 left-0 w-[30rem] h-[30rem] rounded-full bg-sky-500/8 blur-[130px]" />
       </div>
 
       {/* Top Navigation Bar — 3 clean zones */}
@@ -117,14 +117,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <button
               type="button"
               onClick={onSignIn}
-              className="px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-200 hover:text-white border border-white/10 hover:border-cyan-400/40 bg-white/[0.03] hover:bg-white/[0.07] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              className="revion-spring-btn px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-200 hover:text-white border border-white/10 hover:border-cyan-400/40 bg-white/[0.03] hover:bg-white/[0.07] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               Sign In
             </button>
             <button
               type="button"
               onClick={onLaunchFree}
-              className="px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 hover:from-cyan-300 hover:to-violet-300 shadow-[0_0_24px_rgba(34,211,238,0.28)] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+              className="revion-spring-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 hover:from-cyan-300 hover:to-violet-300 shadow-[0_0_24px_rgba(34,211,238,0.28)] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
             >
               Launch RAVION Free
             </button>
@@ -137,7 +137,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-20 lg:pb-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Copy Column */}
-            <div className="lg:col-span-7 space-y-6">
+            <div
+              style={{ '--revion-stagger-index': 0 } as React.CSSProperties}
+              className="lg:col-span-7 space-y-6 revion-stagger-item"
+            >
               <div className="inline-flex items-center gap-3.5">
                 <RavionLogo size="sm" showWordmark={false} />
                 <div className="h-6 w-px bg-white/15" aria-hidden="true" />
@@ -163,7 +166,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <button
                   type="button"
                   onClick={onLaunchFree}
-                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 hover:from-cyan-300 hover:to-violet-300 shadow-[0_0_32px_rgba(34,211,238,0.32)] transition-all focus:outline-none focus:ring-2 focus:ring-cyan-300"
+                  className="revion-spring-btn inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 hover:from-cyan-300 hover:to-violet-300 shadow-[0_0_32px_rgba(34,211,238,0.32)] cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-300"
                 >
                   <span>Launch RAVION Free</span>
                   <ArrowRight className="w-4 h-4" />
@@ -172,7 +175,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <button
                   type="button"
                   onClick={onSignIn}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base text-white border border-white/15 hover:border-cyan-400/50 bg-white/[0.04] hover:bg-white/[0.08] transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400"
+                  className="revion-spring-btn inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base text-white border border-white/15 hover:border-cyan-400/50 bg-white/[0.04] hover:bg-white/[0.08] cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-400"
                 >
                   <LogIn className="w-4 h-4 text-cyan-300" />
                   <span>Sign In</span>
@@ -196,7 +199,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </div>
 
             {/* Right Interactive Companion Showcase */}
-            <div className="lg:col-span-5">
+            <div
+              style={{ '--revion-stagger-index': 2 } as React.CSSProperties}
+              className="lg:col-span-5 revion-stagger-item"
+            >
               <div className="revion-glass-card rounded-3xl border border-cyan-500/25 p-5 sm:p-6 shadow-[0_24px_80px_rgba(0,0,0,0.65)] relative overflow-hidden">
                 <div
                   aria-hidden="true"
@@ -292,12 +298,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {FEATURES.map((feature) => {
+            {FEATURES.map((feature, idx) => {
               const Icon = feature.icon;
               return (
                 <article
                   key={feature.title}
-                  className="revion-glass-card rounded-2xl border border-white/10 hover:border-cyan-400/35 p-6 sm:p-7 flex flex-col justify-between transition-colors relative overflow-hidden"
+                  style={{ '--revion-stagger-index': idx } as React.CSSProperties}
+                  className="revion-glass-card revion-stagger-item rounded-2xl border border-white/10 hover:border-cyan-400/35 p-6 sm:p-7 flex flex-col justify-between transition-colors relative overflow-hidden"
                 >
                   <div
                     aria-hidden="true"
@@ -351,7 +358,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl">
             {/* RAVION Free */}
-            <div className="revion-glass-card rounded-3xl border border-white/12 bg-[#070d1c]/80 p-6 sm:p-8 flex flex-col justify-between min-w-0">
+            <div
+              style={{ '--revion-stagger-index': 0 } as React.CSSProperties}
+              className="revion-glass-card revion-stagger-item rounded-3xl border border-white/12 bg-[#070d1c]/80 p-6 sm:p-8 flex flex-col justify-between min-w-0"
+            >
               <div>
                 <div className="flex items-center justify-between gap-3 flex-wrap">
                   <h3 className="text-xl font-bold text-white">RAVION Free</h3>
@@ -387,14 +397,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <button
                 type="button"
                 onClick={onLaunchFree}
-                className="mt-8 w-full py-3.5 px-5 rounded-xl font-semibold text-sm text-white border border-white/15 hover:border-cyan-400/50 bg-white/[0.05] hover:bg-white/[0.1] transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400"
+                className="revion-spring-btn mt-8 w-full py-3.5 px-5 rounded-xl font-semibold text-sm text-white border border-white/15 hover:border-cyan-400/50 bg-white/[0.05] hover:bg-white/[0.1] cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-400"
               >
                 Start Free
               </button>
             </div>
 
             {/* RAVION Pro */}
-            <div className="revion-glass-card rounded-3xl border border-cyan-400/40 bg-[#070d1c]/90 p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden shadow-[0_0_50px_rgba(34,211,238,0.12)] min-w-0">
+            <div
+              style={{ '--revion-stagger-index': 1 } as React.CSSProperties}
+              className="revion-glass-card revion-stagger-item rounded-3xl border border-cyan-400/40 bg-[#070d1c]/90 p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden shadow-[0_0_50px_rgba(34,211,238,0.12)] min-w-0"
+            >
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-gradient-to-br from-cyan-500/10 via-transparent to-violet-600/14"
@@ -442,14 +455,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <button
                   type="button"
                   onClick={onOpenProModal}
-                  className="flex-1 py-3.5 px-5 rounded-xl font-semibold text-sm text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 hover:from-cyan-300 hover:to-violet-300 shadow-[0_0_24px_rgba(34,211,238,0.28)] transition-all focus:outline-none focus:ring-2 focus:ring-cyan-300"
+                  className="revion-spring-btn flex-1 py-3.5 px-5 rounded-xl font-semibold text-sm text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 hover:from-cyan-300 hover:to-violet-300 shadow-[0_0_24px_rgba(34,211,238,0.28)] cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-300"
                 >
                   Upgrade to Pro
                 </button>
                 <button
                   type="button"
                   onClick={onSignIn}
-                  className="sm:w-auto py-3.5 px-4 rounded-xl font-medium text-sm text-slate-200 hover:text-white border border-white/15 hover:border-violet-400/50 bg-black/30 transition-all focus:outline-none focus:ring-2 focus:ring-violet-400"
+                  className="revion-spring-btn sm:w-auto py-3.5 px-4 rounded-xl font-medium text-sm text-slate-200 hover:text-white border border-white/15 hover:border-violet-400/50 bg-black/30 cursor-pointer focus:outline-none focus:ring-2 focus:ring-violet-400"
                 >
                   Activate Key
                 </button>

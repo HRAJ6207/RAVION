@@ -240,7 +240,7 @@ export const NotesWorkspaceModal: React.FC<NotesWorkspaceModalProps> = ({
     >
       <div className="fixed inset-0 -z-10" onClick={onClose} />
 
-      <div className="bg-[#030712]/95 revion-glass-card w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden border border-cyan-400/35 shadow-[0_24px_64px_rgba(0,0,0,0.85)]">
+      <div className="bg-[#030712]/95 revion-glass-card revion-modal-enter w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden border border-cyan-400/35 shadow-[0_24px_64px_rgba(0,0,0,0.85)]">
         {/* Header */}
         <div className="px-4 sm:px-6 py-3.5 border-b border-white/10 flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -377,7 +377,7 @@ export const NotesWorkspaceModal: React.FC<NotesWorkspaceModalProps> = ({
               <button
                 type="submit"
                 disabled={!isOnline || isSaving || !isCloudVerified || !title.trim() || !content.trim()}
-                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-500 to-violet-500 hover:from-cyan-300 hover:to-violet-400 disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer transition-all"
+                className="revion-spring-btn w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-500 to-violet-500 hover:from-cyan-300 hover:to-violet-400 disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>
@@ -498,7 +498,7 @@ export const NotesWorkspaceModal: React.FC<NotesWorkspaceModalProps> = ({
                   </p>
                 </div>
               ) : (
-                filteredNotes.map((note) => {
+                filteredNotes.map((note, idx) => {
                   const updatedMs = timestampToMillis(note.updatedAt) || timestampToMillis(note.createdAt);
                   const isArchived = note.status === 'archived';
                   const isBusy = busyNoteId === note.id;
@@ -507,7 +507,8 @@ export const NotesWorkspaceModal: React.FC<NotesWorkspaceModalProps> = ({
                     <article
                       key={note.id}
                       data-testid={`note-card-${note.id}`}
-                      className={`p-3.5 rounded-xl border transition-colors space-y-2 ${
+                      style={{ '--revion-stagger-index': Math.min(idx, 8) } as React.CSSProperties}
+                      className={`revion-stagger-item p-3.5 rounded-xl border transition-colors space-y-2 ${
                         isArchived
                           ? 'bg-black/30 border-white/10 opacity-80'
                           : 'bg-black/45 border-white/15 hover:border-cyan-400/40'

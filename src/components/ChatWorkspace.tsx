@@ -3639,7 +3639,7 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
                     data-testid="chat-plus-menu-button"
                     onClick={() => setIsPlusMenuOpen((v) => !v)}
                     disabled={isProcessing || !isOnline}
-                    className={`w-9 h-9 rounded-xl flex items-center justify-center border transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
+                    className={`revion-spring-btn w-9 h-9 rounded-xl flex items-center justify-center border cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
                       isPlusMenuOpen
                         ? 'bg-cyan-500/25 border-cyan-400/60 text-cyan-200 rotate-45'
                         : 'bg-white/5 hover:bg-cyan-500/15 border-white/10 hover:border-cyan-400/40 text-slate-200 hover:text-cyan-200'
@@ -3657,7 +3657,7 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
                   {isPlusMenuOpen && (
                     <div
                       data-testid="chat-plus-popover"
-                      className="absolute bottom-12 left-0 w-[calc(100vw-2.25rem)] max-w-[20rem] sm:w-96 sm:max-w-none rounded-2xl bg-[#070C18] border border-cyan-500/35 shadow-[0_12px_40px_rgba(0,0,0,0.75)] p-3 z-50 space-y-3"
+                      className="revion-popover-enter absolute bottom-12 left-0 w-[calc(100vw-2.25rem)] max-w-[20rem] sm:w-96 sm:max-w-none rounded-2xl bg-[#070C18] border border-cyan-500/35 shadow-[0_12px_40px_rgba(0,0,0,0.75)] p-3 z-50 space-y-3"
                     >
                       {/* Section 1: Attach & Capture */}
                       <div className="space-y-1.5">
@@ -3668,7 +3668,7 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
                           <button
                             type="button"
                             onClick={() => photoInputRef.current?.click()}
-                            className="flex items-center gap-2 px-2.5 py-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 text-xs text-slate-200 cursor-pointer text-left"
+                            className="revion-spring-btn flex items-center gap-2 px-2.5 py-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 text-xs text-slate-200 cursor-pointer text-left"
                           >
                             <Upload className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
                             <span>Upload Photo</span>
@@ -3676,7 +3676,7 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
                           <button
                             type="button"
                             onClick={() => videoInputRef.current?.click()}
-                            className="flex items-center gap-2 px-2.5 py-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 text-xs text-slate-200 cursor-pointer text-left"
+                            className="revion-spring-btn flex items-center gap-2 px-2.5 py-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 text-xs text-slate-200 cursor-pointer text-left"
                           >
                             <Video className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
                             <span>Upload Video</span>
@@ -3684,7 +3684,7 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
                           <button
                             type="button"
                             onClick={() => audioInputRef.current?.click()}
-                            className="flex items-center gap-2 px-2.5 py-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 text-xs text-slate-200 cursor-pointer text-left"
+                            className="revion-spring-btn flex items-center gap-2 px-2.5 py-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 text-xs text-slate-200 cursor-pointer text-left"
                           >
                             <FileAudio className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
                             <span>Upload Audio</span>
@@ -3692,7 +3692,7 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
                           <button
                             type="button"
                             onClick={() => void handleOpenCamera()}
-                            className="flex items-center gap-2 px-2.5 py-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 text-xs text-slate-200 cursor-pointer text-left"
+                            className="revion-spring-btn flex items-center gap-2 px-2.5 py-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 text-xs text-slate-200 cursor-pointer text-left"
                           >
                             <Camera className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
                             <span>Camera Photo</span>
@@ -3700,7 +3700,7 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
                           <button
                             type="button"
                             onClick={() => void handleToggleAudioClipRecord()}
-                            className="flex items-center gap-2 px-2.5 py-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 text-xs text-slate-200 cursor-pointer text-left"
+                            className="revion-spring-btn flex items-center gap-2 px-2.5 py-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 text-xs text-slate-200 cursor-pointer text-left"
                           >
                             <Mic className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
                             <span>Record Audio</span>
@@ -3708,7 +3708,7 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
                           <button
                             type="button"
                             onClick={() => void handleOpenInlineVaultPicker()}
-                            className="flex items-center gap-2 px-2.5 py-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 text-xs text-slate-200 cursor-pointer text-left"
+                            className="revion-spring-btn flex items-center gap-2 px-2.5 py-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 text-xs text-slate-200 cursor-pointer text-left"
                           >
                             <FolderOpen className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
                             <span>From Vault</span>

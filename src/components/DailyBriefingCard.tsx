@@ -147,7 +147,8 @@ export const DailyBriefingCard: React.FC<DailyBriefingCardProps> = ({
   return (
     <section
       data-testid="daily-briefing-card"
-      className="revion-glass-card px-3 py-2 sm:px-4 sm:py-2.5 flex flex-col gap-2 sm:gap-2.5 overflow-hidden"
+      style={{ '--revion-stagger-index': 6 } as React.CSSProperties}
+      className="revion-glass-card revion-stagger-item px-3 py-2 sm:px-4 sm:py-2.5 flex flex-col gap-2 sm:gap-2.5 overflow-hidden"
     >
       {/* Compact Header Strip */}
       <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2 min-w-0">
@@ -157,7 +158,7 @@ export const DailyBriefingCard: React.FC<DailyBriefingCardProps> = ({
             data-testid="daily-briefing-toggle"
             aria-controls="daily-briefing-body"
             onClick={() => setIsExpanded((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 sm:gap-2 text-left cursor-pointer group min-w-0 shrink-0 rounded-lg px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            className="revion-spring-btn inline-flex items-center gap-1.5 sm:gap-2 text-left cursor-pointer group min-w-0 shrink-0 rounded-lg px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             aria-expanded={isExpanded}
           >
             <Sun className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-300 shrink-0" aria-hidden="true" />
@@ -200,7 +201,7 @@ export const DailyBriefingCard: React.FC<DailyBriefingCardProps> = ({
               disabled={!isOnline}
               title={!isOnline ? 'Paused while offline' : `Ask ${companionName} to summarize`}
               onClick={handleSummarize}
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-gradient-to-r from-cyan-500/20 to-violet-500/20 hover:from-cyan-500/30 hover:to-violet-500/30 disabled:opacity-45 disabled:cursor-not-allowed border border-cyan-400/45 text-[10.5px] sm:text-[11px] font-medium text-cyan-100 transition-colors cursor-pointer whitespace-nowrap"
+              className="revion-spring-btn inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-gradient-to-r from-cyan-500/20 to-violet-500/20 hover:from-cyan-500/30 hover:to-violet-500/30 disabled:opacity-45 disabled:cursor-not-allowed border border-cyan-400/45 text-[10.5px] sm:text-[11px] font-medium text-cyan-100 cursor-pointer whitespace-nowrap"
             >
               <Sparkles className="w-3 h-3 text-cyan-300 shrink-0" />
               <span>Ask {companionName} to Summarize</span>
@@ -211,7 +212,7 @@ export const DailyBriefingCard: React.FC<DailyBriefingCardProps> = ({
               type="button"
               data-testid="daily-briefing-notes-btn"
               onClick={onOpenNotes}
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[10.5px] sm:text-[11px] text-slate-200 cursor-pointer whitespace-nowrap shrink-0"
+              className="revion-spring-btn inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[10.5px] sm:text-[11px] text-slate-200 cursor-pointer whitespace-nowrap shrink-0"
             >
               <StickyNote className="w-3 h-3 text-amber-300 shrink-0" />
               <span>Notes</span>
@@ -222,7 +223,7 @@ export const DailyBriefingCard: React.FC<DailyBriefingCardProps> = ({
               type="button"
               data-testid="daily-briefing-automations-btn"
               onClick={onOpenAutomations}
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[10.5px] sm:text-[11px] text-slate-200 cursor-pointer whitespace-nowrap shrink-0"
+              className="revion-spring-btn inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[10.5px] sm:text-[11px] text-slate-200 cursor-pointer whitespace-nowrap shrink-0"
             >
               <CalendarClock className="w-3 h-3 text-cyan-300 shrink-0" />
               <span>Automations</span>
@@ -235,7 +236,7 @@ export const DailyBriefingCard: React.FC<DailyBriefingCardProps> = ({
               disabled={isLoading || !isOnline}
               aria-label="Refresh Daily Briefing"
               title={!isOnline ? 'Offline — showing cached briefing' : 'Refresh Daily Briefing'}
-              className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-cyan-200 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer shrink-0"
+              className="revion-spring-btn p-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-cyan-200 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer shrink-0"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
             </button>
@@ -260,7 +261,10 @@ export const DailyBriefingCard: React.FC<DailyBriefingCardProps> = ({
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-2 sm:gap-3 min-w-0">
               {/* Recent Notes */}
-              <div className="p-2.5 sm:p-3 rounded-xl bg-black/35 border border-white/10 space-y-1.5 sm:space-y-2 min-w-0">
+              <div
+                style={{ '--revion-stagger-index': 0 } as React.CSSProperties}
+                className="revion-stagger-item p-2.5 sm:p-3 rounded-xl bg-black/35 border border-white/10 space-y-1.5 sm:space-y-2 min-w-0"
+              >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-mono uppercase text-amber-200 flex items-center gap-1.5">
                     <StickyNote className="w-3.5 h-3.5" />
@@ -298,7 +302,10 @@ export const DailyBriefingCard: React.FC<DailyBriefingCardProps> = ({
               </div>
 
               {/* Automations Due Today */}
-              <div className="p-2.5 sm:p-3 rounded-xl bg-black/35 border border-white/10 space-y-1.5 sm:space-y-2 min-w-0">
+              <div
+                style={{ '--revion-stagger-index': 1 } as React.CSSProperties}
+                className="revion-stagger-item p-2.5 sm:p-3 rounded-xl bg-black/35 border border-white/10 space-y-1.5 sm:space-y-2 min-w-0"
+              >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-mono uppercase text-cyan-200 flex items-center gap-1.5">
                     <CalendarClock className="w-3.5 h-3.5" />
@@ -341,7 +348,10 @@ export const DailyBriefingCard: React.FC<DailyBriefingCardProps> = ({
               </div>
 
               {/* Memory Highlights */}
-              <div className="p-2.5 sm:p-3 rounded-xl bg-black/35 border border-white/10 space-y-1.5 sm:space-y-2 min-w-0">
+              <div
+                style={{ '--revion-stagger-index': 2 } as React.CSSProperties}
+                className="revion-stagger-item p-2.5 sm:p-3 rounded-xl bg-black/35 border border-white/10 space-y-1.5 sm:space-y-2 min-w-0"
+              >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-mono uppercase text-violet-200 flex items-center gap-1.5">
                     <Database className="w-3.5 h-3.5" />

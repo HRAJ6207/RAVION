@@ -1650,9 +1650,27 @@ export const Dashboard: React.FC<DashboardProps> = ({
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-3.5 items-stretch">
         {/* CENTER-LEFT: RIVO / RIVA Hero Companion Stage & Quick Ask Bar */}
         <section
-          className="xl:col-span-6 revion-glass-card !rounded-[22px] overflow-hidden flex flex-col justify-between min-h-[360px] sm:min-h-[388px] xl:min-h-[380px]"
+          style={{ '--revion-stagger-index': 0 } as React.CSSProperties}
+          className="xl:col-span-6 revion-glass-card revion-stagger-item !rounded-[22px] overflow-hidden flex flex-col justify-between min-h-[360px] sm:min-h-[388px] xl:min-h-[380px]"
           aria-label={`${companionName} companion viewport`}
         >
+          {/* Ambient GPU-Accelerated Radial Backdrop behind RIVO / RIVA Hero Avatar */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 overflow-hidden"
+          >
+            <div
+              className={`revion-ambient-backdrop absolute -top-10 left-1/2 -translate-x-1/2 w-[18rem] h-[18rem] sm:w-[22rem] sm:h-[22rem] rounded-full blur-[72px] ${
+                isMale ? 'bg-cyan-500/20' : 'bg-violet-500/22'
+              }`}
+            />
+            <div
+              className={`revion-ambient-backdrop-alt absolute -bottom-12 right-1/4 w-[14rem] h-[14rem] sm:w-[17rem] sm:h-[17rem] rounded-full blur-[68px] ${
+                isMale ? 'bg-violet-600/16' : 'bg-cyan-500/16'
+              }`}
+            />
+          </div>
+
           {/* Dramatic Obsidian Geometric Facet Backdrop + Concentric Cyan & Purple Arc Rings */}
           <svg
             viewBox="0 0 600 440"
@@ -1766,7 +1784,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             <button
               type="button"
               onClick={handleToggleHeroPersona}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#060B18]/80 hover:bg-cyan-950/50 backdrop-blur-md border border-violet-400/35 hover:border-cyan-400/60 text-[11px] font-mono text-slate-200 hover:text-white transition-all cursor-pointer"
+              className="revion-spring-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#060B18]/80 hover:bg-cyan-950/50 backdrop-blur-md border border-violet-400/35 hover:border-cyan-400/60 text-[11px] font-mono text-slate-200 hover:text-white cursor-pointer"
               title="Switch between RIVO (Male) and RIVA (Female) companion"
             >
               <Sparkles className={`w-3 h-3 ${isMale ? 'text-cyan-400' : 'text-violet-400'}`} />
@@ -1811,7 +1829,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             <button
               type="button"
               onClick={liveVoice.toggleVoiceSession}
-              className={`w-8 h-8 rounded-full border flex items-center justify-center transition-all cursor-pointer shrink-0 ${
+              className={`revion-spring-btn w-8 h-8 rounded-full border flex items-center justify-center cursor-pointer shrink-0 ${
                 liveVoice.isActive
                   ? liveVoice.isMicMuted
                     ? 'bg-amber-500/25 border-amber-400 text-amber-200'
@@ -1836,7 +1854,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <button
                 type="button"
                 onClick={handleStopInlineStream}
-                className="w-8 h-8 rounded-full bg-rose-500/25 hover:bg-rose-500/40 border border-rose-400/60 flex items-center justify-center text-rose-200 transition-all cursor-pointer shrink-0"
+                className="revion-spring-btn w-8 h-8 rounded-full bg-rose-500/25 hover:bg-rose-500/40 border border-rose-400/60 flex items-center justify-center text-rose-200 cursor-pointer shrink-0"
                 title="Stop streaming reply"
                 aria-label="Stop streaming reply"
               >
@@ -1845,7 +1863,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             ) : (
               <button
                 type="submit"
-                className="w-8 h-8 rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-400 hover:to-violet-500 flex items-center justify-center text-white shadow-[0_0_14px_rgba(0,229,255,0.45)] transition-all cursor-pointer shrink-0"
+                className="revion-spring-btn w-8 h-8 rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-400 hover:to-violet-500 flex items-center justify-center text-white shadow-[0_0_14px_rgba(0,229,255,0.45)] cursor-pointer shrink-0"
                 title={`Send to ${companionName}`}
                 aria-label={`Send prompt to ${companionName}`}
               >
@@ -1885,7 +1903,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
           />
 
           {/* CARD 2: CAMERA FEED (Privacy-First Standby + Mount-Safe Stream Binding) */}
-          <div className="revion-glass-card p-3.5 flex flex-col justify-between min-h-[196px]">
+          <div
+            style={{ '--revion-stagger-index': 1 } as React.CSSProperties}
+            className="revion-glass-card revion-stagger-item p-3.5 flex flex-col justify-between min-h-[196px]"
+          >
             <div className="flex items-center justify-between gap-2 mb-2">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-violet-400 shadow-[0_0_8px_#a78bfa]" />
@@ -1992,7 +2013,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
           <WorldTimeCard locationLabel={locationLabel} weatherData={weatherData} />
 
           {/* CARD 4: SYSTEM MONITOR (Clean CPU & Memory Status) */}
-          <div className="revion-glass-card p-4 flex flex-col justify-between min-h-[168px]">
+          <div
+            style={{ '--revion-stagger-index': 2 } as React.CSSProperties}
+            className="revion-glass-card revion-stagger-item p-4 flex flex-col justify-between min-h-[168px]"
+          >
             <div className="flex items-center justify-between gap-2 mb-2">
               <div className="flex items-center gap-2">
                 <Activity className="w-4 h-4 text-cyan-400 drop-shadow-[0_0_8px_rgba(0,229,255,0.75)]" />
@@ -2054,7 +2078,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
       {/* ===================================================================== */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-3.5 items-stretch">
         {/* REAL-TIME TRANSCRIPTION BAR (Audio-Reactive Cyan-to-Purple Dot-Matrix Equalizer driven by AnalyserNode) */}
-        <section className="xl:col-span-8 revion-glass-card px-4 py-3 flex flex-col justify-between min-h-[126px] xl:h-[132px] overflow-hidden min-w-0">
+        <section
+          style={{ '--revion-stagger-index': 3 } as React.CSSProperties}
+          className="xl:col-span-8 revion-glass-card revion-stagger-item px-4 py-3 flex flex-col justify-between min-h-[126px] xl:h-[132px] overflow-hidden min-w-0"
+        >
           <div className="flex items-center justify-between gap-2 mb-1">
             <div className="flex items-center gap-2 min-w-0">
               <AudioWaveform className="w-4 h-4 text-cyan-400 shrink-0 drop-shadow-[0_0_8px_rgba(0,229,255,0.75)]" />
@@ -2133,12 +2160,15 @@ export const Dashboard: React.FC<DashboardProps> = ({
               return (
                 <div
                   key={idx}
-                  className="flex flex-col items-center justify-center gap-[2px] h-[54px] flex-1"
+                  className="revion-wave-bar flex flex-col items-center justify-center gap-[2px] h-[54px] flex-1"
+                  style={{
+                    transform: `scaleY(${Math.max(0.45, Math.min(1.12, 0.55 + level * 0.55))})`,
+                  }}
                 >
                   {Array.from({ length: dotCount }).map((_, dotIdx) => (
                     <span
                       key={dotIdx}
-                      className="w-[3px] sm:w-[4px] h-[4px] sm:h-[5px] rounded-full transition-all duration-100"
+                      className="w-[3px] sm:w-[4px] h-[4px] sm:h-[5px] rounded-full transition-opacity duration-150"
                       style={{
                         backgroundColor: barColor,
                         opacity: Math.max(0.35, 1 - distFromCenter * 0.45),
@@ -2158,7 +2188,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
         <section
           data-testid="dashboard-live-chat-card"
           aria-label={`Live Chat with ${companionName}`}
-          className="xl:col-span-4 revion-glass-card px-4 py-2.5 flex flex-col justify-between min-h-[126px] xl:h-[132px] overflow-hidden min-w-0"
+          style={{ '--revion-stagger-index': 4 } as React.CSSProperties}
+          className="xl:col-span-4 revion-glass-card revion-stagger-item px-4 py-2.5 flex flex-col justify-between min-h-[126px] xl:h-[132px] overflow-hidden min-w-0"
         >
           {/* Header: LIVE CHAT + Active/Voice Status + RIVO/RIVA Persona Badge + Inline Stop/Open Full Chat */}
           <div className="flex items-center justify-between gap-2 shrink-0">
@@ -2391,7 +2422,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
       {/* ===================================================================== */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-3.5">
         {/* QUICK TOOLS DECK (6 Neon-Cyan Tiles + Backup DB + See All ->) */}
-        <section className="xl:col-span-8 revion-glass-card px-4 py-3.5 flex flex-col justify-between min-h-[144px]">
+        <section
+          style={{ '--revion-stagger-index': 5 } as React.CSSProperties}
+          className="xl:col-span-8 revion-glass-card revion-stagger-item px-4 py-3.5 flex flex-col justify-between min-h-[144px]"
+        >
           <div className="flex items-center justify-between gap-2 mb-3">
             <div className="flex items-center gap-2">
               <Zap className="w-4 h-4 text-violet-400 drop-shadow-[0_0_8px_rgba(167,139,250,0.85)]" />
@@ -2405,7 +2439,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 type="button"
                 onClick={handleTriggerBackup}
                 disabled={isBackingUp}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-400/35 text-[11px] font-mono text-emerald-300 transition-colors cursor-pointer disabled:opacity-50"
+                className="revion-spring-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-400/35 text-[11px] font-mono text-emerald-300 cursor-pointer disabled:opacity-50"
                 title="Export a local backup"
               >
                 {isBackingUp ? (
@@ -2419,7 +2453,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <button
                 type="button"
                 onClick={onOpenWorkspaceModal}
-                className="inline-flex items-center gap-1 text-xs font-medium text-slate-200 hover:text-cyan-300 transition-colors cursor-pointer"
+                className="revion-spring-btn inline-flex items-center gap-1 text-xs font-medium text-slate-200 hover:text-cyan-300 cursor-pointer"
               >
                 <span>See All</span>
                 <ArrowRight className="w-3.5 h-3.5 text-cyan-400" />
@@ -2436,7 +2470,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   type="button"
                   onClick={tool.onClick}
                   title={tool.title}
-                  className="revion-tool-tile rounded-[16px] py-3 px-2 flex flex-col items-center justify-center gap-2 cursor-pointer group"
+                  className="revion-tool-tile revion-spring-tile rounded-[16px] py-3 px-2 flex flex-col items-center justify-center gap-2 cursor-pointer group"
                 >
                   <Icon className="w-6 h-6 text-cyan-400 group-hover:text-cyan-200 drop-shadow-[0_0_10px_rgba(0,229,255,0.65)] transition-colors" />
                   <span className="text-[11px] font-medium text-slate-200 group-hover:text-white truncate max-w-full">
@@ -2449,7 +2483,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
         </section>
 
         {/* RAVION SMART LISTENING CARD (Inline Gemini Live + Fallback Voice Controls, Zero Route Switch) */}
-        <section className="xl:col-span-4 revion-glass-card px-4 py-3.5 flex flex-col justify-between min-h-[144px]">
+        <section
+          style={{ '--revion-stagger-index': 6 } as React.CSSProperties}
+          className="xl:col-span-4 revion-glass-card revion-stagger-item px-4 py-3.5 flex flex-col justify-between min-h-[144px]"
+        >
           <div className="flex items-center justify-between gap-2 mb-2.5">
             <div className="flex items-center gap-2 min-w-0">
               <span className="text-xs font-display font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-violet-400">
@@ -2513,15 +2550,35 @@ export const Dashboard: React.FC<DashboardProps> = ({
           <div className="flex items-center justify-between gap-3 my-auto">
             {/* Glowing Circular Microphone Button (synchronously unlocks audio on tap, stays inline) */}
             <div className="relative flex items-center justify-center shrink-0">
-              {wakeWordMeta.showPulseRing && (
+              {wakeWordMeta.showPulseRing ? (
+                <>
+                  <span
+                    data-testid="wake-word-pulse-ring"
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -inset-1.5 rounded-full border-2 revion-listening-ring ${
+                      wakeWordState === 'CAPTURED'
+                        ? 'border-sky-400/70'
+                        : 'border-emerald-400/55'
+                    }`}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -inset-2.5 rounded-full border revion-listening-ring-delayed ${
+                      wakeWordState === 'CAPTURED'
+                        ? 'border-sky-300/45'
+                        : 'border-cyan-400/40'
+                    }`}
+                  />
+                </>
+              ) : wakeWordState === 'STANDBY' ? (
                 <span
-                  data-testid="wake-word-pulse-ring"
                   aria-hidden="true"
-                  className={`pointer-events-none absolute -inset-1.5 rounded-full border-2 animate-ping motion-reduce:animate-none ${
-                    wakeWordState === 'CAPTURED'
-                      ? 'border-sky-400/60'
-                      : 'border-emerald-400/45'
-                  }`}
+                  className="pointer-events-none absolute -inset-1 rounded-full border border-violet-400/30 revion-standby-ring"
+                />
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-1 rounded-full border border-amber-400/35"
                 />
               )}
               <button
@@ -2537,7 +2594,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     ? `Stop or barge-in with ${companionName}`
                     : `Start real-time Live Voice with ${companionName}`
                 }
-                className={`relative w-14 h-14 rounded-full flex items-center justify-center shrink-0 cursor-pointer transition-transform active:scale-95 motion-reduce:animate-none motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030712] disabled:opacity-60 ${
+                className={`revion-spring-btn relative w-14 h-14 rounded-full flex items-center justify-center shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030712] disabled:opacity-60 ${
                   wakeWordState === 'CAPTURED'
                     ? 'bg-sky-500/25 border-2 border-sky-400 shadow-[0_0_28px_rgba(56,189,248,0.65)]'
                     : smartLiveVoiceState === 'CONNECTING'
@@ -2688,9 +2745,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
               {liveVoice.eqLevels.slice(12, 22).map((lvl, idx) => (
                 <span
                   key={idx}
-                  className="w-[2.5px] rounded-full bg-cyan-400 transition-all duration-100"
+                  className="revion-wave-bar w-[2.5px] h-[34px] rounded-full bg-cyan-400"
                   style={{
-                    height: `${Math.max(6, Math.round(lvl * 34))}px`,
+                    transform: `scaleY(${Math.max(0.18, Math.min(1, lvl))})`,
+                    opacity: Math.max(0.45, Math.min(1, 0.45 + lvl * 0.55)),
                     boxShadow: '0 0 6px rgba(0, 229, 255, 0.7)',
                   }}
                 />

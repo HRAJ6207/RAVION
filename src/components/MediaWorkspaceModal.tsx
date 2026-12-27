@@ -277,7 +277,7 @@ export const MediaWorkspaceModal: React.FC<MediaWorkspaceModalProps> = ({ isOpen
       <div
         ref={dialogRef}
         tabIndex={-1}
-        className="relative w-full max-w-5xl h-[85vh] bg-[#030712] border border-cyan-500/30 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-100 outline-none"
+        className="relative revion-modal-enter w-full max-w-5xl h-[85vh] bg-[#030712] border border-cyan-500/30 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-100 outline-none"
       >
         {/* Header */}
         <div className="flex items-start sm:items-center justify-between gap-3 px-4 sm:px-6 py-4 border-b border-white/10 bg-[#070d1c]">
@@ -319,7 +319,7 @@ export const MediaWorkspaceModal: React.FC<MediaWorkspaceModalProps> = ({ isOpen
               type="button"
               aria-pressed={selectedType === t}
               onClick={() => setSelectedType(t)}
-              className={`px-3 py-1.5 rounded-lg border font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+              className={`revion-spring-btn px-3 py-1.5 rounded-lg border font-medium whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                 selectedType === t
                   ? 'bg-cyan-500/20 border-cyan-500 text-cyan-200'
                   : 'bg-white/5 border-white/10 text-slate-400 hover:text-slate-200'
@@ -342,19 +342,20 @@ export const MediaWorkspaceModal: React.FC<MediaWorkspaceModalProps> = ({ isOpen
                 No media assets found matching the selected filter.
               </div>
             ) : (
-              assets.map((asset) => {
+              assets.map((asset, idx) => {
                 const isSelected = selectedAsset?.assetId === asset.assetId;
                 return (
                   <button
                     key={asset.assetId}
                     type="button"
                     aria-pressed={isSelected}
+                    style={{ '--revion-stagger-index': Math.min(idx, 8) } as React.CSSProperties}
                     onClick={() => {
                       setSelectedAsset(asset);
                       setConfirmDeleteId(null);
                       setActionFeedback(null);
                     }}
-                    className={`w-full text-left p-3 rounded-xl border cursor-pointer transition-colors flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+                    className={`revion-stagger-item revion-spring-btn w-full text-left p-3 rounded-xl border cursor-pointer flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                       isSelected
                         ? 'bg-cyan-500/10 border-cyan-500/50 shadow-md text-white'
                         : 'bg-[#070d1c]/70 border-white/10 hover:border-white/20 text-slate-300'

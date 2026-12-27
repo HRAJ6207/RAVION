@@ -248,7 +248,7 @@ export const ProUpgradeModal: React.FC<ProUpgradeModalProps> = ({
         aria-modal="true"
         aria-labelledby="revion-pro-modal-title"
         tabIndex={-1}
-        className="w-full max-w-[95vw] sm:max-w-3xl bg-[#030712] revion-glass-card rounded-2xl border border-cyan-400/35 shadow-[0_24px_80px_rgba(0,0,0,0.85)] overflow-hidden my-auto max-h-[92vh] flex flex-col focus:outline-none"
+        className="revion-modal-enter w-full max-w-[95vw] sm:max-w-3xl bg-[#030712] revion-glass-card rounded-2xl border border-cyan-400/35 shadow-[0_24px_80px_rgba(0,0,0,0.85)] overflow-hidden my-auto max-h-[92vh] flex flex-col focus:outline-none"
       >
         {/* Top Accent Bar */}
         <div className="h-1 w-full bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-500 shrink-0" />
@@ -318,7 +318,10 @@ export const ProUpgradeModal: React.FC<ProUpgradeModalProps> = ({
 
           {/* Tier Comparison */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div className="rounded-xl bg-[#070d1c] border border-white/10 p-4 flex flex-col justify-between gap-4 min-w-0">
+            <div
+              style={{ '--revion-stagger-index': 0 } as React.CSSProperties}
+              className="revion-stagger-item rounded-xl bg-[#070d1c] border border-white/10 p-4 flex flex-col justify-between gap-4 min-w-0"
+            >
               <div>
                 <div className="flex items-baseline justify-between gap-2 flex-wrap">
                   <p className="text-sm font-semibold text-white">RAVION Free</p>
@@ -368,13 +371,16 @@ export const ProUpgradeModal: React.FC<ProUpgradeModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="w-full py-2.5 px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white text-xs font-semibold transition-colors"
+                className="revion-spring-btn w-full py-2.5 px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white text-xs font-semibold cursor-pointer"
               >
                 Start Free
               </button>
             </div>
 
-            <div className="rounded-xl bg-gradient-to-br from-cyan-950/35 via-[#070d1c] to-violet-950/35 border border-cyan-400/45 p-4 flex flex-col justify-between gap-4 min-w-0">
+            <div
+              style={{ '--revion-stagger-index': 1 } as React.CSSProperties}
+              className="revion-stagger-item rounded-xl bg-gradient-to-br from-cyan-950/35 via-[#070d1c] to-violet-950/35 border border-cyan-400/45 p-4 flex flex-col justify-between gap-4 min-w-0"
+            >
               <div>
                 <div className="flex items-baseline justify-between gap-2 flex-wrap">
                   <p className="text-sm font-semibold text-white inline-flex items-center gap-1.5">
@@ -430,7 +436,7 @@ export const ProUpgradeModal: React.FC<ProUpgradeModalProps> = ({
                       ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                   }
                 }}
-                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 hover:from-cyan-300 hover:to-violet-300 disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 text-xs font-semibold transition-all"
+                className="revion-spring-btn w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 hover:from-cyan-300 hover:to-violet-300 disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 text-xs font-semibold cursor-pointer"
               >
                 {planTier === 'PRO'
                   ? 'Pro Active'
