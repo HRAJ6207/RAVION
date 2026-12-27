@@ -20,6 +20,7 @@ import { sanitizeUserFacingModelText } from '../shared/ravionBrandSanitizer.ts';
 import { usePWAInstall } from '../hooks/usePWAInstall.ts';
 import { getOfflineActionGuardMessage } from '../packages/pwa/offlinePolicy.ts';
 import { EditorialMoodSwitcher } from './EditorialMoodSwitcher.tsx';
+import { SpotlightCard } from './SpotlightCard.tsx';
 
 interface ProUpgradeModalProps {
   isOpen: boolean;
@@ -252,7 +253,7 @@ export const ProUpgradeModal: React.FC<ProUpgradeModalProps> = ({
         className="revion-sheet-enter w-full max-w-[95vw] sm:max-w-3xl bg-[#030712] revion-glass-card rounded-2xl border border-cyan-400/35 shadow-[0_24px_80px_rgba(0,0,0,0.85)] overflow-hidden my-auto max-h-[92vh] flex flex-col focus:outline-none"
       >
         {/* Top Accent Bar */}
-        <div className="h-1 w-full bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-500 shrink-0" />
+        <div className="h-1 w-full revion-mood-accent-bar shrink-0" />
 
         {/* Header */}
         <div className="px-4 sm:px-6 py-4 border-b border-white/10 bg-[#030712]/90 flex items-start justify-between gap-3 shrink-0">
@@ -326,11 +327,11 @@ export const ProUpgradeModal: React.FC<ProUpgradeModalProps> = ({
 
           {/* Tier Comparison */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div
+            <SpotlightCard
               style={{ '--revion-stagger-index': 0 } as React.CSSProperties}
-              className="revion-stagger-item rounded-xl bg-[#070d1c] border border-white/10 p-4 flex flex-col justify-between gap-4 min-w-0"
+              className="revion-stagger-item rounded-xl bg-[#070d1c] border border-white/10 p-4 flex flex-col justify-between gap-4 overflow-hidden min-w-0"
             >
-              <div>
+              <div className="relative z-10">
                 <div className="flex items-baseline justify-between gap-2 flex-wrap">
                   <p className="text-sm font-semibold text-white">RAVION Free</p>
                   <span className="text-xs font-mono text-cyan-300 tabular-nums">
@@ -379,17 +380,18 @@ export const ProUpgradeModal: React.FC<ProUpgradeModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="revion-spring-btn w-full py-2.5 px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white text-xs font-semibold cursor-pointer"
+                className="relative z-10 revion-spring-btn w-full py-2.5 px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white text-xs font-semibold cursor-pointer"
               >
                 Start Free
               </button>
-            </div>
+            </SpotlightCard>
 
-            <div
+            <SpotlightCard
+              beam
               style={{ '--revion-stagger-index': 1 } as React.CSSProperties}
-              className="revion-stagger-item rounded-xl bg-gradient-to-br from-cyan-950/35 via-[#070d1c] to-violet-950/35 border border-cyan-400/45 p-4 flex flex-col justify-between gap-4 min-w-0"
+              className="revion-stagger-item rounded-xl bg-gradient-to-br from-cyan-950/35 via-[#070d1c] to-violet-950/35 border border-cyan-400/45 p-4 flex flex-col justify-between gap-4 overflow-hidden min-w-0"
             >
-              <div>
+              <div className="relative z-10">
                 <div className="flex items-baseline justify-between gap-2 flex-wrap">
                   <p className="text-sm font-semibold text-white inline-flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 text-cyan-300" />
@@ -444,7 +446,7 @@ export const ProUpgradeModal: React.FC<ProUpgradeModalProps> = ({
                       ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                   }
                 }}
-                className="revion-spring-btn w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 hover:from-cyan-300 hover:to-violet-300 disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 text-xs font-semibold cursor-pointer"
+                className="relative z-10 revion-spring-btn revion-cta-sheen w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 hover:from-cyan-300 hover:to-violet-300 disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 text-xs font-semibold cursor-pointer"
               >
                 {planTier === 'PRO'
                   ? 'Pro Active'
@@ -452,7 +454,7 @@ export const ProUpgradeModal: React.FC<ProUpgradeModalProps> = ({
                   ? 'Offline · Checkout Paused'
                   : 'Upgrade to Pro'}
               </button>
-            </div>
+            </SpotlightCard>
           </div>
 
           {/* Hosted Checkout Controls */}
@@ -689,7 +691,7 @@ export const ProUpgradeModal: React.FC<ProUpgradeModalProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmittingWaitlist}
-                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 hover:from-cyan-300 hover:to-violet-300 disabled:opacity-50 text-slate-950 text-xs font-semibold transition-all shadow-[0_0_20px_rgba(34,211,238,0.25)]"
+                  className="revion-spring-btn revion-cta-sheen px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 hover:from-cyan-300 hover:to-violet-300 disabled:opacity-50 text-slate-950 text-xs font-semibold shadow-[0_0_20px_rgba(34,211,238,0.25)] cursor-pointer"
                 >
                   {isSubmittingWaitlist ? 'Saving...' : 'Reserve Pro Early Access'}
                 </button>

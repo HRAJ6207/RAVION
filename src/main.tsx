@@ -2,7 +2,14 @@ import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import { FirebaseProvider } from './contexts/FirebaseContext.tsx';
 import { ErrorBoundary } from './components/ErrorBoundary.tsx';
+import {
+  applyEditorialMoodToDocument,
+  loadEditorialMood,
+} from './shared/editorialMoodPalettes.ts';
 import './index.css';
+
+// Initialize saved editorial mood palette before first paint (#030712 obsidian-default fallback)
+applyEditorialMoodToDocument(loadEditorialMood());
 
 // Tier 1 Google Maps Platform Demo Key Quota Defense (global entrypoint before React render)
 if (typeof window !== 'undefined') {

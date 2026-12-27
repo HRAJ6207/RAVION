@@ -39,7 +39,10 @@ export const EditorialMoodSwitcher: React.FC<EditorialMoodSwitcherProps> = ({
 
   if (compact) {
     return (
-      <div className={`inline-flex items-center gap-1.5 flex-wrap ${className}`}>
+      <div
+        data-active-mood={mood}
+        className={`inline-flex items-center gap-1.5 flex-wrap ${className}`}
+      >
         <span className="sr-only" role="status" aria-live="polite">
           {announcement}
         </span>

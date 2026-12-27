@@ -1654,6 +1654,12 @@ export const Dashboard: React.FC<DashboardProps> = ({
           className="xl:col-span-6 revion-glass-card revion-stagger-item !rounded-[22px] overflow-hidden flex flex-col justify-between min-h-[360px] sm:min-h-[388px] xl:min-h-[380px]"
           aria-label={`${companionName} companion viewport`}
         >
+          {/* Compositor-only orbital hairline beam matching active mood palette */}
+          <span aria-hidden="true" className="revion-hero-beam">
+            <span className="revion-hero-beam-spinner" />
+          </span>
+          <span aria-hidden="true" className="revion-editorial-hairline" />
+
           {/* Ambient GPU-Accelerated Radial Backdrop behind RIVO / RIVA Hero Avatar */}
           <div
             aria-hidden="true"
@@ -1859,7 +1865,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             ) : (
               <button
                 type="submit"
-                className="revion-spring-btn w-8 h-8 rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-400 hover:to-violet-500 flex items-center justify-center text-white shadow-[0_0_14px_rgba(0,229,255,0.45)] cursor-pointer shrink-0"
+                className="revion-spring-btn revion-cta-sheen w-8 h-8 rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-400 hover:to-violet-500 flex items-center justify-center text-white shadow-[0_0_14px_rgba(0,229,255,0.45)] cursor-pointer shrink-0"
                 title={`Send to ${companionName}`}
                 aria-label={`Send prompt to ${companionName}`}
               >
@@ -1903,6 +1909,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             style={{ '--revion-stagger-index': 1 } as React.CSSProperties}
             className="revion-glass-card revion-stagger-item p-3.5 flex flex-col justify-between min-h-[196px]"
           >
+            <span aria-hidden="true" className="revion-editorial-hairline" />
             <div className="flex items-center justify-between gap-2 mb-2">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-violet-400 shadow-[0_0_8px_#a78bfa]" />
@@ -2013,6 +2020,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             style={{ '--revion-stagger-index': 2 } as React.CSSProperties}
             className="revion-glass-card revion-stagger-item p-4 flex flex-col justify-between min-h-[168px]"
           >
+            <span aria-hidden="true" className="revion-editorial-hairline" />
             <div className="flex items-center justify-between gap-2 mb-2">
               <div className="flex items-center gap-2">
                 <Activity className="w-4 h-4 text-cyan-400 drop-shadow-[0_0_8px_rgba(0,229,255,0.75)]" />
@@ -2422,6 +2430,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
           style={{ '--revion-stagger-index': 5 } as React.CSSProperties}
           className="xl:col-span-8 revion-glass-card revion-stagger-item px-4 py-3.5 flex flex-col justify-between min-h-[144px]"
         >
+          <span aria-hidden="true" className="revion-editorial-hairline" />
           <div className="flex items-center justify-between gap-2 mb-3">
             <div className="flex items-center gap-2">
               <Zap className="w-4 h-4 text-violet-400 drop-shadow-[0_0_8px_rgba(167,139,250,0.85)]" />
@@ -2483,6 +2492,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
           style={{ '--revion-stagger-index': 6 } as React.CSSProperties}
           className="xl:col-span-4 revion-glass-card revion-stagger-item px-4 py-3.5 flex flex-col justify-between min-h-[144px]"
         >
+          <span aria-hidden="true" className="revion-editorial-hairline" />
           <div className="flex items-center justify-between gap-2 mb-2.5">
             <div className="flex items-center gap-2 min-w-0">
               <span className="text-xs font-display font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-violet-400">

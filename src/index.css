@@ -66,7 +66,7 @@
   }
 
   :where(button, a, input, select, textarea, [tabindex]):focus-visible {
-    outline: 2px solid rgba(34, 211, 238, 0.85);
+    outline: 2px solid var(--revion-focus-ring, rgba(34, 211, 238, 0.9));
     outline-offset: 2px;
   }
 }
@@ -624,6 +624,11 @@ html[data-ravion-mood="obsidian-default"] {
   --revion-mood-glow-a: rgba(0, 229, 255, 0.2);
   --revion-mood-glow-b: rgba(139, 92, 246, 0.16);
   --revion-mood-rim: rgba(34, 211, 238, 0.38);
+  --revion-focus-ring: rgba(34, 211, 238, 0.92);
+  --revion-eyebrow: #67e8f9;
+  --revion-beam-a: #00e5ff;
+  --revion-beam-b: #8b5cf6;
+  --revion-accent-bar: linear-gradient(90deg, #22d3ee 0%, #38bdf8 48%, #8b5cf6 100%);
 }
 
 html[data-ravion-mood="crimson-velvet"] {
@@ -631,6 +636,11 @@ html[data-ravion-mood="crimson-velvet"] {
   --revion-mood-glow-a: rgba(225, 29, 72, 0.24);
   --revion-mood-glow-b: rgba(159, 18, 57, 0.18);
   --revion-mood-rim: rgba(251, 113, 133, 0.45);
+  --revion-focus-ring: rgba(251, 113, 133, 0.94);
+  --revion-eyebrow: #fda4af;
+  --revion-beam-a: #fb7185;
+  --revion-beam-b: #e11d48;
+  --revion-accent-bar: linear-gradient(90deg, #f43f5e 0%, #fb7185 50%, #fda4af 100%);
   --revion-glass-border: rgba(251, 113, 133, 0.24);
   --revion-glass-border-hover: rgba(251, 113, 133, 0.5);
   --revion-glass-ring: linear-gradient(
@@ -655,6 +665,11 @@ html[data-ravion-mood="amber-gold"] {
   --revion-mood-glow-a: rgba(245, 158, 11, 0.22);
   --revion-mood-glow-b: rgba(217, 119, 6, 0.16);
   --revion-mood-rim: rgba(251, 191, 36, 0.45);
+  --revion-focus-ring: rgba(251, 191, 36, 0.94);
+  --revion-eyebrow: #fcd34d;
+  --revion-beam-a: #fbbf24;
+  --revion-beam-b: #d97706;
+  --revion-accent-bar: linear-gradient(90deg, #f59e0b 0%, #fbbf24 52%, #fde68a 100%);
   --revion-glass-border: rgba(251, 191, 36, 0.24);
   --revion-glass-border-hover: rgba(251, 191, 36, 0.5);
   --revion-glass-ring: linear-gradient(
@@ -679,6 +694,11 @@ html[data-ravion-mood="violet-swirl"] {
   --revion-mood-glow-a: rgba(168, 85, 247, 0.25);
   --revion-mood-glow-b: rgba(236, 72, 153, 0.18);
   --revion-mood-rim: rgba(192, 132, 252, 0.45);
+  --revion-focus-ring: rgba(192, 132, 252, 0.94);
+  --revion-eyebrow: #d8b4fe;
+  --revion-beam-a: #c084fc;
+  --revion-beam-b: #ec4899;
+  --revion-accent-bar: linear-gradient(90deg, #a855f7 0%, #c084fc 50%, #ec4899 100%);
   --revion-glass-border: rgba(192, 132, 252, 0.26);
   --revion-glass-border-hover: rgba(192, 132, 252, 0.52);
   --revion-glass-ring: linear-gradient(
@@ -698,15 +718,45 @@ html[data-ravion-mood="violet-swirl"] .revion-obsidian-bg {
     radial-gradient(circle at 12% 18%, rgba(236, 72, 153, 0.09) 0%, transparent 42%);
 }
 
+/* Mood-harmonized landing surfaces (defaults strictly to #030712) */
+.revion-mood-surface {
+  background-color: var(--revion-mood-canvas, #030712);
+  transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.revion-mood-header {
+  background-color: rgba(3, 7, 18, 0.88);
+  background-color: color-mix(in srgb, var(--revion-mood-canvas, #030712) 86%, transparent);
+  transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.revion-mood-accent-bar {
+  background: var(--revion-accent-bar, linear-gradient(90deg, #22d3ee 0%, #38bdf8 48%, #8b5cf6 100%));
+}
+
+.revion-editorial-eyebrow {
+  color: var(--revion-eyebrow, #67e8f9);
+}
+
+/* Subtle architectural grid backdrop masked smoothly into the mood canvas */
+.revion-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 78% 68% at 50% 30%, #000 18%, transparent 78%);
+  mask-image: radial-gradient(ellipse 78% 68% at 50% 30%, #000 18%, transparent 78%);
+}
+
 /* Smooth mood-reactive glow crossfade & swatch/sheet transitions (transform/opacity only) */
 .revion-mood-orb-a {
   background-color: var(--revion-mood-glow-a);
-  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.45s ease;
 }
 
 .revion-mood-orb-b {
   background-color: var(--revion-mood-glow-b);
-  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.45s ease;
 }
 
 .revion-swatch-pill {
@@ -720,6 +770,172 @@ html[data-ravion-mood="violet-swirl"] .revion-obsidian-bg {
 .revion-swatch-pill:active {
   transform: scale(0.94);
   transition-duration: 0.09s;
+}
+
+/* ============================================================================
+   High-Craft Spotlight Reveal, Orbital Hairline Beam & Tactile CTA Sheen
+   (Modern Web Guidance `@property` mask reveal + compositor transform/opacity)
+   ============================================================================ */
+
+@property --revion-spot-inner {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --revion-spot-outer {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.revion-spotlight-card {
+  position: relative;
+  --revion-mouse-x: 50%;
+  --revion-mouse-y: 25%;
+  --revion-spot-inner: 0px;
+  --revion-spot-outer: 0px;
+}
+
+.revion-spotlight-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle 260px at var(--revion-mouse-x, 50%) var(--revion-mouse-y, 25%),
+    var(--revion-mood-glow-a, rgba(0, 229, 255, 0.2)) 0%,
+    var(--revion-mood-glow-b, rgba(139, 92, 246, 0.16)) 42%,
+    transparent 76%
+  );
+  -webkit-mask-image: radial-gradient(
+    circle at var(--revion-mouse-x, 50%) var(--revion-mouse-y, 25%),
+    #000 var(--revion-spot-inner, 0px),
+    transparent var(--revion-spot-outer, 0px)
+  );
+  mask-image: radial-gradient(
+    circle at var(--revion-mouse-x, 50%) var(--revion-mouse-y, 25%),
+    #000 var(--revion-spot-inner, 0px),
+    transparent var(--revion-spot-outer, 0px)
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  transition:
+    opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    --revion-spot-inner 0.26s ease-out,
+    --revion-spot-outer 0.26s ease-out;
+}
+
+.revion-spotlight-card:hover .revion-spotlight-layer,
+.revion-spotlight-card:focus-within .revion-spotlight-layer {
+  --revion-spot-inner: 36px;
+  --revion-spot-outer: 240px;
+  opacity: 0.92;
+}
+
+/* Specular editorial top-edge hairline accent */
+.revion-editorial-hairline {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--revion-beam-a, #22d3ee) 45%,
+    var(--revion-beam-b, #8b5cf6) 65%,
+    transparent 100%
+  );
+  opacity: 0.45;
+  transform: scaleX(0.86);
+  transition:
+    opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.revion-spotlight-card:hover .revion-editorial-hairline,
+.revion-spotlight-card:focus-within .revion-editorial-hairline,
+.revion-glass-card:hover > .revion-editorial-hairline {
+  opacity: 0.95;
+  transform: scaleX(1);
+}
+
+/* Masked 1px orbital conic border beam (compositor transform rotation only) */
+.revion-hero-beam {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.72;
+  transition: opacity 0.3s ease;
+}
+
+.revion-hero-beam-spinner {
+  position: absolute;
+  inset: -60%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 230deg,
+    var(--revion-beam-b, #8b5cf6) 285deg,
+    var(--revion-beam-a, #00e5ff) 330deg,
+    transparent 360deg
+  );
+  transform-origin: center center;
+  will-change: transform;
+}
+
+@keyframes revionHeroBeamOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Tactile specular CTA sheen on hover/focus-visible (never auto-flashes) */
+.revion-cta-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.revion-cta-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 22%,
+    rgba(255, 255, 255, 0.34) 48%,
+    transparent 74%
+  );
+  opacity: 0;
+  transform: translate3d(-120%, 0, 0);
+  transition:
+    transform 0.58s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.22s ease;
+}
+
+.revion-cta-sheen:not(:disabled):hover::after,
+.revion-cta-sheen:not(:disabled):focus-visible::after {
+  opacity: 1;
+  transform: translate3d(120%, 0, 0);
 }
 
 @keyframes revionSheetEnter {
@@ -736,6 +952,10 @@ html[data-ravion-mood="violet-swirl"] .revion-obsidian-bg {
 @media (prefers-reduced-motion: no-preference) {
   .revion-sheet-enter {
     animation: revionSheetEnter 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .revion-hero-beam-spinner {
+    animation: revionHeroBeamOrbit 9.5s linear infinite;
   }
 }
 
@@ -759,6 +979,7 @@ html[data-ravion-mood="violet-swirl"] .revion-obsidian-bg {
   .revion-listening-ring,
   .revion-listening-ring-delayed,
   .revion-standby-ring,
+  .revion-hero-beam-spinner,
   .animate-pulse,
   .animate-ping,
   .animate-bounce,
@@ -774,11 +995,22 @@ html[data-ravion-mood="violet-swirl"] .revion-obsidian-bg {
     transform: none !important;
   }
 
+  .revion-hero-beam-spinner {
+    transform: none !important;
+    opacity: 0.45 !important;
+  }
+
+  .revion-cta-sheen::after {
+    display: none !important;
+  }
+
   .revion-spring-tile:hover,
   .revion-spring-tile:active,
   .revion-spring-btn:not(:disabled):hover,
   .revion-spring-btn:not(:disabled):active,
-  .revion-swatch-pill:active {
+  .revion-swatch-pill:active,
+  .revion-editorial-hairline,
+  .revion-spotlight-card:hover .revion-editorial-hairline {
     transform: none !important;
   }
 
@@ -789,6 +1021,12 @@ html[data-ravion-mood="violet-swirl"] .revion-obsidian-bg {
   .revion-spring-tile,
   .revion-spring-btn,
   .revion-swatch-pill,
+  .revion-spotlight-layer,
+  .revion-editorial-hairline,
+  .revion-hero-beam,
+  .revion-cta-sheen::after,
+  .revion-mood-surface,
+  .revion-mood-header,
   .revion-mood-orb-a,
   .revion-mood-orb-b,
   .revion-wave-bar {

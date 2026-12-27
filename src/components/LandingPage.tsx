@@ -14,6 +14,7 @@ import { VionAvatar } from '../packages/vion/VionAvatar.tsx';
 import { VionPersona } from '../packages/vion/types.ts';
 import { LegalModalType } from './LegalModals.tsx';
 import { EditorialMoodSwitcher } from './EditorialMoodSwitcher.tsx';
+import { SpotlightCard } from './SpotlightCard.tsx';
 
 interface LandingPageProps {
   onLaunchFree: () => void;
@@ -67,7 +68,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   const activeWakeWord = previewPersona === 'male' ? 'Hey RIVO' : 'Hey RIVA';
 
   return (
-    <div className="min-h-screen w-full revion-obsidian-bg text-slate-100 overflow-x-hidden selection:bg-cyan-500/30 selection:text-white">
+    <div className="min-h-screen w-full revion-obsidian-bg text-slate-100 overflow-x-clip selection:bg-cyan-500/30 selection:text-white">
       {/* Subtle obsidian cyan-to-violet ambient light field (mood-reactive) */}
       <div
         aria-hidden="true"
@@ -79,7 +80,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </div>
 
       {/* Top Navigation Bar — 3 clean zones */}
-      <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#030712]/88 backdrop-blur-xl">
+      <header className="sticky top-0 z-30 border-b border-white/[0.08] revion-mood-header backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4 min-w-0">
           <a
             href="#top"
@@ -125,7 +126,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <button
               type="button"
               onClick={onLaunchFree}
-              className="revion-spring-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 hover:from-cyan-300 hover:to-violet-300 shadow-[0_0_24px_rgba(34,211,238,0.28)] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+              className="revion-spring-btn revion-cta-sheen px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 hover:from-cyan-300 hover:to-violet-300 shadow-[0_0_24px_rgba(34,211,238,0.28)] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
             >
               Launch RAVION Free
             </button>
@@ -135,23 +136,28 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
       <main id="top" className="relative z-10">
         {/* Hero Section */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-20 lg:pb-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-20 lg:pb-24">
+          {/* Editorial architectural grid overlay faded into mood canvas */}
+          <div
+            aria-hidden="true"
+            className="revion-editorial-grid pointer-events-none absolute inset-x-0 -top-6 bottom-0 opacity-75"
+          />
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Copy Column */}
             <div
               style={{ '--revion-stagger-index': 0 } as React.CSSProperties}
-              className="lg:col-span-7 space-y-6 revion-stagger-item"
+              className="lg:col-span-7 space-y-6 revion-stagger-item min-w-0"
             >
               <div className="inline-flex items-center gap-3.5">
                 <RavionLogo size="sm" showWordmark={false} />
                 <div className="h-6 w-px bg-white/15" aria-hidden="true" />
-                <p className="text-xs font-mono tracking-[0.28em] uppercase text-cyan-300">
+                <p className="revion-editorial-eyebrow text-xs font-mono tracking-[0.28em] uppercase">
                   INTELLIGENCE. EVOLVED.
                 </p>
               </div>
 
               <h1
-                className="font-bold text-white tracking-[-0.025em] leading-[1.08] text-balance"
+                className="font-display font-bold text-white tracking-[-0.03em] leading-[1.06] text-balance"
                 style={{ fontSize: 'clamp(2.15rem, 4.1vw, 3.65rem)' }}
               >
                 Your Sovereign, Local-First AI Companion &amp; Command Center
@@ -167,7 +173,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <button
                   type="button"
                   onClick={onLaunchFree}
-                  className="revion-spring-btn inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 hover:from-cyan-300 hover:to-violet-300 shadow-[0_0_32px_rgba(34,211,238,0.32)] cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-300"
+                  className="revion-spring-btn revion-cta-sheen inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 hover:from-cyan-300 hover:to-violet-300 shadow-[0_0_32px_rgba(34,211,238,0.32)] cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-300"
                 >
                   <span>Launch RAVION Free</span>
                   <ArrowRight className="w-4 h-4" />
@@ -202,9 +208,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             {/* Right Interactive Companion Showcase */}
             <div
               style={{ '--revion-stagger-index': 2 } as React.CSSProperties}
-              className="lg:col-span-5 revion-stagger-item"
+              className="lg:col-span-5 revion-stagger-item min-w-0"
             >
-              <div className="revion-glass-card rounded-3xl border border-cyan-500/25 p-5 sm:p-6 shadow-[0_24px_80px_rgba(0,0,0,0.65)] relative overflow-hidden">
+              <SpotlightCard
+                beam
+                className="revion-glass-card rounded-3xl border border-cyan-500/25 p-5 sm:p-6 shadow-[0_24px_80px_rgba(0,0,0,0.65)] overflow-hidden"
+              >
                 <div
                   aria-hidden="true"
                   className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
@@ -215,11 +224,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 />
 
                 <div className="relative z-10 flex items-center justify-between gap-3 mb-4">
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-slate-400">
                       Live Companion Core
                     </p>
-                    <p className="text-base font-semibold text-white mt-0.5">
+                    <p className="text-base font-display font-semibold text-white mt-0.5 truncate">
                       {activeCompanionName} · {previewPersona === 'male' ? 'Cyan Tactical' : 'Violet Synthesizer'}
                     </p>
                   </div>
@@ -259,6 +268,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
                 {/* Avatar Stage */}
                 <div className="relative z-10 h-64 sm:h-72 rounded-2xl bg-[#050812]/90 border border-white/10 flex items-center justify-center overflow-hidden">
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-6 rounded-full blur-3xl transition-opacity duration-500 ${
+                      previewPersona === 'male'
+                        ? 'bg-cyan-500/18 opacity-100'
+                        : 'bg-violet-500/20 opacity-100'
+                    }`}
+                  />
                   <VionAvatar
                     overrideState="IDLE"
                     overridePersona={previewPersona}
@@ -270,13 +287,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
                 {/* Live Capability Telemetry Footer (factual architectural specs, no fake counters) */}
                 <div className="relative z-10 mt-4 grid grid-cols-2 gap-3 text-xs">
-                  <div className="rounded-xl bg-black/40 border border-white/10 px-3.5 py-2.5">
+                  <div className="rounded-xl bg-black/40 border border-white/10 px-3.5 py-2.5 min-w-0">
                     <p className="text-slate-400">Wake Prompt</p>
-                    <p className="font-semibold text-white mt-0.5">&ldquo;{activeWakeWord}&rdquo;</p>
+                    <p className="font-semibold text-white mt-0.5 truncate">&ldquo;{activeWakeWord}&rdquo;</p>
                   </div>
-                  <div className="rounded-xl bg-black/40 border border-white/10 px-3.5 py-2.5">
+                  <div className="rounded-xl bg-black/40 border border-white/10 px-3.5 py-2.5 min-w-0">
                     <p className="text-slate-400">Memory Engine</p>
-                    <p className="font-semibold text-cyan-300 mt-0.5">SQLite FTS5 Local</p>
+                    <p className="font-semibold text-cyan-300 mt-0.5 truncate">SQLite FTS5 Local</p>
                   </div>
                 </div>
 
@@ -286,7 +303,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   </span>
                   <EditorialMoodSwitcher compact />
                 </div>
-              </div>
+              </SpotlightCard>
             </div>
           </div>
         </section>
@@ -297,10 +314,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 border-t border-white/[0.08]"
         >
           <div className="max-w-2xl mb-12">
-            <p className="text-xs font-mono uppercase tracking-[0.25em] text-cyan-400">
-              Core Architecture
-            </p>
-            <h2 className="mt-2.5 text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight text-balance">
+            <div className="inline-flex items-center gap-2.5">
+              <span className="h-px w-6 bg-current revion-editorial-eyebrow opacity-70" aria-hidden="true" />
+              <p className="revion-editorial-eyebrow text-xs font-mono uppercase tracking-[0.25em]">
+                Core Architecture
+              </p>
+            </div>
+            <h2 className="mt-2.5 font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight text-balance">
               Engineered for privacy, local speed, and real daily execution
             </h2>
           </div>
@@ -309,10 +329,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             {FEATURES.map((feature, idx) => {
               const Icon = feature.icon;
               return (
-                <article
+                <SpotlightCard
+                  as="article"
                   key={feature.title}
                   style={{ '--revion-stagger-index': idx } as React.CSSProperties}
-                  className="revion-glass-card revion-stagger-item rounded-2xl border border-white/10 hover:border-cyan-400/35 p-6 sm:p-7 flex flex-col justify-between transition-colors relative overflow-hidden"
+                  className="revion-glass-card revion-stagger-item rounded-2xl border border-white/10 hover:border-cyan-400/35 p-6 sm:p-7 flex flex-col justify-between transition-colors overflow-hidden min-w-0"
                 >
                   <div
                     aria-hidden="true"
@@ -328,7 +349,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       </span>
                     </div>
 
-                    <h3 className="text-lg font-semibold text-white tracking-tight">
+                    <h3 className="font-display text-lg font-semibold text-white tracking-tight">
                       {feature.title}
                     </h3>
                     <p className="mt-3 text-sm text-slate-300 leading-relaxed">
@@ -339,7 +360,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   <p className="relative z-10 mt-6 pt-4 border-t border-white/10 text-xs font-medium text-slate-400">
                     {feature.detail}
                   </p>
-                </article>
+                </SpotlightCard>
               );
             })}
           </div>
@@ -348,13 +369,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         {/* Pricing Comparison Section */}
         <section
           id="pricing"
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 border-t border-white/[0.08] bg-[#030712]"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 border-t border-white/[0.08] revion-mood-surface"
         >
           <div className="max-w-3xl mb-12">
-            <p className="text-xs font-mono uppercase tracking-[0.25em] text-violet-300">
-              Transparent Pricing
-            </p>
-            <h2 className="mt-2.5 text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight text-balance">
+            <div className="inline-flex items-center gap-2.5">
+              <span className="h-px w-6 bg-violet-300/70" aria-hidden="true" />
+              <p className="text-xs font-mono uppercase tracking-[0.25em] text-violet-300">
+                Transparent Pricing
+              </p>
+            </div>
+            <h2 className="mt-2.5 font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight text-balance">
               One workspace. Not five subscriptions.
             </h2>
             <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
@@ -366,13 +390,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl">
             {/* RAVION Free */}
-            <div
+            <SpotlightCard
               style={{ '--revion-stagger-index': 0 } as React.CSSProperties}
-              className="revion-glass-card revion-stagger-item rounded-3xl border border-white/12 bg-[#070d1c]/80 p-6 sm:p-8 flex flex-col justify-between min-w-0"
+              className="revion-glass-card revion-stagger-item rounded-3xl border border-white/12 bg-[#070d1c]/80 p-6 sm:p-8 flex flex-col justify-between overflow-hidden min-w-0"
             >
-              <div>
+              <div className="relative z-10">
                 <div className="flex items-center justify-between gap-3 flex-wrap">
-                  <h3 className="text-xl font-bold text-white">RAVION Free</h3>
+                  <h3 className="font-display text-xl font-bold text-white">RAVION Free</h3>
                   <span className="text-xs font-mono uppercase tracking-wider text-cyan-300">
                     RAVION Local Ready
                   </span>
@@ -405,16 +429,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <button
                 type="button"
                 onClick={onLaunchFree}
-                className="revion-spring-btn mt-8 w-full py-3.5 px-5 rounded-xl font-semibold text-sm text-white border border-white/15 hover:border-cyan-400/50 bg-white/[0.05] hover:bg-white/[0.1] cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-400"
+                className="relative z-10 revion-spring-btn mt-8 w-full py-3.5 px-5 rounded-xl font-semibold text-sm text-white border border-white/15 hover:border-cyan-400/50 bg-white/[0.05] hover:bg-white/[0.1] cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-400"
               >
                 Start Free
               </button>
-            </div>
+            </SpotlightCard>
 
             {/* RAVION Pro */}
-            <div
+            <SpotlightCard
+              beam
               style={{ '--revion-stagger-index': 1 } as React.CSSProperties}
-              className="revion-glass-card revion-stagger-item rounded-3xl border border-cyan-400/40 bg-[#070d1c]/90 p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden shadow-[0_0_50px_rgba(34,211,238,0.12)] min-w-0"
+              className="revion-glass-card revion-stagger-item rounded-3xl border border-cyan-400/40 bg-[#070d1c]/90 p-6 sm:p-8 flex flex-col justify-between overflow-hidden shadow-[0_0_50px_rgba(34,211,238,0.12)] min-w-0"
             >
               <div
                 aria-hidden="true"
@@ -422,7 +447,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               />
               <div className="relative z-10">
                 <div className="flex items-center justify-between gap-3 flex-wrap">
-                  <h3 className="text-xl font-bold text-white inline-flex items-center gap-2">
+                  <h3 className="font-display text-xl font-bold text-white inline-flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-cyan-300" />
                     RAVION Pro
                   </h3>
@@ -463,7 +488,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <button
                   type="button"
                   onClick={onOpenProModal}
-                  className="revion-spring-btn flex-1 py-3.5 px-5 rounded-xl font-semibold text-sm text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 hover:from-cyan-300 hover:to-violet-300 shadow-[0_0_24px_rgba(34,211,238,0.28)] cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-300"
+                  className="revion-spring-btn revion-cta-sheen flex-1 py-3.5 px-5 rounded-xl font-semibold text-sm text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 hover:from-cyan-300 hover:to-violet-300 shadow-[0_0_24px_rgba(34,211,238,0.28)] cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-300"
                 >
                   Upgrade to Pro
                 </button>
@@ -475,14 +500,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   Activate Key
                 </button>
               </div>
-            </div>
+            </SpotlightCard>
           </div>
 
           {/* Why RAVION Footer Strip */}
           <div className="mt-8 max-w-5xl rounded-2xl bg-[#070d1c] border border-white/10 p-5 sm:p-6">
-            <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-cyan-300 mb-3">
-              Why RAVION
-            </p>
+            <div className="inline-flex items-center gap-2 mb-3">
+              <span className="h-px w-5 bg-current revion-editorial-eyebrow opacity-70" aria-hidden="true" />
+              <p className="revion-editorial-eyebrow text-[11px] font-mono uppercase tracking-[0.22em]">
+                Why RAVION
+              </p>
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
               <div className="min-w-0">
                 <p className="font-semibold text-white">Consolidation</p>
@@ -504,7 +532,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </main>
 
       {/* Footer */}
-      <footer className="relative z-10 border-t border-white/[0.08] bg-[#04070f]/90">
+      <footer className="relative z-10 border-t border-white/[0.08] revion-mood-surface">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <RavionLogo size="xs" showWordmark={true} />
