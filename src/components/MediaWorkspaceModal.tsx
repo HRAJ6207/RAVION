@@ -277,51 +277,60 @@ export const MediaWorkspaceModal: React.FC<MediaWorkspaceModalProps> = ({ isOpen
       <div
         ref={dialogRef}
         tabIndex={-1}
-        className="relative w-full max-w-5xl h-[85vh] bg-[#070B12] border border-cyan-500/30 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-100 outline-none"
+        className="relative w-full max-w-5xl h-[85vh] bg-[#030712] border border-cyan-500/30 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-100 outline-none"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#0A101D]">
-          <div className="flex items-center space-x-3">
-            <div className="w-9 h-9 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
-              <HardDrive className="w-5 h-5" />
+        <div className="flex items-start sm:items-center justify-between gap-3 px-4 sm:px-6 py-4 border-b border-white/10 bg-[#070d1c]">
+          <div className="flex items-start sm:items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
+              <HardDrive className="w-5 h-5" aria-hidden="true" />
             </div>
-            <div>
-              <h2 className="text-lg font-bold tracking-wide flex items-center gap-2">
-                RAVION Media Asset Vault
-                <span className="text-xs px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 font-mono">
+            <div className="min-w-0">
+              <h2 className="text-base sm:text-lg font-bold tracking-tight flex flex-wrap items-center gap-2 text-balance">
+                <span>RAVION Media Asset Vault</span>
+                <span className="text-[11px] px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 font-mono whitespace-nowrap">
                   {isCloudVerified ? 'SQLite + Firestore Metadata' : 'Unified Storage'}
                 </span>
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-400 leading-relaxed mt-0.5">
                 Centralized vault of generated and derivative media assets with workspace ownership boundaries.
               </p>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
             aria-label="Close Media Asset Vault"
-            className="p-2 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white transition-colors"
+            className="p-2 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Filter Bar */}
-        <div className="flex items-center px-6 py-3 border-b border-white/5 bg-[#05080E] gap-2 overflow-x-auto text-xs">
+        <div
+          role="group"
+          aria-label="Filter media assets by type"
+          className="flex flex-wrap items-center px-4 sm:px-6 py-3 border-b border-white/10 bg-[#050a16] gap-2 text-xs"
+        >
           {(['ALL', 'IMAGE', 'VIDEO', 'MUSIC', 'TRANSCRIPT'] as const).map((t) => (
             <button
               key={t}
+              type="button"
+              aria-pressed={selectedType === t}
               onClick={() => setSelectedType(t)}
-              className={`px-3 py-1.5 rounded-lg border font-medium transition-all ${
+              className={`px-3 py-1.5 rounded-lg border font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                 selectedType === t
-                  ? 'bg-cyan-500/20 border-cyan-500 text-cyan-300'
+                  ? 'bg-cyan-500/20 border-cyan-500 text-cyan-200'
                   : 'bg-white/5 border-white/10 text-slate-400 hover:text-slate-200'
               }`}
             >
               {t === 'ALL' ? 'All Assets' : t}
             </button>
           ))}
-          <span className="ml-auto text-slate-400 text-xs font-mono">{assets.length} Assets in Workspace</span>
+          <span className="ml-auto text-slate-400 text-xs font-mono tabular-nums whitespace-nowrap">
+            {assets.length} Assets in Workspace
+          </span>
         </div>
 
         {/* Main Content Area */}
@@ -336,47 +345,56 @@ export const MediaWorkspaceModal: React.FC<MediaWorkspaceModalProps> = ({ isOpen
               assets.map((asset) => {
                 const isSelected = selectedAsset?.assetId === asset.assetId;
                 return (
-                  <div
+                  <button
                     key={asset.assetId}
+                    type="button"
+                    aria-pressed={isSelected}
                     onClick={() => {
                       setSelectedAsset(asset);
                       setConfirmDeleteId(null);
                       setActionFeedback(null);
                     }}
-                    className={`p-3 rounded-xl border cursor-pointer transition-all flex items-center gap-3 ${
+                    className={`w-full text-left p-3 rounded-xl border cursor-pointer transition-colors flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                       isSelected
                         ? 'bg-cyan-500/10 border-cyan-500/50 shadow-md text-white'
-                        : 'bg-[#0A101C]/50 border-white/5 hover:border-white/15 text-slate-300'
+                        : 'bg-[#070d1c]/70 border-white/10 hover:border-white/20 text-slate-300'
                     }`}
                   >
                     <div className="w-16 h-16 rounded-lg bg-black border border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
                       {asset.type === 'IMAGE' && isSafeMediaSourceUrl(asset.storageLocation) ? (
-                        <img src={asset.storageLocation} alt={asset.title} className="w-full h-full object-cover" />
+                        <img
+                          src={asset.storageLocation}
+                          alt={asset.title}
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover"
+                        />
                       ) : asset.type === 'VIDEO' ? (
-                        <Video className="w-6 h-6 text-blue-400" />
+                        <Video className="w-6 h-6 text-blue-400" aria-hidden="true" />
                       ) : asset.type === 'MUSIC' ? (
-                        <Music className="w-6 h-6 text-purple-400" />
+                        <Music className="w-6 h-6 text-purple-400" aria-hidden="true" />
                       ) : (
-                        <FileText className="w-6 h-6 text-amber-400" />
+                        <FileText className="w-6 h-6 text-amber-400" aria-hidden="true" />
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/5 text-cyan-300">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/5 text-cyan-300 shrink-0">
                           {asset.type}
                         </span>
                         <span className="text-xs text-slate-400 truncate">
                           {formatRavionProviderLabel(asset.providerId)}
                         </span>
                       </div>
-                      <h4 className="font-semibold text-sm truncate text-slate-100 mt-0.5">{asset.title}</h4>
-                      <div className="text-[11px] text-slate-400 flex items-center gap-2 mt-1 font-mono">
+                      <h4 className="font-semibold text-sm revion-wrap-anywhere text-slate-100 mt-0.5 leading-snug">
+                        {asset.title}
+                      </h4>
+                      <div className="text-[11px] text-slate-400 flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-1 font-mono tabular-nums">
                         <span>{new Date(asset.createdAt).toLocaleDateString()}</span>
-                        <span>•</span>
+                        <span aria-hidden="true">·</span>
                         <span>{asset.status}</span>
                       </div>
                     </div>
-                  </div>
+                  </button>
                 );
               })
             )}
@@ -425,16 +443,18 @@ export const MediaWorkspaceModal: React.FC<MediaWorkspaceModalProps> = ({ isOpen
                   )}
                 </div>
 
-                <div>
-                  <h3 className="font-bold text-base text-white">{selectedAsset.title}</h3>
-                  <div className="flex items-center gap-2 mt-1">
-                    <code className="text-xs font-mono text-slate-400 bg-white/5 px-2 py-0.5 rounded">
+                <div className="min-w-0">
+                  <h3 className="font-bold text-base text-white revion-wrap-anywhere leading-snug">
+                    {selectedAsset.title}
+                  </h3>
+                  <div className="flex flex-wrap items-center gap-2 mt-1.5 min-w-0">
+                    <code className="text-xs font-mono text-slate-300 bg-white/5 px-2 py-0.5 rounded break-all max-w-full">
                       {selectedAsset.assetId}
                     </code>
                     <button
                       type="button"
                       onClick={() => handleCopyAssetId(selectedAsset.assetId)}
-                      className="text-slate-400 hover:text-white"
+                      className="p-1 rounded text-slate-400 hover:text-white cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                       title="Copy Asset ID"
                       aria-label="Copy Asset ID"
                     >
@@ -514,14 +534,14 @@ export const MediaWorkspaceModal: React.FC<MediaWorkspaceModalProps> = ({ isOpen
                 )}
 
                 {/* Metadata Specifications */}
-                <div className="p-4 rounded-xl border border-white/5 bg-black/40 space-y-2 text-xs font-mono">
-                  <div className="flex justify-between">
+                <div className="p-4 rounded-xl border border-white/10 bg-[#050a16] space-y-2 text-xs font-mono tabular-nums">
+                  <div className="flex flex-wrap justify-between gap-x-3 gap-y-0.5">
                     <span className="text-slate-400">Type:</span>
-                    <span className="text-white font-bold">{selectedAsset.type}</span>
+                    <span className="text-white font-bold text-right revion-wrap-anywhere">{selectedAsset.type}</span>
                   </div>
-                  <div className="flex justify-between">
+                  <div className="flex flex-wrap justify-between gap-x-3 gap-y-0.5">
                     <span className="text-slate-400">Engine:</span>
-                    <span className="text-cyan-300">
+                    <span className="text-cyan-300 text-right revion-wrap-anywhere">
                       {formatRavionModelBadge(
                         selectedAsset.modelOrService,
                         selectedAsset.providerId,
@@ -529,26 +549,26 @@ export const MediaWorkspaceModal: React.FC<MediaWorkspaceModalProps> = ({ isOpen
                       )}
                     </span>
                   </div>
-                  <div className="flex justify-between">
+                  <div className="flex flex-wrap justify-between gap-x-3 gap-y-0.5">
                     <span className="text-slate-400">Permissions:</span>
-                    <span className="text-slate-200">{selectedAsset.permissions}</span>
+                    <span className="text-slate-200 text-right revion-wrap-anywhere">{selectedAsset.permissions}</span>
                   </div>
-                  <div className="flex justify-between">
+                  <div className="flex flex-wrap justify-between gap-x-3 gap-y-0.5">
                     <span className="text-slate-400">Workspace:</span>
-                    <span className="text-slate-200">{selectedAsset.workspaceId}</span>
+                    <span className="text-slate-200 text-right revion-wrap-anywhere">{selectedAsset.workspaceId}</span>
                   </div>
                   {selectedAsset.dimensions && (
-                    <div className="flex justify-between">
+                    <div className="flex flex-wrap justify-between gap-x-3 gap-y-0.5">
                       <span className="text-slate-400">Dimensions:</span>
-                      <span className="text-slate-200">
+                      <span className="text-slate-200 text-right">
                         {selectedAsset.dimensions.width}x{selectedAsset.dimensions.height} ({selectedAsset.dimensions.aspectRatio})
                       </span>
                     </div>
                   )}
                   {selectedAsset.durationSeconds && (
-                    <div className="flex justify-between">
+                    <div className="flex flex-wrap justify-between gap-x-3 gap-y-0.5">
                       <span className="text-slate-400">Duration:</span>
-                      <span className="text-slate-200">{selectedAsset.durationSeconds}s</span>
+                      <span className="text-slate-200 text-right">{selectedAsset.durationSeconds}s</span>
                     </div>
                   )}
                 </div>

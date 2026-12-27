@@ -54,6 +54,7 @@ export const DailyBriefingCard: React.FC<DailyBriefingCardProps> = ({
   const [briefing, setBriefing] = useState<DailyBriefingResponse | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [showAllTopics, setShowAllTopics] = useState<boolean>(false);
   const mountedRef = useRef<boolean>(true);
 
   useEffect(() => {
@@ -154,33 +155,37 @@ export const DailyBriefingCard: React.FC<DailyBriefingCardProps> = ({
           <button
             type="button"
             data-testid="daily-briefing-toggle"
+            aria-controls="daily-briefing-body"
             onClick={() => setIsExpanded((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 sm:gap-2 text-left cursor-pointer group min-w-0 shrink-0"
+            className="inline-flex items-center gap-1.5 sm:gap-2 text-left cursor-pointer group min-w-0 shrink-0 rounded-lg px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             aria-expanded={isExpanded}
           >
-            <Sun className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-300 shrink-0" />
+            <Sun className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-300 shrink-0" aria-hidden="true" />
             <span className="text-[11px] sm:text-xs font-display font-bold tracking-[0.12em] sm:tracking-[0.14em] text-slate-100 uppercase group-hover:text-cyan-200 transition-colors whitespace-nowrap">
               DAILY BRIEFING
             </span>
             {isExpanded ? (
-              <ChevronUp className="w-3.5 h-3.5 text-slate-400 group-hover:text-white shrink-0" />
+              <ChevronUp className="w-3.5 h-3.5 text-slate-400 group-hover:text-white shrink-0" aria-hidden="true" />
             ) : (
-              <ChevronDown className="w-3.5 h-3.5 text-slate-400 group-hover:text-white shrink-0" />
+              <ChevronDown className="w-3.5 h-3.5 text-slate-400 group-hover:text-white shrink-0" aria-hidden="true" />
             )}
           </button>
 
           {isAuthenticated && briefing && (
             <div
               data-testid="daily-briefing-summary-chips"
-              className="flex flex-wrap items-center gap-1 text-[9px] sm:text-[10px] font-mono min-w-0"
+              className="flex flex-wrap items-center gap-1 text-[9px] sm:text-[10px] font-mono min-w-0 tabular-nums"
             >
-              <span className="px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-400/30 text-amber-200 whitespace-nowrap">
+              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-400/30 text-amber-200 whitespace-nowrap">
+                <StickyNote className="w-2.5 h-2.5 shrink-0" aria-hidden="true" />
                 {notesCount} note{notesCount === 1 ? '' : 's'}
               </span>
-              <span className="px-1.5 py-0.5 rounded bg-cyan-500/10 border border-cyan-400/30 text-cyan-200 whitespace-nowrap">
+              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-cyan-500/10 border border-cyan-400/30 text-cyan-200 whitespace-nowrap">
+                <CalendarClock className="w-2.5 h-2.5 shrink-0" aria-hidden="true" />
                 {dueCount} due
               </span>
-              <span className="px-1.5 py-0.5 rounded bg-violet-500/10 border border-violet-400/30 text-violet-200 whitespace-nowrap">
+              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-violet-500/10 border border-violet-400/30 text-violet-200 whitespace-nowrap">
+                <Database className="w-2.5 h-2.5 shrink-0" aria-hidden="true" />
                 {highlightCount} session{highlightCount === 1 ? '' : 's'}
               </span>
             </div>
@@ -240,7 +245,7 @@ export const DailyBriefingCard: React.FC<DailyBriefingCardProps> = ({
 
       {/* Expanded Body */}
       {isExpanded && (
-        <div className="pt-2 border-t border-white/10 min-w-0">
+        <div id="daily-briefing-body" className="pt-2 border-t border-white/10 min-w-0">
           {!isAuthenticated ? (
             <div className="flex items-center gap-2 text-xs text-slate-400 py-1.5">
               <Lock className="w-4 h-4 text-cyan-400 shrink-0" />
@@ -356,18 +361,33 @@ export const DailyBriefingCard: React.FC<DailyBriefingCardProps> = ({
                       Latest: &ldquo;{sanitizeUserFacingModelText(briefing.memoryHighlights.latestSessionPrompt)}&rdquo;
                     </div>
                   )}
-                  {briefing?.memoryHighlights?.topTopics && briefing.memoryHighlights.topTopics.length > 0 && (
-                    <div className="flex flex-wrap gap-1 pt-0.5">
-                      {briefing.memoryHighlights.topTopics.slice(0, 5).map((topic) => (
-                        <span
-                          key={topic}
-                          className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-mono text-violet-200"
-                        >
-                          #{topic}
-                        </span>
-                      ))}
-                    </div>
-                  )}
+                  {briefing?.memoryHighlights?.topTopics && briefing.memoryHighlights.topTopics.length > 0 && (() => {
+                    const topics = briefing.memoryHighlights.topTopics;
+                    const visibleTopics = showAllTopics ? topics : topics.slice(0, 3);
+                    const hiddenCount = Math.max(0, topics.length - 3);
+                    return (
+                      <div className="flex flex-wrap items-center gap-1 pt-0.5">
+                        {visibleTopics.map((topic) => (
+                          <span
+                            key={topic}
+                            className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-mono text-violet-200 revion-wrap-anywhere"
+                          >
+                            #{topic}
+                          </span>
+                        ))}
+                        {hiddenCount > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => setShowAllTopics((prev) => !prev)}
+                            aria-expanded={showAllTopics}
+                            className="px-1.5 py-0.5 rounded bg-white/10 hover:bg-violet-500/20 border border-white/15 hover:border-violet-400/40 text-[10px] font-mono text-slate-200 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                          >
+                            {showAllTopics ? 'Show less' : `+${hiddenCount}`}
+                          </button>
+                        )}
+                      </div>
+                    );
+                  })()}
                   {onOpenMemory && (
                     <button
                       type="button"

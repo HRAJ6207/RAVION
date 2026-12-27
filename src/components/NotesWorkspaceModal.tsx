@@ -65,6 +65,7 @@ export const NotesWorkspaceModal: React.FC<NotesWorkspaceModalProps> = ({
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('active');
   const [activeTagFilter, setActiveTagFilter] = useState<string | null>(null);
+  const [showAllTags, setShowAllTags] = useState<boolean>(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(
     null
@@ -239,7 +240,7 @@ export const NotesWorkspaceModal: React.FC<NotesWorkspaceModalProps> = ({
     >
       <div className="fixed inset-0 -z-10" onClick={onClose} />
 
-      <div className="revion-glass-card w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden border border-cyan-400/35 shadow-[0_24px_64px_rgba(0,0,0,0.85)]">
+      <div className="bg-[#030712]/95 revion-glass-card w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden border border-cyan-400/35 shadow-[0_24px_64px_rgba(0,0,0,0.85)]">
         {/* Header */}
         <div className="px-4 sm:px-6 py-3.5 border-b border-white/10 flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -408,13 +409,18 @@ export const NotesWorkspaceModal: React.FC<NotesWorkspaceModalProps> = ({
                 />
               </div>
 
-              <div className="flex items-center gap-1 p-1 rounded-xl bg-black/45 border border-white/10 shrink-0">
+              <div
+                role="group"
+                aria-label="Filter notes by status"
+                className="flex items-center gap-1 p-1 rounded-xl bg-black/45 border border-white/10 shrink-0"
+              >
                 {(['active', 'all', 'archived'] as const).map((tab) => (
                   <button
                     key={tab}
                     type="button"
+                    aria-pressed={statusFilter === tab}
                     onClick={() => setStatusFilter(tab)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-medium capitalize transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`px-2.5 py-1.5 min-h-[32px] rounded-lg text-[11px] font-medium capitalize transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                       statusFilter === tab
                         ? 'bg-cyan-500/20 text-cyan-100 border border-cyan-400/40'
                         : 'text-slate-400 hover:text-white border border-transparent'
@@ -427,35 +433,55 @@ export const NotesWorkspaceModal: React.FC<NotesWorkspaceModalProps> = ({
             </div>
 
             {/* Interactive Tag Filter Controls */}
-            {allTags.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setActiveTagFilter(null)}
-                  className={`px-2 py-1 rounded-md text-[11px] transition-colors cursor-pointer ${
-                    activeTagFilter === null
-                      ? 'bg-white/15 text-white font-medium'
-                      : 'bg-white/5 text-slate-400 hover:text-white'
-                  }`}
+            {allTags.length > 0 && (() => {
+              const visibleTags = showAllTags ? allTags : allTags.slice(0, 6);
+              const hiddenTagsCount = Math.max(0, allTags.length - 6);
+              return (
+                <div
+                  role="group"
+                  aria-label="Filter notes by tag"
+                  className="flex flex-wrap items-center gap-1.5 shrink-0"
                 >
-                  All tags
-                </button>
-                {allTags.map((tag) => (
                   <button
-                    key={tag}
                     type="button"
-                    onClick={() => setActiveTagFilter((prev) => (prev === tag ? null : tag))}
-                    className={`px-2 py-1 rounded-md text-[11px] transition-colors cursor-pointer ${
-                      activeTagFilter === tag
-                        ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-400/40 font-medium'
+                    aria-pressed={activeTagFilter === null}
+                    onClick={() => setActiveTagFilter(null)}
+                    className={`px-2.5 py-1 rounded-md text-[11px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+                      activeTagFilter === null
+                        ? 'bg-white/15 text-white font-medium border border-white/25'
                         : 'bg-white/5 text-slate-400 hover:text-white border border-transparent'
                     }`}
                   >
-                    #{tag}
+                    All tags
                   </button>
-                ))}
-              </div>
-            )}
+                  {visibleTags.map((tag) => (
+                    <button
+                      key={tag}
+                      type="button"
+                      aria-pressed={activeTagFilter === tag}
+                      onClick={() => setActiveTagFilter((prev) => (prev === tag ? null : tag))}
+                      className={`px-2.5 py-1 rounded-md text-[11px] transition-colors cursor-pointer revion-wrap-anywhere focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+                        activeTagFilter === tag
+                          ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-400/40 font-medium'
+                          : 'bg-white/5 text-slate-400 hover:text-white border border-transparent'
+                      }`}
+                    >
+                      #{tag}
+                    </button>
+                  ))}
+                  {hiddenTagsCount > 0 && (
+                    <button
+                      type="button"
+                      aria-expanded={showAllTags}
+                      onClick={() => setShowAllTags((prev) => !prev)}
+                      className="px-2 py-1 rounded-md text-[11px] font-mono bg-white/10 hover:bg-cyan-500/20 border border-white/15 text-slate-200 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                    >
+                      {showAllTags ? 'Show less' : `+${hiddenTagsCount}`}
+                    </button>
+                  )}
+                </div>
+              );
+            })()}
 
             {/* Notes List */}
             <div className="flex-1 min-h-0 overflow-y-auto space-y-2.5 pr-0.5">
@@ -489,11 +515,18 @@ export const NotesWorkspaceModal: React.FC<NotesWorkspaceModalProps> = ({
                     >
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div className="min-w-0 flex-1">
-                          <h4 className="text-sm font-semibold text-white break-words">
+                          <h4 className="text-sm font-semibold text-white revion-wrap-anywhere leading-snug">
                             {note.title}
                           </h4>
-                          <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400 mt-0.5">
-                            <span>{isArchived ? 'Archived' : 'Active'}</span>
+                          <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400 mt-1">
+                            <span className="inline-flex items-center gap-1">
+                              {isArchived ? (
+                                <Archive className="w-3 h-3 text-slate-400 shrink-0" aria-hidden="true" />
+                              ) : (
+                                <Check className="w-3 h-3 text-cyan-400 shrink-0" aria-hidden="true" />
+                              )}
+                              {isArchived ? 'Archived' : 'Active'}
+                            </span>
                             {updatedMs > 0 && (
                               <>
                                 <span aria-hidden="true">·</span>
@@ -505,7 +538,7 @@ export const NotesWorkspaceModal: React.FC<NotesWorkspaceModalProps> = ({
                             {note.tags && note.tags.length > 0 && (
                               <>
                                 <span aria-hidden="true">·</span>
-                                <span className="text-cyan-300/90">
+                                <span className="text-cyan-300/90 revion-wrap-anywhere">
                                   {note.tags.map((t) => `#${t}`).join(' ')}
                                 </span>
                               </>
@@ -579,7 +612,7 @@ export const NotesWorkspaceModal: React.FC<NotesWorkspaceModalProps> = ({
                         </div>
                       </div>
 
-                      <p className="text-xs text-slate-200 whitespace-pre-wrap break-words leading-relaxed">
+                      <p className="text-xs text-slate-200 whitespace-pre-wrap revion-wrap-anywhere leading-relaxed">
                         {note.content}
                       </p>
                     </article>

@@ -2,17 +2,17 @@
 
 @layer base {
   :root {
-    --revion-canvas: #03050a;
-    --revion-surface: rgba(10, 15, 28, 0.72);
-    --revion-surface-strong: rgba(8, 12, 24, 0.88);
+    --revion-canvas: #030712;
+    --revion-surface: rgba(7, 13, 28, 0.78);
+    --revion-surface-strong: rgba(5, 10, 22, 0.92);
     --revion-cyan: #00e5ff;
     --revion-violet: #8b5cf6;
     --revion-blue: #3b82f6;
     --revion-glass-bg: linear-gradient(
       152deg,
-      rgba(16, 25, 48, 0.66) 0%,
-      rgba(10, 16, 32, 0.56) 52%,
-      rgba(6, 10, 22, 0.72) 100%
+      rgba(13, 21, 42, 0.74) 0%,
+      rgba(7, 13, 28, 0.66) 54%,
+      rgba(3, 7, 18, 0.82) 100%
     );
     --revion-glass-border: rgba(0, 229, 255, 0.22);
     --revion-glass-border-hover: rgba(0, 229, 255, 0.46);
@@ -35,7 +35,7 @@
       0 0 20px rgba(139, 92, 246, 0.12),
       inset 0 1px 0 rgba(255, 255, 255, 0.16),
       inset 0 0 28px rgba(0, 229, 255, 0.05);
-    --revion-pill-bg: rgba(12, 18, 35, 0.68);
+    --revion-pill-bg: rgba(10, 16, 32, 0.76);
     --revion-pill-border: rgba(56, 189, 248, 0.28);
     --revion-tile-border: rgba(56, 189, 248, 0.26);
     --revion-tile-border-hover: rgba(0, 229, 255, 0.72);
@@ -45,12 +45,29 @@
   html,
   body,
   #root {
-    background-color: #03050a;
+    background-color: #030712;
     color: #f1f5f9;
     font-family: "Plus Jakarta Sans", "Outfit", "Space Grotesk", system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    overflow-wrap: break-word;
+  }
+
+  :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid rgba(34, 211, 238, 0.85);
+    outline-offset: 2px;
   }
 }
 
@@ -62,17 +79,22 @@
   font-variant-numeric: tabular-nums;
 }
 
+.revion-wrap-anywhere {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 /* ============================================================================
    REVION Flagship Obsidian & Cyan-Violet Neon Glass Design System
    ============================================================================ */
 
 /* Deep obsidian canvas with calibrated atmospheric lighting for frosted glass refraction */
 .revion-obsidian-bg {
-  background-color: #03050a;
+  background-color: #030712;
   background-image:
-    radial-gradient(circle at 38% 36%, rgba(0, 229, 255, 0.15) 0%, rgba(139, 92, 246, 0.08) 30%, transparent 58%),
-    radial-gradient(circle at 82% 88%, rgba(139, 92, 246, 0.14) 0%, transparent 48%),
-    radial-gradient(circle at 12% 18%, rgba(0, 229, 255, 0.09) 0%, transparent 42%);
+    radial-gradient(circle at 38% 36%, rgba(0, 229, 255, 0.14) 0%, rgba(139, 92, 246, 0.07) 30%, transparent 58%),
+    radial-gradient(circle at 82% 88%, rgba(139, 92, 246, 0.13) 0%, transparent 48%),
+    radial-gradient(circle at 12% 18%, rgba(0, 229, 255, 0.08) 0%, transparent 42%);
 }
 
 /* Frosted obsidian glass panel with overflow-safe 1px luminous gradient border glow */
@@ -425,13 +447,20 @@ html[data-ravion-density="compact"] .revion-glass-card {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
   .animate-vionFloat,
   .animate-revion-spin-slow,
   .animate-revion-spin-reverse,
   .animate-revion-pulse-glow,
+  .animate-fadeIn,
+  .animate-fadeInUp,
   .animate-pulse,
   .animate-ping,
-  .animate-bounce {
+  .animate-bounce,
+  .animate-spin {
     animation: none !important;
   }
 
@@ -440,5 +469,11 @@ html[data-ravion-density="compact"] .revion-glass-card {
   .revion-header-pill,
   .revion-tool-tile {
     transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
   }
 }

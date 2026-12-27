@@ -78,11 +78,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </div>
 
       {/* Top Navigation Bar — 3 clean zones */}
-      <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#060913]/80 backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#030712]/88 backdrop-blur-xl">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4 min-w-0">
           <a
             href="#top"
-            className="flex items-center gap-2 shrink-0 focus:outline-none focus:ring-2 focus:ring-cyan-400 rounded-lg"
+            className="flex items-center gap-2 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg"
             aria-label="RAVION Home"
           >
             <RavionLogo size="sm" showWordmark={true} showTagline={false} />
@@ -94,37 +94,37 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           >
             <a
               href="#features"
-              className="hover:text-cyan-300 transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-cyan-300 transition-colors whitespace-nowrap shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               Capabilities
             </a>
             <a
               href="#pricing"
-              className="hover:text-cyan-300 transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-cyan-300 transition-colors whitespace-nowrap shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               Pricing
             </a>
             <button
               type="button"
               onClick={() => onOpenLegal('privacy')}
-              className="hover:text-cyan-300 transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-cyan-300 transition-colors whitespace-nowrap shrink-0 rounded cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               Privacy
             </button>
           </nav>
 
-          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={onSignIn}
-              className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-200 hover:text-white border border-white/10 hover:border-cyan-400/40 bg-white/[0.03] hover:bg-white/[0.07] transition-all whitespace-nowrap shrink-0 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+              className="px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-200 hover:text-white border border-white/10 hover:border-cyan-400/40 bg-white/[0.03] hover:bg-white/[0.07] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               Sign In
             </button>
             <button
               type="button"
               onClick={onLaunchFree}
-              className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 hover:from-cyan-300 hover:to-violet-300 shadow-[0_0_24px_rgba(34,211,238,0.28)] transition-all whitespace-nowrap shrink-0 focus:outline-none focus:ring-2 focus:ring-cyan-300"
+              className="px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 hover:from-cyan-300 hover:to-violet-300 shadow-[0_0_24px_rgba(34,211,238,0.28)] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
             >
               Launch RAVION Free
             </button>
@@ -221,12 +221,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   <div
                     role="group"
                     aria-label="Preview companion persona"
-                    className="inline-flex rounded-xl bg-black/50 border border-white/10 p-1"
+                    className="inline-flex rounded-xl bg-black/50 border border-white/10 p-1 shrink-0"
                   >
                     <button
                       type="button"
+                      aria-pressed={previewPersona === 'male'}
                       onClick={() => setPreviewPersona('male')}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                         previewPersona === 'male'
                           ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-400/40'
                           : 'text-slate-400 hover:text-white border border-transparent'
@@ -236,8 +237,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     </button>
                     <button
                       type="button"
+                      aria-pressed={previewPersona === 'female'}
                       onClick={() => setPreviewPersona('female')}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
                         previewPersona === 'female'
                           ? 'bg-violet-500/20 text-violet-200 border border-violet-400/40'
                           : 'text-slate-400 hover:text-white border border-transparent'
@@ -331,42 +333,48 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         {/* Pricing Comparison Section */}
         <section
           id="pricing"
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 border-t border-white/[0.08]"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 border-t border-white/[0.08] bg-[#030712]"
         >
-          <div className="max-w-2xl mb-12">
+          <div className="max-w-3xl mb-12">
             <p className="text-xs font-mono uppercase tracking-[0.25em] text-violet-300">
               Transparent Pricing
             </p>
             <h2 className="mt-2.5 text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight text-balance">
-              Start free locally. Upgrade when you want frontier cloud power.
+              One workspace. Not five subscriptions.
             </h2>
+            <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+              Stop bouncing between separate apps for chat, voice, media, notes, and automation.
+              RAVION brings RIVO &amp; RIVA together in one private, white-labeled hub—built to
+              create, remember, and act only when you approve.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl">
             {/* RAVION Free */}
-            <div className="revion-glass-card rounded-3xl border border-white/12 p-7 sm:p-8 flex flex-col justify-between">
+            <div className="revion-glass-card rounded-3xl border border-white/12 bg-[#070d1c]/80 p-6 sm:p-8 flex flex-col justify-between min-w-0">
               <div>
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center justify-between gap-3 flex-wrap">
                   <h3 className="text-xl font-bold text-white">RAVION Free</h3>
                   <span className="text-xs font-mono uppercase tracking-wider text-cyan-300">
-                    Local-First
+                    RAVION Local Ready
                   </span>
                 </div>
                 <p className="mt-2 text-sm text-slate-400">
-                  Full local sovereignty on your own workstation with zero subscription required.
+                  Everything you need for private chat, voice, notes, and starter media creation.
                 </p>
 
-                <div className="mt-6 flex items-baseline gap-2 tabular-nums">
+                <div className="mt-6 flex items-baseline gap-2 flex-wrap tabular-nums">
                   <span className="text-4xl font-bold text-white">₹0</span>
-                  <span className="text-slate-400 text-sm">/ $0 forever</span>
+                  <span className="text-slate-400 text-sm">/ month</span>
                 </div>
 
-                <ul className="mt-7 space-y-3.5 text-sm text-slate-200">
+                <ul className="mt-7 space-y-3 text-sm text-slate-200">
                   {[
-                    'RAVION Local runtime with zero silent cloud fallback',
-                    'Owned SQLite FTS5 memory & one-click database backups',
-                    'RIVO & RIVA interactive voice companions',
-                    'Governed workspace tools & real hardware telemetry',
+                    'RIVO & RIVA chat (pin, rename, deep search)',
+                    'Wake-word Smart Listening ("Hey RIVO" / "Hey RIVA")',
+                    'Starter multimodal limits (up to 2 video generations, 2 image animations, 2 music generations)',
+                    'Workspace Notes, Media Vault & Daily Briefing hub',
+                    'Full privacy controls (JSON export, clear history, permanent delete)',
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
                       <Check className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
@@ -381,45 +389,46 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 onClick={onLaunchFree}
                 className="mt-8 w-full py-3.5 px-5 rounded-xl font-semibold text-sm text-white border border-white/15 hover:border-cyan-400/50 bg-white/[0.05] hover:bg-white/[0.1] transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400"
               >
-                Launch RAVION Free
+                Start Free
               </button>
             </div>
 
             {/* RAVION Pro */}
-            <div className="revion-glass-card rounded-3xl border border-cyan-400/40 p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden shadow-[0_0_50px_rgba(34,211,238,0.12)]">
+            <div className="revion-glass-card rounded-3xl border border-cyan-400/40 bg-[#070d1c]/90 p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden shadow-[0_0_50px_rgba(34,211,238,0.12)] min-w-0">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-gradient-to-br from-cyan-500/10 via-transparent to-violet-600/14"
               />
               <div className="relative z-10">
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center justify-between gap-3 flex-wrap">
                   <h3 className="text-xl font-bold text-white inline-flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-cyan-300" />
                     RAVION Pro
                   </h3>
                   <span className="text-xs font-mono uppercase tracking-wider text-violet-300">
-                    Frontier Tier
+                    RAVION Cloud Tier
                   </span>
                 </div>
                 <p className="mt-2 text-sm text-slate-300">
-                  For power builders combining local privacy with frontier cloud reasoning and full
-                  multimodal creation.
+                  Built for builders who want higher studio limits, governed automation, and full
+                  Desktop Companion control.
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-baseline gap-2.5 tabular-nums">
                   <span className="text-4xl font-bold text-white">₹499</span>
-                  <span className="text-slate-300 text-sm">/mo</span>
+                  <span className="text-slate-300 text-sm">/ month</span>
                   <span className="text-slate-500 text-sm">or</span>
-                  <span className="text-2xl font-bold text-cyan-300">$9</span>
-                  <span className="text-slate-300 text-sm">/mo</span>
+                  <span className="text-2xl font-bold text-cyan-300">US $9</span>
+                  <span className="text-slate-300 text-sm">/ month</span>
                 </div>
 
-                <ul className="mt-7 space-y-3.5 text-sm text-slate-100">
+                <ul className="mt-7 space-y-3 text-sm text-slate-100">
                   {[
-                    'Everything in RAVION Free',
-                    'RAVION Cloud Flagship Reasoning & Live Web Search',
-                    'Unlimited human-approved multi-step Agent Runs',
-                    'Full Multimodal Studio (Image, Video, Music & Animation)',
+                    'Everything in Free plus higher generation limits in Media Vault',
+                    'Multi-step workflow chaining & scheduled reminders/automations',
+                    'Full Desktop Companion pairing (localhost auth, audit logging, Double-Esc kill switch)',
+                    'Priority processing',
+                    'Clear monthly billing (cancel anytime)',
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
                       <Check className="w-4 h-4 text-violet-300 shrink-0 mt-0.5" />
@@ -435,7 +444,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   onClick={onOpenProModal}
                   className="flex-1 py-3.5 px-5 rounded-xl font-semibold text-sm text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 hover:from-cyan-300 hover:to-violet-300 shadow-[0_0_24px_rgba(34,211,238,0.28)] transition-all focus:outline-none focus:ring-2 focus:ring-cyan-300"
                 >
-                  Join Pro Waitlist
+                  Upgrade to Pro
                 </button>
                 <button
                   type="button"
@@ -444,6 +453,29 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 >
                   Activate Key
                 </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Why RAVION Footer Strip */}
+          <div className="mt-8 max-w-5xl rounded-2xl bg-[#070d1c] border border-white/10 p-5 sm:p-6">
+            <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-cyan-300 mb-3">
+              Why RAVION
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div className="min-w-0">
+                <p className="font-semibold text-white">Consolidation</p>
+                <p className="text-slate-400 leading-relaxed mt-1">
+                  One dark-mode PWA replacing five separate apps for chat, voice, media, notes, and
+                  automation.
+                </p>
+              </div>
+              <div className="min-w-0">
+                <p className="font-semibold text-white">Control</p>
+                <p className="text-slate-400 leading-relaxed mt-1">
+                  HITL approvals before actions run, network-only sensitive routes, and per-user
+                  export/delete.
+                </p>
               </div>
             </div>
           </div>

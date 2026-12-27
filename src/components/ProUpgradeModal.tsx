@@ -248,24 +248,24 @@ export const ProUpgradeModal: React.FC<ProUpgradeModalProps> = ({
         aria-modal="true"
         aria-labelledby="revion-pro-modal-title"
         tabIndex={-1}
-        className="w-full max-w-[95vw] sm:max-w-2xl revion-glass-card rounded-2xl border border-cyan-400/35 shadow-[0_24px_80px_rgba(0,0,0,0.78)] overflow-hidden my-auto max-h-[92vh] flex flex-col focus:outline-none"
+        className="w-full max-w-[95vw] sm:max-w-3xl bg-[#030712] revion-glass-card rounded-2xl border border-cyan-400/35 shadow-[0_24px_80px_rgba(0,0,0,0.85)] overflow-hidden my-auto max-h-[92vh] flex flex-col focus:outline-none"
       >
         {/* Top Accent Bar */}
         <div className="h-1 w-full bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-500 shrink-0" />
 
         {/* Header */}
-        <div className="px-5 sm:px-6 py-4 border-b border-white/10 bg-black/45 flex items-center justify-between gap-3 shrink-0">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-violet-500/25 border border-cyan-400/40 flex items-center justify-center shrink-0">
+        <div className="px-4 sm:px-6 py-4 border-b border-white/10 bg-[#030712]/90 flex items-start justify-between gap-3 shrink-0">
+          <div className="flex items-start gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-violet-500/25 border border-cyan-400/40 flex items-center justify-center shrink-0 mt-0.5">
               <Crown className="w-5 h-5 text-cyan-300" />
             </div>
-            <div className="min-w-0">
+            <div className="min-w-0 space-y-1">
               <div className="flex items-center gap-2 flex-wrap">
                 <h2
                   id="revion-pro-modal-title"
-                  className="text-base sm:text-lg font-bold text-white tracking-tight"
+                  className="text-base sm:text-xl font-bold text-white tracking-tight text-balance"
                 >
-                  Upgrade to RAVION Pro
+                  One workspace. Not five subscriptions.
                 </h2>
                 {planTier === 'PRO' ? (
                   <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/20 border border-emerald-400/40 text-emerald-300">
@@ -277,8 +277,10 @@ export const ProUpgradeModal: React.FC<ProUpgradeModalProps> = ({
                   </span>
                 )}
               </div>
-              <p className="text-xs text-slate-400 truncate">
-                ₹499/mo or $9/mo · Cloud Frontier Models, Unlimited Agents &amp; Multimodal Studio
+              <p className="text-xs text-slate-300 leading-relaxed">
+                Stop bouncing between separate apps for chat, voice, media, notes, and automation.
+                RAVION brings RIVO &amp; RIVA together in one private, white-labeled hub—built to
+                create, remember, and act only when you approve.
               </p>
             </div>
           </div>
@@ -316,59 +318,126 @@ export const ProUpgradeModal: React.FC<ProUpgradeModalProps> = ({
 
           {/* Tier Comparison */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div className="rounded-xl bg-black/40 border border-white/10 p-4">
-              <div className="flex items-center justify-between">
-                <p className="text-sm font-semibold text-white">RAVION Free</p>
-                <span className="text-xs font-mono text-slate-400 tabular-nums">₹0 / $0</span>
+            <div className="rounded-xl bg-[#070d1c] border border-white/10 p-4 flex flex-col justify-between gap-4 min-w-0">
+              <div>
+                <div className="flex items-baseline justify-between gap-2 flex-wrap">
+                  <p className="text-sm font-semibold text-white">RAVION Free</p>
+                  <span className="text-xs font-mono text-cyan-300 tabular-nums">
+                    ₹0 / month
+                  </span>
+                </div>
+                <p className="mt-1 text-[11px] text-slate-400">
+                  Private daily workspace powered by RAVION Free Engine &amp; RAVION Local Engine.
+                </p>
+                <ul className="mt-3 space-y-2 text-xs text-slate-200">
+                  <li className="flex items-start gap-2">
+                    <Check className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
+                    <span>
+                      RIVO &amp; RIVA chat (pin, rename, deep search &amp; SQLite FTS5 Search)
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
+                    <span>Wake-word Smart Listening (&ldquo;Hey RIVO&rdquo; / &ldquo;Hey RIVA&rdquo;)</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <AlertCircle className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                    <span className="text-amber-200/90">
+                      Starter multimodal limits: up to 2 video generations, 2 image animations, and
+                      2 music generations (reset daily at 00:00 UTC)
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
+                    <span>Workspace Notes, Media Vault &amp; Daily Briefing hub</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
+                    <span>
+                      Full privacy controls (JSON export, clear history, permanent delete)
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
+                    <span>
+                      RAVION High-Speed Visual Engine &amp; Web Search Grounding included
+                    </span>
+                  </li>
+                </ul>
               </div>
-              <ul className="mt-3 space-y-2 text-xs text-slate-300">
-                <li className="flex items-start gap-2">
-                  <Check className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
-                  <span>RAVION Free Engine: Core Chat, RIVO/RIVA Voice &amp; Audio Dictation / Transcription</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Check className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
-                  <span>RAVION High-Speed Visual Engine fallback, Workspace Notes &amp; SQLite FTS5 Search</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Check className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
-                  <span>RAVION Local Engine (private host), Web Search Grounding &amp; Saved Automations</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <AlertCircle className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
-                  <span className="text-amber-200/90">Capped free-tier quotas (2/day Video, Animation &amp; Music in RAVION Studio; reset daily at 00:00 UTC)</span>
-                </li>
-              </ul>
+              <button
+                type="button"
+                onClick={onClose}
+                className="w-full py-2.5 px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white text-xs font-semibold transition-colors"
+              >
+                Start Free
+              </button>
             </div>
 
-            <div className="rounded-xl bg-gradient-to-br from-cyan-950/35 via-black/45 to-violet-950/35 border border-cyan-400/40 p-4">
-              <div className="flex items-center justify-between gap-2">
-                <p className="text-sm font-semibold text-white inline-flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-cyan-300" />
-                  RAVION Pro
+            <div className="rounded-xl bg-gradient-to-br from-cyan-950/35 via-[#070d1c] to-violet-950/35 border border-cyan-400/45 p-4 flex flex-col justify-between gap-4 min-w-0">
+              <div>
+                <div className="flex items-baseline justify-between gap-2 flex-wrap">
+                  <p className="text-sm font-semibold text-white inline-flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-cyan-300" />
+                    RAVION Pro
+                  </p>
+                  <span className="text-xs font-mono font-semibold text-cyan-300 tabular-nums">
+                    ₹499 / month · US $9 / month
+                  </span>
+                </div>
+                <p className="mt-1 text-[11px] text-slate-300">
+                  Everything in Free on RAVION Flagship Cloud Models—cancel anytime.
                 </p>
-                <span className="text-xs font-mono font-semibold text-cyan-300 tabular-nums">
-                  ₹499/mo · $9/mo
-                </span>
+                <ul className="mt-3 space-y-2 text-xs text-slate-100">
+                  <li className="flex items-start gap-2">
+                    <Check className="w-3.5 h-3.5 text-violet-300 shrink-0 mt-0.5" />
+                    <span>Everything in Free plus higher generation limits in Media Vault</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="w-3.5 h-3.5 text-violet-300 shrink-0 mt-0.5" />
+                    <span>Multi-step workflow chaining &amp; scheduled reminders/automations</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="w-3.5 h-3.5 text-violet-300 shrink-0 mt-0.5" />
+                    <span>
+                      Full Ravion Desktop Companion pairing (localhost auth, audit logging,
+                      Double-Esc kill switch)
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="w-3.5 h-3.5 text-violet-300 shrink-0 mt-0.5" />
+                    <span>Priority processing across chat, voice, and studio workflows</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="w-3.5 h-3.5 text-violet-300 shrink-0 mt-0.5" />
+                    <span>Clear monthly billing (cancel anytime)</span>
+                  </li>
+                </ul>
               </div>
-              <ul className="mt-3 space-y-2 text-xs text-slate-100">
-                <li className="flex items-start gap-2">
-                  <Check className="w-3.5 h-3.5 text-violet-300 shrink-0 mt-0.5" />
-                  <span>Higher multimodal &amp; studio quotas (Cloud Motion, Animate &amp; Audio)</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Check className="w-3.5 h-3.5 text-violet-300 shrink-0 mt-0.5" />
-                  <span>Priority routing across RAVION Flagship Cloud Models &amp; Web Search Grounding</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Check className="w-3.5 h-3.5 text-violet-300 shrink-0 mt-0.5" />
-                  <span>Extended Governed Agent Studio runs &amp; automation capacity</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Check className="w-3.5 h-3.5 text-violet-300 shrink-0 mt-0.5" />
-                  <span>Future Ravion Desktop Companion / governed device-control unlocks</span>
-                </li>
-              </ul>
+              <button
+                type="button"
+                disabled={!isOnline || isStartingCheckout !== null || planTier === 'PRO'}
+                title={!isOnline ? getOfflineActionGuardMessage('checkout') : undefined}
+                onClick={() => {
+                  if (razorpayConfigured) {
+                    handleStartCheckout('INR');
+                  } else if (stripeConfigured) {
+                    handleStartCheckout('USD');
+                  } else {
+                    setActiveTab('waitlist');
+                    document
+                      .getElementById('pro-waitlist-email')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                  }
+                }}
+                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 hover:from-cyan-300 hover:to-violet-300 disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 text-xs font-semibold transition-all"
+              >
+                {planTier === 'PRO'
+                  ? 'Pro Active'
+                  : !isOnline
+                  ? 'Offline · Checkout Paused'
+                  : 'Upgrade to Pro'}
+              </button>
             </div>
           </div>
 
@@ -473,29 +542,37 @@ export const ProUpgradeModal: React.FC<ProUpgradeModalProps> = ({
           </div>
 
           {/* Mode Tabs: Waitlist vs License Key */}
-          <div className="flex p-1 rounded-xl bg-black/50 border border-white/10">
+          <div
+            role="tablist"
+            aria-label="Pro upgrade options"
+            className="flex p-1 rounded-xl bg-black/50 border border-white/10 gap-1"
+          >
             <button
               type="button"
+              role="tab"
+              aria-selected={activeTab === 'waitlist'}
               onClick={() => setActiveTab('waitlist')}
-              className={`flex-1 py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all ${
+              className={`flex-1 py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                 activeTab === 'waitlist'
                   ? 'bg-gradient-to-r from-cyan-500/25 to-violet-500/25 text-white border border-cyan-400/40'
                   : 'text-slate-400 hover:text-slate-200 border border-transparent'
               }`}
             >
-              <Mail className="w-3.5 h-3.5 text-cyan-300" />
+              <Mail className="w-3.5 h-3.5 text-cyan-300 shrink-0" aria-hidden="true" />
               <span>Join Pro Waitlist</span>
             </button>
             <button
               type="button"
+              role="tab"
+              aria-selected={activeTab === 'license'}
               onClick={() => setActiveTab('license')}
-              className={`flex-1 py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all ${
+              className={`flex-1 py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
                 activeTab === 'license'
                   ? 'bg-gradient-to-r from-cyan-500/25 to-violet-500/25 text-white border border-violet-400/40'
                   : 'text-slate-400 hover:text-slate-200 border border-transparent'
               }`}
             >
-              <KeyRound className="w-3.5 h-3.5 text-violet-300" />
+              <KeyRound className="w-3.5 h-3.5 text-violet-300 shrink-0" aria-hidden="true" />
               <span>Activate License Key</span>
             </button>
           </div>
@@ -526,11 +603,12 @@ export const ProUpgradeModal: React.FC<ProUpgradeModalProps> = ({
                   <span className="block text-[11px] font-mono text-slate-300 mb-1.5">
                     PREFERRED PLAN
                   </span>
-                  <div className="grid grid-cols-2 gap-1.5">
+                  <div role="group" aria-label="Preferred billing currency" className="grid grid-cols-2 gap-1.5">
                     <button
                       type="button"
+                      aria-pressed={currency === 'INR'}
                       onClick={() => setCurrency('INR')}
-                      className={`py-2.5 rounded-xl text-xs font-semibold border tabular-nums transition-all ${
+                      className={`py-2.5 rounded-xl text-xs font-semibold border tabular-nums transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                         currency === 'INR'
                           ? 'bg-cyan-500/20 border-cyan-400/60 text-cyan-200'
                           : 'bg-black/40 border-white/10 text-slate-400 hover:text-white'
@@ -540,8 +618,9 @@ export const ProUpgradeModal: React.FC<ProUpgradeModalProps> = ({
                     </button>
                     <button
                       type="button"
+                      aria-pressed={currency === 'USD'}
                       onClick={() => setCurrency('USD')}
-                      className={`py-2.5 rounded-xl text-xs font-semibold border tabular-nums transition-all ${
+                      className={`py-2.5 rounded-xl text-xs font-semibold border tabular-nums transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
                         currency === 'USD'
                           ? 'bg-violet-500/20 border-violet-400/60 text-violet-200'
                           : 'bg-black/40 border-white/10 text-slate-400 hover:text-white'
@@ -724,6 +803,29 @@ export const ProUpgradeModal: React.FC<ProUpgradeModalProps> = ({
               )}
             </div>
           )}
+
+          {/* Why RAVION Footer Strip */}
+          <div className="rounded-xl bg-[#070d1c] border border-white/10 p-3.5 sm:p-4">
+            <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-cyan-300 mb-2">
+              Why RAVION
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div className="min-w-0">
+                <p className="font-semibold text-white">Consolidation</p>
+                <p className="text-slate-400 leading-relaxed mt-0.5">
+                  One dark-mode PWA replacing five separate tools for chat, voice, media, notes,
+                  and automation.
+                </p>
+              </div>
+              <div className="min-w-0">
+                <p className="font-semibold text-white">Control</p>
+                <p className="text-slate-400 leading-relaxed mt-0.5">
+                  HITL approvals before actions run, network-only sensitive routes, and per-user
+                  export/delete.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

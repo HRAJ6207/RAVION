@@ -2517,7 +2517,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 <span
                   data-testid="wake-word-pulse-ring"
                   aria-hidden="true"
-                  className={`pointer-events-none absolute -inset-1.5 rounded-full border-2 animate-ping ${
+                  className={`pointer-events-none absolute -inset-1.5 rounded-full border-2 animate-ping motion-reduce:animate-none ${
                     wakeWordState === 'CAPTURED'
                       ? 'border-sky-400/60'
                       : 'border-emerald-400/45'
@@ -2527,6 +2527,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <button
                 type="button"
                 data-testid="smart-listening-mic-button"
+                aria-pressed={liveVoice.isActive}
                 onClick={liveVoice.toggleVoiceSession}
                 disabled={isStreamingInline && liveVoice.isActive && !liveVoice.isGeminiLiveActive}
                 aria-label={
@@ -2536,7 +2537,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     ? `Stop or barge-in with ${companionName}`
                     : `Start real-time Live Voice with ${companionName}`
                 }
-                className={`relative w-14 h-14 rounded-full flex items-center justify-center shrink-0 cursor-pointer transition-transform active:scale-95 disabled:opacity-60 ${
+                className={`relative w-14 h-14 rounded-full flex items-center justify-center shrink-0 cursor-pointer transition-transform active:scale-95 motion-reduce:animate-none motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030712] disabled:opacity-60 ${
                   wakeWordState === 'CAPTURED'
                     ? 'bg-sky-500/25 border-2 border-sky-400 shadow-[0_0_28px_rgba(56,189,248,0.65)]'
                     : smartLiveVoiceState === 'CONNECTING'
@@ -2553,11 +2554,11 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 }`}
               >
                 {liveVoice.isMicMuted ? (
-                  <MicOff className="w-6 h-6 text-amber-300" />
+                  <MicOff className="w-6 h-6 text-amber-300" aria-hidden="true" />
                 ) : smartLiveVoiceState === 'SPEAKING' ? (
-                  <Volume2 className="w-6 h-6 text-emerald-300" />
+                  <Volume2 className="w-6 h-6 text-emerald-300" aria-hidden="true" />
                 ) : (
-                  <Mic className="w-6 h-6 text-cyan-200 drop-shadow-[0_0_8px_rgba(0,229,255,0.85)]" />
+                  <Mic className="w-6 h-6 text-cyan-200 drop-shadow-[0_0_8px_rgba(0,229,255,0.85)]" aria-hidden="true" />
                 )}
               </button>
             </div>
@@ -2565,11 +2566,11 @@ export const Dashboard: React.FC<DashboardProps> = ({
             {/* Center Wake-Word Readout & Inline Live Controls */}
             <div className="flex-1 min-w-0">
               <div
-                className="text-sm sm:text-[15px] font-display font-bold text-white truncate"
+                className="text-sm sm:text-[15px] font-display font-bold text-white revion-wrap-anywhere leading-snug"
                 title={`Companion wake-word "${wakeWord}" or platform alias "Hey RAVION"`}
               >
                 &ldquo;{wakeWord}&rdquo;{' '}
-                <span className="text-[10px] font-mono font-normal text-cyan-300/80">
+                <span className="text-[10px] font-mono font-normal text-cyan-300/80 whitespace-nowrap">
                   · {liveVoice.isGeminiLiveActive ? 'RAVION Voice Live' : 'Hey RAVION'}
                 </span>
               </div>
@@ -2577,13 +2578,15 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 <p
                   data-testid="wake-word-permission-fallback"
                   role="status"
-                  className="text-[10px] mt-0.5 leading-snug text-amber-200 bg-amber-500/10 border border-amber-400/25 rounded-md px-2 py-1"
+                  aria-live="polite"
+                  className="text-[10px] mt-0.5 leading-snug text-amber-200 bg-amber-500/10 border border-amber-400/25 rounded-md px-2 py-1 revion-wrap-anywhere"
                 >
                   {wakeWordPermissionFallback}
                 </p>
               ) : (
                 <p
-                  className={`text-[10px] mt-0.5 leading-snug ${
+                  aria-live="polite"
+                  className={`text-[10px] mt-0.5 leading-snug revion-wrap-anywhere ${
                     liveVoice.error ? 'text-amber-300 font-mono' : 'text-slate-400'
                   }`}
                   title={liveVoice.error ? sanitizeUserFacingModelText(liveVoice.error) : undefined}
