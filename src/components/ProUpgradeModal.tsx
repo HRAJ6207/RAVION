@@ -19,6 +19,7 @@ import { UserProfile } from '../packages/auth/types.ts';
 import { sanitizeUserFacingModelText } from '../shared/ravionBrandSanitizer.ts';
 import { usePWAInstall } from '../hooks/usePWAInstall.ts';
 import { getOfflineActionGuardMessage } from '../packages/pwa/offlinePolicy.ts';
+import { EditorialMoodSwitcher } from './EditorialMoodSwitcher.tsx';
 
 interface ProUpgradeModalProps {
   isOpen: boolean;
@@ -248,7 +249,7 @@ export const ProUpgradeModal: React.FC<ProUpgradeModalProps> = ({
         aria-modal="true"
         aria-labelledby="revion-pro-modal-title"
         tabIndex={-1}
-        className="revion-modal-enter w-full max-w-[95vw] sm:max-w-3xl bg-[#030712] revion-glass-card rounded-2xl border border-cyan-400/35 shadow-[0_24px_80px_rgba(0,0,0,0.85)] overflow-hidden my-auto max-h-[92vh] flex flex-col focus:outline-none"
+        className="revion-sheet-enter w-full max-w-[95vw] sm:max-w-3xl bg-[#030712] revion-glass-card rounded-2xl border border-cyan-400/35 shadow-[0_24px_80px_rgba(0,0,0,0.85)] overflow-hidden my-auto max-h-[92vh] flex flex-col focus:outline-none"
       >
         {/* Top Accent Bar */}
         <div className="h-1 w-full bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-500 shrink-0" />
@@ -297,6 +298,13 @@ export const ProUpgradeModal: React.FC<ProUpgradeModalProps> = ({
 
         {/* Scrollable Body */}
         <div className="p-5 sm:p-6 overflow-y-auto overflow-x-hidden space-y-5">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-slate-400">
+              Plan &amp; Atmosphere
+            </span>
+            <EditorialMoodSwitcher compact userId={user?.id} />
+          </div>
+
           {/* Active License Banner */}
           {planTier === 'PRO' && activeLicensePrefix && (
             <div className="rounded-xl bg-emerald-950/35 border border-emerald-400/35 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -558,7 +566,7 @@ export const ProUpgradeModal: React.FC<ProUpgradeModalProps> = ({
               role="tab"
               aria-selected={activeTab === 'waitlist'}
               onClick={() => setActiveTab('waitlist')}
-              className={`flex-1 py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+              className={`revion-swatch-pill flex-1 py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                 activeTab === 'waitlist'
                   ? 'bg-gradient-to-r from-cyan-500/25 to-violet-500/25 text-white border border-cyan-400/40'
                   : 'text-slate-400 hover:text-slate-200 border border-transparent'
@@ -572,7 +580,7 @@ export const ProUpgradeModal: React.FC<ProUpgradeModalProps> = ({
               role="tab"
               aria-selected={activeTab === 'license'}
               onClick={() => setActiveTab('license')}
-              className={`flex-1 py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
+              className={`revion-swatch-pill flex-1 py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
                 activeTab === 'license'
                   ? 'bg-gradient-to-r from-cyan-500/25 to-violet-500/25 text-white border border-violet-400/40'
                   : 'text-slate-400 hover:text-slate-200 border border-transparent'
@@ -614,7 +622,7 @@ export const ProUpgradeModal: React.FC<ProUpgradeModalProps> = ({
                       type="button"
                       aria-pressed={currency === 'INR'}
                       onClick={() => setCurrency('INR')}
-                      className={`py-2.5 rounded-xl text-xs font-semibold border tabular-nums transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+                      className={`revion-swatch-pill py-2.5 rounded-xl text-xs font-semibold border tabular-nums cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                         currency === 'INR'
                           ? 'bg-cyan-500/20 border-cyan-400/60 text-cyan-200'
                           : 'bg-black/40 border-white/10 text-slate-400 hover:text-white'
@@ -626,7 +634,7 @@ export const ProUpgradeModal: React.FC<ProUpgradeModalProps> = ({
                       type="button"
                       aria-pressed={currency === 'USD'}
                       onClick={() => setCurrency('USD')}
-                      className={`py-2.5 rounded-xl text-xs font-semibold border tabular-nums transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
+                      className={`revion-swatch-pill py-2.5 rounded-xl text-xs font-semibold border tabular-nums cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
                         currency === 'USD'
                           ? 'bg-violet-500/20 border-violet-400/60 text-violet-200'
                           : 'bg-black/40 border-white/10 text-slate-400 hover:text-white'

@@ -1660,14 +1660,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
             className="pointer-events-none absolute inset-0 overflow-hidden"
           >
             <div
-              className={`revion-ambient-backdrop absolute -top-10 left-1/2 -translate-x-1/2 w-[18rem] h-[18rem] sm:w-[22rem] sm:h-[22rem] rounded-full blur-[72px] ${
-                isMale ? 'bg-cyan-500/20' : 'bg-violet-500/22'
-              }`}
+              className={`revion-ambient-backdrop revion-mood-orb-a absolute -top-10 left-1/2 -translate-x-1/2 w-[18rem] h-[18rem] sm:w-[22rem] sm:h-[22rem] rounded-full blur-[72px]`}
             />
             <div
-              className={`revion-ambient-backdrop-alt absolute -bottom-12 right-1/4 w-[14rem] h-[14rem] sm:w-[17rem] sm:h-[17rem] rounded-full blur-[68px] ${
-                isMale ? 'bg-violet-600/16' : 'bg-cyan-500/16'
-              }`}
+              className={`revion-ambient-backdrop-alt revion-mood-orb-b absolute -bottom-12 right-1/4 w-[14rem] h-[14rem] sm:w-[17rem] sm:h-[17rem] rounded-full blur-[68px]`}
             />
           </div>
 

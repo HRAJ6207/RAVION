@@ -15,6 +15,7 @@ import {
   ThemeAccentId,
   UiDensityMode,
 } from '../shared/appearancePreferences.ts';
+import { EditorialMoodSwitcher } from './EditorialMoodSwitcher.tsx';
 
 export interface AppearancePanelProps {
   preferences: AppearancePreferences;
@@ -94,6 +95,25 @@ export const AppearancePanel: React.FC<AppearancePanelProps> = ({
             );
           })}
         </div>
+      </section>
+
+      {/* 1b. Editorial Mood Palette (Optional Layer — #030712 Default) */}
+      <section className="revion-glass-card p-4 sm:p-5 space-y-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-display font-bold text-white flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-violet-300" />
+              <span>Editorial Mood Backdrop</span>
+            </h3>
+            <p className="text-xs text-slate-400 mt-0.5">
+              Optional ambient color atmosphere for hero and showcase surfaces. Defaults to #030712.
+            </p>
+          </div>
+          <span className="text-[10px] font-mono uppercase px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-slate-300">
+            Optional Layer
+          </span>
+        </div>
+        <EditorialMoodSwitcher />
       </section>
 
       {/* 2. Interface Density */}

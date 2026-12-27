@@ -13,6 +13,7 @@ import { RavionLogo } from './RavionLogo.tsx';
 import { VionAvatar } from '../packages/vion/VionAvatar.tsx';
 import { VionPersona } from '../packages/vion/types.ts';
 import { LegalModalType } from './LegalModals.tsx';
+import { EditorialMoodSwitcher } from './EditorialMoodSwitcher.tsx';
 
 interface LandingPageProps {
   onLaunchFree: () => void;
@@ -67,14 +68,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
   return (
     <div className="min-h-screen w-full revion-obsidian-bg text-slate-100 overflow-x-hidden selection:bg-cyan-500/30 selection:text-white">
-      {/* Subtle obsidian cyan-to-violet ambient light field */}
+      {/* Subtle obsidian cyan-to-violet ambient light field (mood-reactive) */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 overflow-hidden"
       >
-        <div className="revion-ambient-backdrop absolute -top-32 left-1/4 w-[38rem] h-[38rem] rounded-full bg-cyan-500/10 blur-[140px]" />
-        <div className="revion-ambient-backdrop-alt absolute top-1/3 -right-24 w-[36rem] h-[36rem] rounded-full bg-violet-600/12 blur-[150px]" />
-        <div className="revion-ambient-backdrop absolute bottom-0 left-0 w-[30rem] h-[30rem] rounded-full bg-sky-500/8 blur-[130px]" />
+        <div className="revion-ambient-backdrop revion-mood-orb-a absolute -top-32 left-1/4 w-[38rem] h-[38rem] rounded-full blur-[140px]" />
+        <div className="revion-ambient-backdrop-alt revion-mood-orb-b absolute top-1/3 -right-24 w-[36rem] h-[36rem] rounded-full blur-[150px]" />
+        <div className="revion-ambient-backdrop revion-mood-orb-a absolute bottom-0 left-0 w-[30rem] h-[30rem] rounded-full opacity-55 blur-[130px]" />
       </div>
 
       {/* Top Navigation Bar — 3 clean zones */}
@@ -233,7 +234,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       type="button"
                       aria-pressed={previewPersona === 'male'}
                       onClick={() => setPreviewPersona('male')}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+                      className={`revion-swatch-pill px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                         previewPersona === 'male'
                           ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-400/40'
                           : 'text-slate-400 hover:text-white border border-transparent'
@@ -245,7 +246,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       type="button"
                       aria-pressed={previewPersona === 'female'}
                       onClick={() => setPreviewPersona('female')}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
+                      className={`revion-swatch-pill px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
                         previewPersona === 'female'
                           ? 'bg-violet-500/20 text-violet-200 border border-violet-400/40'
                           : 'text-slate-400 hover:text-white border border-transparent'
@@ -277,6 +278,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     <p className="text-slate-400">Memory Engine</p>
                     <p className="font-semibold text-cyan-300 mt-0.5">SQLite FTS5 Local</p>
                   </div>
+                </div>
+
+                <div className="relative z-10 mt-3 pt-3 border-t border-white/10 flex items-center justify-between gap-2 flex-wrap">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-slate-400">
+                    Backdrop
+                  </span>
+                  <EditorialMoodSwitcher compact />
                 </div>
               </div>
             </div>
