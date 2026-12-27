@@ -949,6 +949,187 @@ html[data-ravion-mood="violet-swirl"] .revion-obsidian-bg {
   }
 }
 
+/* ============================================================================
+   21st.dev Sourced Patterns: Ambient Grid Beam & Glowing Telemetry Card
+   (Mood-reactive across #030712 obsidian-default + 3 editorial palettes;
+    GPU-composited transform/opacity only)
+   ============================================================================ */
+
+.revion-grid-beam-track {
+  stroke: rgba(255, 255, 255, 0.08);
+}
+
+.revion-grid-beam-pulse,
+.revion-grid-beam-pulse-delayed {
+  transform-box: view-box;
+  transform: translate3d(-140px, 0, 0);
+  opacity: 0.25;
+  will-change: transform, opacity;
+}
+
+@keyframes revionGridBeamSweep {
+  0% {
+    transform: translate3d(-140px, 0, 0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(290px, 0, 0);
+    opacity: 0;
+  }
+}
+
+.revion-glow-card {
+  background: linear-gradient(
+    140deg,
+    color-mix(in srgb, var(--revion-beam-a, #00e5ff) 46%, rgba(255, 255, 255, 0.16)) 0%,
+    rgba(255, 255, 255, 0.08) 42%,
+    rgba(3, 7, 18, 0.9) 100%
+  );
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+
+.revion-glow-card-surface {
+  background: radial-gradient(
+    circle 140px at 8% 0%,
+    color-mix(in srgb, var(--revion-beam-a, #00e5ff) 14%, #060c18),
+    var(--revion-mood-canvas, #030712) 86%
+  );
+}
+
+.revion-glow-card-ray {
+  position: absolute;
+  top: -18px;
+  left: -10px;
+  width: 112px;
+  height: 36px;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: var(--revion-beam-a, #00e5ff);
+  opacity: 0.18;
+  filter: blur(14px);
+  transform: rotate(34deg);
+  transition: opacity 0.26s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.revion-glow-card:hover .revion-glow-card-ray {
+  opacity: 0.32;
+  transform: rotate(34deg) scale(1.12);
+}
+
+.revion-glow-card-accent-text {
+  color: var(--revion-eyebrow, #67e8f9);
+}
+
+.revion-glow-card-line {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.revion-glow-card-line-top {
+  top: 7px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--revion-beam-a, #00e5ff) 48%, rgba(255, 255, 255, 0.2)),
+    transparent 85%
+  );
+}
+
+.revion-glow-card-line-bottom {
+  bottom: 7px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.12),
+    transparent 80%
+  );
+}
+
+.revion-glow-card-line-left {
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--revion-beam-a, #00e5ff) 45%, rgba(255, 255, 255, 0.18)),
+    transparent 90%
+  );
+}
+
+.revion-glow-card-line-right {
+  right: 8px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12),
+    transparent 90%
+  );
+}
+
+.revion-glow-card-dot-track {
+  position: absolute;
+  inset: 5px 6px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.revion-glow-card-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--revion-beam-a, #00e5ff);
+  box-shadow:
+    0 0 8px var(--revion-beam-a, #00e5ff),
+    0 0 14px var(--revion-beam-b, #8b5cf6);
+  opacity: 0.9;
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Pure compositor perimeter orbit using container-query percentage translates */
+.revion-glow-card-dot-track {
+  container-type: size;
+}
+
+@keyframes revionOrbitNode {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.95;
+  }
+  25% {
+    transform: translate3d(calc(100cqw - 4px), 0, 0);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(calc(100cqw - 4px), calc(100cqh - 4px), 0);
+    opacity: 0.92;
+  }
+  75% {
+    transform: translate3d(0, calc(100cqh - 4px), 0);
+    opacity: 0.68;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .revion-sheet-enter {
     animation: revionSheetEnter 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -956,6 +1137,22 @@ html[data-ravion-mood="violet-swirl"] .revion-obsidian-bg {
 
   .revion-hero-beam-spinner {
     animation: revionHeroBeamOrbit 9.5s linear infinite;
+  }
+
+  .revion-grid-beam-pulse {
+    animation: revionGridBeamSweep 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .revion-grid-beam-pulse-delayed {
+    animation: revionGridBeamSweep 4.8s cubic-bezier(0.4, 0, 0.2, 1) 1.9s infinite;
+  }
+
+  .revion-glow-card-dot {
+    animation: revionOrbitNode 7.2s linear infinite;
+  }
+
+  .revion-glow-card-dot-delayed .revion-glow-card-dot {
+    animation-delay: -3.6s;
   }
 }
 
@@ -980,6 +1177,9 @@ html[data-ravion-mood="violet-swirl"] .revion-obsidian-bg {
   .revion-listening-ring-delayed,
   .revion-standby-ring,
   .revion-hero-beam-spinner,
+  .revion-grid-beam-pulse,
+  .revion-grid-beam-pulse-delayed,
+  .revion-glow-card-dot,
   .animate-pulse,
   .animate-ping,
   .animate-bounce,
@@ -998,6 +1198,17 @@ html[data-ravion-mood="violet-swirl"] .revion-obsidian-bg {
   .revion-hero-beam-spinner {
     transform: none !important;
     opacity: 0.45 !important;
+  }
+
+  .revion-grid-beam-pulse,
+  .revion-grid-beam-pulse-delayed {
+    transform: translate3d(130px, 0, 0) !important;
+    opacity: 0.22 !important;
+  }
+
+  .revion-glow-card-dot {
+    transform: none !important;
+    opacity: 0.65 !important;
   }
 
   .revion-cta-sheen::after {
@@ -1029,6 +1240,8 @@ html[data-ravion-mood="violet-swirl"] .revion-obsidian-bg {
   .revion-mood-header,
   .revion-mood-orb-a,
   .revion-mood-orb-b,
+  .revion-glow-card,
+  .revion-glow-card-ray,
   .revion-wave-bar {
     transition: none !important;
   }

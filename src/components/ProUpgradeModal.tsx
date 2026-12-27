@@ -21,6 +21,7 @@ import { usePWAInstall } from '../hooks/usePWAInstall.ts';
 import { getOfflineActionGuardMessage } from '../packages/pwa/offlinePolicy.ts';
 import { EditorialMoodSwitcher } from './EditorialMoodSwitcher.tsx';
 import { SpotlightCard } from './SpotlightCard.tsx';
+import { AmbientGridBeam } from './AmbientGridBeam.tsx';
 
 interface ProUpgradeModalProps {
   isOpen: boolean;
@@ -256,8 +257,9 @@ export const ProUpgradeModal: React.FC<ProUpgradeModalProps> = ({
         <div className="h-1 w-full revion-mood-accent-bar shrink-0" />
 
         {/* Header */}
-        <div className="px-4 sm:px-6 py-4 border-b border-white/10 bg-[#030712]/90 flex items-start justify-between gap-3 shrink-0">
-          <div className="flex items-start gap-3 min-w-0">
+        <div className="relative overflow-hidden px-4 sm:px-6 py-4 border-b border-white/10 bg-[#030712]/90 flex items-start justify-between gap-3 shrink-0">
+          <AmbientGridBeam variant="compact" />
+          <div className="relative z-10 flex items-start gap-3 min-w-0">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-violet-500/25 border border-cyan-400/40 flex items-center justify-center shrink-0 mt-0.5">
               <Crown className="w-5 h-5 text-cyan-300" />
             </div>
@@ -291,7 +293,7 @@ export const ProUpgradeModal: React.FC<ProUpgradeModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close upgrade dialog"
-            className="w-8 h-8 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white flex items-center justify-center transition-colors shrink-0 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+            className="relative z-10 w-8 h-8 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white flex items-center justify-center transition-colors shrink-0 focus:outline-none focus:ring-2 focus:ring-cyan-400"
           >
             <X className="w-4 h-4" />
           </button>

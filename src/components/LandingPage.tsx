@@ -15,6 +15,8 @@ import { VionPersona } from '../packages/vion/types.ts';
 import { LegalModalType } from './LegalModals.tsx';
 import { EditorialMoodSwitcher } from './EditorialMoodSwitcher.tsx';
 import { SpotlightCard } from './SpotlightCard.tsx';
+import { AmbientGridBeam } from './AmbientGridBeam.tsx';
+import { GlowingTelemetryCard } from './GlowingTelemetryCard.tsx';
 
 interface LandingPageProps {
   onLaunchFree: () => void;
@@ -142,6 +144,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             aria-hidden="true"
             className="revion-editorial-grid pointer-events-none absolute inset-x-0 -top-6 bottom-0 opacity-75"
           />
+          <AmbientGridBeam variant="hero" />
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Copy Column */}
             <div
@@ -287,14 +290,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
                 {/* Live Capability Telemetry Footer (factual architectural specs, no fake counters) */}
                 <div className="relative z-10 mt-4 grid grid-cols-2 gap-3 text-xs">
-                  <div className="rounded-xl bg-black/40 border border-white/10 px-3.5 py-2.5 min-w-0">
-                    <p className="text-slate-400">Wake Prompt</p>
-                    <p className="font-semibold text-white mt-0.5 truncate">&ldquo;{activeWakeWord}&rdquo;</p>
-                  </div>
-                  <div className="rounded-xl bg-black/40 border border-white/10 px-3.5 py-2.5 min-w-0">
-                    <p className="text-slate-400">Memory Engine</p>
-                    <p className="font-semibold text-cyan-300 mt-0.5 truncate">SQLite FTS5 Local</p>
-                  </div>
+                  <GlowingTelemetryCard
+                    label="Wake Prompt"
+                    value={`“${activeWakeWord}”`}
+                  />
+                  <GlowingTelemetryCard
+                    label="Memory Engine"
+                    value="SQLite FTS5 Local"
+                    accent="primary"
+                    orbitDelay="delayed"
+                  />
                 </div>
 
                 <div className="relative z-10 mt-3 pt-3 border-t border-white/10 flex items-center justify-between gap-2 flex-wrap">
