@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
   Check,
@@ -17,6 +17,14 @@ import { EditorialMoodSwitcher } from './EditorialMoodSwitcher.tsx';
 import { SpotlightCard } from './SpotlightCard.tsx';
 import { AmbientGridBeam } from './AmbientGridBeam.tsx';
 import { GlowingTelemetryCard } from './GlowingTelemetryCard.tsx';
+import { ParallaxTiltCard } from './ParallaxTiltCard.tsx';
+import { ExpressiveCompanionStage } from './stage/ExpressiveCompanionStage.tsx';
+import {
+  CompanionStageMode,
+  CompanionStageState,
+  loadCompanionStageMode,
+  subscribeCompanionStageMode,
+} from '../shared/companionStagePreferences.ts';
 
 interface LandingPageProps {
   onLaunchFree: () => void;
@@ -65,6 +73,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   onOpenLegal,
 }) => {
   const [previewPersona, setPreviewPersona] = useState<VionPersona>('male');
+  const [previewStageState, setPreviewStageState] = useState<CompanionStageState>('STANDBY');
+  const [stageMode, setStageMode] = useState<CompanionStageMode>(() => loadCompanionStageMode());
+
+  useEffect(() => {
+    setStageMode(loadCompanionStageMode());
+    return subscribeCompanionStageMode((next) => setStageMode(next));
+  }, []);
 
   const activeCompanionName = previewPersona === 'male' ? 'RIVO' : 'RIVA';
   const activeWakeWord = previewPersona === 'male' ? 'Hey RIVO' : 'Hey RIVA';
@@ -213,6 +228,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               style={{ '--revion-stagger-index': 2 } as React.CSSProperties}
               className="lg:col-span-5 revion-stagger-item min-w-0"
             >
+              <ParallaxTiltCard maxTiltDeg={2.8}>
               <SpotlightCard
                 beam
                 className="revion-glass-card rounded-3xl border border-cyan-500/25 p-5 sm:p-6 shadow-[0_24px_80px_rgba(0,0,0,0.65)] overflow-hidden"
@@ -269,23 +285,38 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   </div>
                 </div>
 
-                {/* Avatar Stage */}
-                <div className="relative z-10 h-64 sm:h-72 rounded-2xl bg-[#050812]/90 border border-white/10 flex items-center justify-center overflow-hidden">
-                  <div
-                    aria-hidden="true"
-                    className={`pointer-events-none absolute inset-6 rounded-full blur-3xl transition-opacity duration-500 ${
-                      previewPersona === 'male'
-                        ? 'bg-cyan-500/18 opacity-100'
-                        : 'bg-violet-500/20 opacity-100'
-                    }`}
-                  />
-                  <VionAvatar
-                    overrideState="IDLE"
-                    overridePersona={previewPersona}
-                    size="hero"
-                    companionName={activeCompanionName}
-                    interactive={false}
-                  />
+                {/* Avatar Stage (Expressive 3D Rig by default, Classic Portrait fallback accessible) */}
+                <div className="relative z-10 rounded-2xl bg-[#050812]/90 border border-white/10 overflow-hidden">
+                  {stageMode === 'expressive-3d' ? (
+                    <ExpressiveCompanionStage
+                      persona={previewPersona}
+                      companionName={activeCompanionName}
+                      stageState={previewStageState}
+                      mode={stageMode}
+                      audioLevel={previewStageState === 'SPEAKING' ? 0.68 : previewStageState === 'LISTENING' ? 0.42 : 0}
+                      size="hero"
+                      showStateBar
+                      onSelectState={setPreviewStageState}
+                    />
+                  ) : (
+                    <div className="h-64 sm:h-72 flex items-center justify-center overflow-hidden">
+                      <div
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute inset-6 rounded-full blur-3xl transition-opacity duration-500 ${
+                          previewPersona === 'male'
+                            ? 'bg-cyan-500/18 opacity-100'
+                            : 'bg-violet-500/20 opacity-100'
+                        }`}
+                      />
+                      <VionAvatar
+                        overrideState="IDLE"
+                        overridePersona={previewPersona}
+                        size="hero"
+                        companionName={activeCompanionName}
+                        interactive={false}
+                      />
+                    </div>
+                  )}
                 </div>
 
                 {/* Live Capability Telemetry Footer (factual architectural specs, no fake counters) */}
@@ -309,6 +340,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   <EditorialMoodSwitcher compact />
                 </div>
               </SpotlightCard>
+              </ParallaxTiltCard>
             </div>
           </div>
         </section>
@@ -334,11 +366,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             {FEATURES.map((feature, idx) => {
               const Icon = feature.icon;
               return (
+                <ParallaxTiltCard key={feature.title} maxTiltDeg={3.5} className="h-full">
                 <SpotlightCard
                   as="article"
-                  key={feature.title}
                   style={{ '--revion-stagger-index': idx } as React.CSSProperties}
-                  className="revion-glass-card revion-stagger-item rounded-2xl border border-white/10 hover:border-cyan-400/35 p-6 sm:p-7 flex flex-col justify-between transition-colors overflow-hidden min-w-0"
+                  className="revion-glass-card revion-stagger-item h-full rounded-2xl border border-white/10 hover:border-cyan-400/35 p-6 sm:p-7 flex flex-col justify-between transition-colors overflow-hidden min-w-0"
                 >
                   <div
                     aria-hidden="true"
@@ -366,6 +398,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     {feature.detail}
                   </p>
                 </SpotlightCard>
+                </ParallaxTiltCard>
               );
             })}
           </div>

@@ -386,6 +386,7 @@ export const SettingsControlPanel: React.FC<SettingsControlPanelProps> = ({
           persona={persona}
           onTogglePersona={() => onTogglePersona?.()}
           onOpenCompanionModal={() => onOpenCompanionModal?.()}
+          userId={user?.id}
         />
       ) : subTab === 'diagnostics' && developerMode ? (
         <div

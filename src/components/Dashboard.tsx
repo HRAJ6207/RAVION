@@ -91,6 +91,14 @@ import { SettingsControlPanel, SettingsTabKey } from './SettingsControlPanel.tsx
 import { DailyBriefingCard } from './DailyBriefingCard.tsx';
 import { AppearancePreferences, DEFAULT_APPEARANCE_PREFERENCES } from '../shared/appearancePreferences.ts';
 import {
+  CompanionStageMode,
+  loadCompanionStageMode,
+  resolveCompanionStageState,
+  subscribeCompanionStageMode,
+} from '../shared/companionStagePreferences.ts';
+import { ExpressiveCompanionStage } from './stage/ExpressiveCompanionStage.tsx';
+import { ParallaxTiltCard } from './ParallaxTiltCard.tsx';
+import {
   cancelCompanionSpeech,
   describeMediaPermissionError,
 } from '../utils/companionSpeech.ts';
@@ -202,6 +210,13 @@ export const Dashboard: React.FC<DashboardProps> = ({
   const [persona, setPersona] = useState<VionPersona>(
     user?.companionPreferences?.persona || vionEngine.getPersona()
   );
+  const [stageMode, setStageMode] = useState<CompanionStageMode>(() =>
+    loadCompanionStageMode(user?.id)
+  );
+  useEffect(() => {
+    setStageMode(loadCompanionStageMode(user?.id));
+    return subscribeCompanionStageMode((next) => setStageMode(next));
+  }, [user?.id]);
   const [quickPrompt, setQuickPrompt] = useState<string>('');
   const [liveChatInput, setLiveChatInput] = useState<string>('');
 
@@ -1312,6 +1327,27 @@ export const Dashboard: React.FC<DashboardProps> = ({
   );
   const heroAvatarSrc = `/assets/vion/${persona}-hero.png`;
   const isMale = persona === 'male';
+  const heroStageState = resolveCompanionStageState({
+    vionState: vionEngine.getState(),
+    isListening: liveVoice.isListening || (quickPrompt.trim().length > 0 && !isStreamingInline),
+    isSpeaking: liveVoice.isSpeaking,
+    isThinking: isStreamingInline,
+    isPaused: liveVoice.isActive && liveVoice.isMicMuted && !liveVoice.isSpeaking,
+  });
+  const heroAudioLevel = liveVoice.isSpeaking
+    ? 0.86
+    : liveVoice.isListening
+    ? 0.54
+    : isStreamingInline
+    ? 0.42
+    : quickPrompt.trim().length > 0
+    ? 0.24
+    : 0;
+  const heroLiveTranscript = liveVoice.isSpeaking
+    ? liveVoice.liveAssistantTranscript || inlineStreamDelta
+    : isStreamingInline
+    ? inlineStreamDelta
+    : liveVoice.liveUserTranscript || quickPrompt;
 
   const cpuValue = hardwareProfile ? hardwareProfile.cpu.usagePercentage : null;
   const ramValue = hardwareProfile ? hardwareProfile.memory.usagePercentage : null;
@@ -1795,23 +1831,39 @@ export const Dashboard: React.FC<DashboardProps> = ({
             </button>
           </div>
 
-          {/* Center Companion Artwork (Seamlessly Feathered into Obsidian Backdrop) */}
-          <div className="relative z-10 flex-1 flex items-end justify-center overflow-hidden -mt-4 -mb-6 pointer-events-none">
-            <img
-              src={heroAvatarSrc}
-              alt={`${companionName} (${isMale ? 'Male' : 'Female'} RAVION Companion)`}
-              className="h-[310px] sm:h-[348px] xl:h-[354px] w-auto object-contain object-bottom animate-vionFloat select-none"
-              style={{
-                maskImage:
-                  'radial-gradient(ellipse 76% 84% at 50% 45%, #000 58%, rgba(0,0,0,0.65) 78%, transparent 100%)',
-                WebkitMaskImage:
-                  'radial-gradient(ellipse 76% 84% at 50% 45%, #000 58%, rgba(0,0,0,0.65) 78%, transparent 100%)',
-                filter: isMale
-                  ? 'drop-shadow(0 0 28px rgba(0, 229, 255, 0.25))'
-                  : 'drop-shadow(0 0 28px rgba(139, 92, 246, 0.3))',
-              }}
-            />
-          </div>
+          {/* Center Companion Stage (Expressive 3D Rig OR Classic Portrait Fallback) */}
+          {stageMode === 'expressive-3d' ? (
+            <div className="relative z-10 flex-1 flex items-end justify-center overflow-hidden -mt-2 -mb-2">
+              <ExpressiveCompanionStage
+                persona={persona}
+                companionName={companionName}
+                stageState={heroStageState}
+                mode={stageMode}
+                audioLevel={heroAudioLevel}
+                transcript={heroLiveTranscript}
+                userId={user?.id}
+                size="dashboard"
+                className="w-full"
+              />
+            </div>
+          ) : (
+            <div className="relative z-10 flex-1 flex items-end justify-center overflow-hidden -mt-4 -mb-6 pointer-events-none">
+              <img
+                src={heroAvatarSrc}
+                alt={`${companionName} (${isMale ? 'Male' : 'Female'} RAVION Companion)`}
+                className="h-[310px] sm:h-[348px] xl:h-[354px] w-auto object-contain object-bottom animate-vionFloat select-none"
+                style={{
+                  maskImage:
+                    'radial-gradient(ellipse 76% 84% at 50% 45%, #000 58%, rgba(0,0,0,0.65) 78%, transparent 100%)',
+                  WebkitMaskImage:
+                    'radial-gradient(ellipse 76% 84% at 50% 45%, #000 58%, rgba(0,0,0,0.65) 78%, transparent 100%)',
+                  filter: isMale
+                    ? 'drop-shadow(0 0 28px rgba(0, 229, 255, 0.25))'
+                    : 'drop-shadow(0 0 28px rgba(139, 92, 246, 0.3))',
+                }}
+              />
+            </div>
+          )}
 
           {/* Base Quick Command Prompt Bar ("Ask RIVO..." / "Ask RIVA...") — Streams Directly Inline */}
           <form
@@ -2015,10 +2067,11 @@ export const Dashboard: React.FC<DashboardProps> = ({
           {/* CARD 3: WORLD TIME (Isolated React.memo Analog + Digital Clock + Live Ambient Weather) */}
           <WorldTimeCard locationLabel={locationLabel} weatherData={weatherData} />
 
-          {/* CARD 4: SYSTEM MONITOR (Clean CPU & Memory Status) */}
+          {/* CARD 4: SYSTEM MONITOR (Clean CPU & Memory Status + Subtle 3D Parallax) */}
+          <ParallaxTiltCard maxTiltDeg={3} className="h-full">
           <div
             style={{ '--revion-stagger-index': 2 } as React.CSSProperties}
-            className="revion-glass-card revion-stagger-item p-4 flex flex-col justify-between min-h-[168px]"
+            className="revion-glass-card revion-stagger-item h-full p-4 flex flex-col justify-between min-h-[168px]"
           >
             <span aria-hidden="true" className="revion-editorial-hairline" />
             <div className="flex items-center justify-between gap-2 mb-2">
@@ -2074,6 +2127,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               </div>
             </div>
           </div>
+          </ParallaxTiltCard>
         </div>
       </div>
 
