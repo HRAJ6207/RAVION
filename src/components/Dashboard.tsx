@@ -90,6 +90,7 @@ import { AutomationWorkflowPanel } from './AutomationWorkflowPanel.tsx';
 import { SettingsControlPanel, SettingsTabKey } from './SettingsControlPanel.tsx';
 import { DailyBriefingCard } from './DailyBriefingCard.tsx';
 import { AppearancePreferences, DEFAULT_APPEARANCE_PREFERENCES } from '../shared/appearancePreferences.ts';
+import { RavionCanvas } from '../features/ravion3d/index.ts';
 import {
   cancelCompanionSpeech,
   describeMediaPermissionError,
@@ -1795,21 +1796,16 @@ export const Dashboard: React.FC<DashboardProps> = ({
             </button>
           </div>
 
-          {/* Center Companion Artwork (Seamlessly Feathered into Obsidian Backdrop) */}
-          <div className="relative z-10 flex-1 flex items-end justify-center overflow-hidden -mt-4 -mb-6 pointer-events-none">
-            <img
-              src={heroAvatarSrc}
-              alt={`${companionName} (${isMale ? 'Male' : 'Female'} RAVION Companion)`}
-              className="h-[310px] sm:h-[348px] xl:h-[354px] w-auto object-contain object-bottom animate-vionFloat select-none"
-              style={{
-                maskImage:
-                  'radial-gradient(ellipse 76% 84% at 50% 45%, #000 58%, rgba(0,0,0,0.65) 78%, transparent 100%)',
-                WebkitMaskImage:
-                  'radial-gradient(ellipse 76% 84% at 50% 45%, #000 58%, rgba(0,0,0,0.65) 78%, transparent 100%)',
-                filter: isMale
-                  ? 'drop-shadow(0 0 28px rgba(0, 229, 255, 0.25))'
-                  : 'drop-shadow(0 0 28px rgba(139, 92, 246, 0.3))',
-              }}
+          {/* Center Live 3D Companion Panel */}
+          <div className="relative z-10 flex-1 flex items-end justify-center overflow-hidden -mt-4 -mb-4 min-h-[300px] sm:min-h-[340px]">
+            <RavionCanvas
+              initialCompanion={isMale ? 'vion' : 'riva'}
+              initialMode={isMale ? 'single-vion' : 'single-riva'}
+              forceReducedMotion={Boolean(appearancePreferences.forceReducedMotion)}
+              webglFallbackEnabled={Boolean(appearancePreferences.webglFallbackEnabled)}
+              showHUD={false}
+              compactHud={true}
+              className="w-full h-full min-h-[300px] sm:min-h-[340px] border-0 rounded-none bg-transparent"
             />
           </div>
 

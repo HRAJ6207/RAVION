@@ -197,6 +197,63 @@ export const AppearancePanel: React.FC<AppearancePanelProps> = ({
           </button>
         </div>
       </section>
+
+      {/* 4. 3D Stage & Motion Fallbacks */}
+      <section className="revion-glass-card p-4 sm:p-5 space-y-3">
+        <div>
+          <h3 className="text-sm font-display font-bold text-white flex items-center gap-2">
+            <Sliders className="w-4 h-4 text-cyan-300" />
+            <span>3D Stage &amp; Motion Fallbacks</span>
+          </h3>
+          <p className="text-xs text-slate-400 mt-0.5">
+            Controls applied immediately to the interactive Vion &amp; Riva 3D Companion Stage.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label className="flex items-start gap-2.5 p-3 rounded-xl border border-white/10 bg-black/45 cursor-pointer text-xs text-slate-200">
+            <input
+              type="checkbox"
+              data-testid="toggle-force-reduced-motion"
+              checked={Boolean(preferences.forceReducedMotion)}
+              onChange={(e) =>
+                onUpdatePreferences({
+                  ...preferences,
+                  forceReducedMotion: e.target.checked,
+                })
+              }
+              className="mt-0.5"
+            />
+            <span>
+              <strong className="block text-white">Force Reduced Motion</strong>
+              <span className="text-[11px] text-slate-400">
+                Halts breathing, pointer parallax, and animated 3D transitions immediately.
+              </span>
+            </span>
+          </label>
+
+          <label className="flex items-start gap-2.5 p-3 rounded-xl border border-white/10 bg-black/45 cursor-pointer text-xs text-slate-200">
+            <input
+              type="checkbox"
+              data-testid="toggle-webgl-fallback"
+              checked={Boolean(preferences.webglFallbackEnabled)}
+              onChange={(e) =>
+                onUpdatePreferences({
+                  ...preferences,
+                  webglFallbackEnabled: e.target.checked,
+                })
+              }
+              className="mt-0.5"
+            />
+            <span>
+              <strong className="block text-white">WebGL Static Fallback</strong>
+              <span className="text-[11px] text-slate-400">
+                Renders transparent cutout portraits directly instead of initializing WebGL.
+              </span>
+            </span>
+          </label>
+        </div>
+      </section>
     </div>
   );
 };

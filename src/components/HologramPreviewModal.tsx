@@ -6,15 +6,17 @@
  * live active companion persona state (RIVO / RIVA) with actions to return to the active HUD.
  */
 import React from 'react';
-import { VionAvatar } from '../packages/vion/VionAvatar.tsx';
 import { Sparkles, X, Layers, Eye, ShieldCheck, ArrowLeft, MessageSquare, RefreshCw } from 'lucide-react';
 import { useAccessibleDialog } from '../hooks/useAccessibleDialog.ts';
+import { RavionCanvas } from '../features/ravion3d/index.ts';
 
 interface HologramPreviewModalProps {
   isOpen: boolean;
   onClose: () => void;
   companionName?: string;
   persona?: 'male' | 'female';
+  forceReducedMotion?: boolean;
+  webglFallbackEnabled?: boolean;
   onTogglePersona?: () => void;
   onOpenChat?: () => void;
 }
@@ -24,6 +26,8 @@ export const HologramPreviewModal: React.FC<HologramPreviewModalProps> = ({
   onClose,
   companionName = 'RIVA',
   persona = 'female',
+  forceReducedMotion = false,
+  webglFallbackEnabled = false,
   onTogglePersona,
   onOpenChat,
 }) => {
@@ -76,45 +80,17 @@ export const HologramPreviewModal: React.FC<HologramPreviewModalProps> = ({
 
         {/* Hologram Stage Viewport & Hardware Info */}
         <div className="flex-1 p-6 flex flex-col lg:flex-row gap-6 overflow-y-auto bg-black/30">
-          {/* Left: Hologram Stage Simulator */}
-          <div className="flex-1 relative flex flex-col items-center justify-center min-h-[360px] rounded-2xl bg-gradient-to-b from-[#05070A] to-[#0A0E17] border border-cyan-500/20 overflow-hidden">
-            {/* Holographic Projection Cone Beam */}
-            <div
-              className="absolute inset-x-8 top-4 bottom-20 pointer-events-none opacity-30"
-              style={{
-                background: 'linear-gradient(180deg, rgba(0, 229, 255, 0.02) 0%, rgba(91, 124, 255, 0.25) 100%)',
-                clipPath: 'polygon(30% 0%, 70% 0%, 100% 100%, 0% 100%)',
-              }}
+          {/* Left: Live Interactive 3D Companion Stage (Vion & Riva) */}
+          <div className="flex-1 relative flex flex-col min-h-[420px]">
+            <RavionCanvas
+              initialCompanion={persona === 'male' ? 'vion' : 'riva'}
+              initialMode={persona === 'male' ? 'single-vion' : 'single-riva'}
+              forceReducedMotion={forceReducedMotion}
+              webglFallbackEnabled={webglFallbackEnabled}
+              showHUD={true}
+              compactHUD={true}
+              className="w-full h-full min-h-[420px]"
             />
-
-            {/* Scanline Grid */}
-            <div className="absolute inset-0 hologram-scanline pointer-events-none opacity-40" />
-
-            {/* Live Companion Readout Chip */}
-            <div className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/60 border border-cyan-500/30 font-mono text-[10px] text-cyan-200 flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-              <span>LIVE STATE: {companionName}</span>
-            </div>
-
-            {/* Floating VION Avatar (Full-Body Projection) */}
-            <div className="relative z-10 scale-95 -translate-y-5 filter drop-shadow-[0_0_35px_rgba(0,229,255,0.65)]">
-              <VionAvatar size="md" variant="fullbody" interactive={false} />
-            </div>
-
-            {/* Optical Reflection Plane Line (45° angle reference) */}
-            <div className="absolute inset-x-12 bottom-24 border-b border-cyan-400/40 border-dashed" />
-            <div className="absolute bottom-26 right-14 font-mono text-[10px] text-cyan-400/70">
-              45° Optical Reflection Plane (Acrylic Prism)
-            </div>
-
-            {/* Base Pedestal (Holographic Unit with Glowing Ring) */}
-            <div className="absolute bottom-4 w-64 h-14 rounded-full bg-slate-900 border-2 border-violet-500/60 flex items-center justify-center shadow-[0_0_30px_rgba(138,92,255,0.6)]">
-              <div className="w-56 h-8 rounded-full border border-cyan-400/80 flex items-center justify-center bg-black/60 shadow-[inset_0_0_15px_rgba(0,229,255,0.8)]">
-                <span className="font-extrabold text-xs tracking-[0.4em] text-white">
-                  RAVION
-                </span>
-              </div>
-            </div>
           </div>
 
           {/* Right: Technical Hardware Breakdown Grounded in Reference */}

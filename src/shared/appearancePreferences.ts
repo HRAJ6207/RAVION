@@ -10,11 +10,15 @@ export type UiDensityMode = 'standard' | 'compact';
 export interface AppearancePreferences {
   accent: ThemeAccentId;
   density: UiDensityMode;
+  forceReducedMotion?: boolean;
+  webglFallbackEnabled?: boolean;
 }
 
 export const DEFAULT_APPEARANCE_PREFERENCES: AppearancePreferences = {
   accent: 'cyan_tactical',
   density: 'standard',
+  forceReducedMotion: false,
+  webglFallbackEnabled: false,
 };
 
 export const THEME_ACCENT_OPTIONS: ReadonlyArray<{
@@ -70,6 +74,8 @@ export function loadAppearancePreferences(userId?: string | null): AppearancePre
         parsed.density && VALID_DENSITIES.has(parsed.density)
           ? parsed.density
           : DEFAULT_APPEARANCE_PREFERENCES.density,
+      forceReducedMotion: Boolean(parsed.forceReducedMotion),
+      webglFallbackEnabled: Boolean(parsed.webglFallbackEnabled),
     };
   } catch {
     return { ...DEFAULT_APPEARANCE_PREFERENCES };
@@ -85,6 +91,8 @@ export function saveAppearancePreferences(
     density: VALID_DENSITIES.has(prefs.density)
       ? prefs.density
       : DEFAULT_APPEARANCE_PREFERENCES.density,
+    forceReducedMotion: Boolean(prefs.forceReducedMotion),
+    webglFallbackEnabled: Boolean(prefs.webglFallbackEnabled),
   };
   if (typeof window !== 'undefined') {
     try {
@@ -101,4 +109,7 @@ export function applyAppearanceToDocument(prefs: AppearancePreferences): void {
   if (typeof document === 'undefined') return;
   document.documentElement.dataset.ravionAccent = prefs.accent;
   document.documentElement.dataset.ravionDensity = prefs.density;
+  document.documentElement.dataset.ravionReducedMotion = prefs.forceReducedMotion
+    ? 'true'
+    : 'false';
 }

@@ -1,0 +1,11 @@
+export { RavionCanvas } from './RavionCanvas';
+export type { RavionCanvasProps } from './RavionCanvas';
+export { CompanionHUD } from './CompanionHUD';
+export { CompanionStage } from './CompanionStage';
+export { SceneController } from './SceneController';
+export { SceneRig } from './SceneRig';
+export { ExtrudedPanel } from './InteractivePrimitives';
+export { CanvasErrorBoundary } from './CanvasErrorBoundary';
+export { resourcePool } from './resourcePool';
+export { createCompanionMaterial } from './companionShader';
+export * from './types';

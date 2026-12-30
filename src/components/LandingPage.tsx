@@ -10,7 +10,7 @@ import {
   LogIn,
 } from 'lucide-react';
 import { RavionLogo } from './RavionLogo.tsx';
-import { VionAvatar } from '../packages/vion/VionAvatar.tsx';
+import { RavionCanvas } from '../features/ravion3d/index.ts';
 import { VionPersona } from '../packages/vion/types.ts';
 import { LegalModalType } from './LegalModals.tsx';
 import { EditorialMoodSwitcher } from './EditorialMoodSwitcher.tsx';
@@ -23,6 +23,8 @@ interface LandingPageProps {
   onSignIn: () => void;
   onOpenProModal: () => void;
   onOpenLegal: (doc: LegalModalType) => void;
+  forceReducedMotion?: boolean;
+  webglFallbackEnabled?: boolean;
 }
 
 const FEATURES = [
@@ -63,6 +65,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   onSignIn,
   onOpenProModal,
   onOpenLegal,
+  forceReducedMotion = false,
+  webglFallbackEnabled = false,
 }) => {
   const [previewPersona, setPreviewPersona] = useState<VionPersona>('male');
 
@@ -269,22 +273,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   </div>
                 </div>
 
-                {/* Avatar Stage */}
-                <div className="relative z-10 h-64 sm:h-72 rounded-2xl bg-[#050812]/90 border border-white/10 flex items-center justify-center overflow-hidden">
-                  <div
-                    aria-hidden="true"
-                    className={`pointer-events-none absolute inset-6 rounded-full blur-3xl transition-opacity duration-500 ${
-                      previewPersona === 'male'
-                        ? 'bg-cyan-500/18 opacity-100'
-                        : 'bg-violet-500/20 opacity-100'
-                    }`}
-                  />
-                  <VionAvatar
-                    overrideState="IDLE"
-                    overridePersona={previewPersona}
-                    size="hero"
-                    companionName={activeCompanionName}
-                    interactive={false}
+                {/* Live 3D Companion Hero Stage */}
+                <div className="relative z-10 h-64 sm:h-72 rounded-2xl bg-[#050812]/90 border border-white/10 overflow-hidden">
+                  <RavionCanvas
+                    initialCompanion={previewPersona === 'male' ? 'vion' : 'riva'}
+                    initialMode={previewPersona === 'male' ? 'single-vion' : 'single-riva'}
+                    forceReducedMotion={forceReducedMotion}
+                    webglFallbackEnabled={webglFallbackEnabled}
+                    showHUD={false}
+                    compactHud={true}
+                    className="w-full h-full min-h-[256px]"
+                    onCompanionChange={(id) => setPreviewPersona(id === 'vion' ? 'male' : 'female')}
                   />
                 </div>
 

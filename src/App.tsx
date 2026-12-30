@@ -796,6 +796,8 @@ export default function App() {
               onSignIn={() => navigatePublicView('login')}
               onOpenProModal={() => setIsProModalOpen(true)}
               onOpenLegal={(doc) => setActiveLegalModal(doc)}
+              forceReducedMotion={Boolean(appearancePreferences.forceReducedMotion)}
+              webglFallbackEnabled={Boolean(appearancePreferences.webglFallbackEnabled)}
             />
           ) : (
             <AuthScreen
@@ -945,6 +947,8 @@ export default function App() {
             onClose={() => setIsHologramModalOpen(false)}
             companionName={currentUser?.companionPreferences?.companionName || 'RIVA'}
             persona={currentUser?.companionPreferences?.persona === 'male' ? 'male' : 'female'}
+            forceReducedMotion={Boolean(appearancePreferences.forceReducedMotion)}
+            webglFallbackEnabled={Boolean(appearancePreferences.webglFallbackEnabled)}
             onTogglePersona={() => void handleQuickTogglePersona()}
             onOpenChat={() => navigateToInlineSection('chat')}
           />
